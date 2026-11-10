@@ -1,10 +1,10 @@
 # BUILD_STATE.md — read me first, update me last
 
-Last updated: 2026-11-10 · Current phase: **P1**
+Last updated: 2026-11-10 · Current phase: **P2**
 
 ## Phases
 - [x] P0 Scaffold — repo, tooling, tokens, fonts, env template, ports + sandbox stubs
-- [ ] P1 Design system + Landing page (+ what-if slider, golden test in TS)
+- [x] P1 Design system + Landing page (+ what-if slider, golden test in TS)
 - [ ] P2 Core logic — policy/constraints + golden tests, fallback rules, sandbox adapters, SSE bus, audit chain
 - [ ] P3 Agent loop + LLM (Groq model discovery, retries, fallback), endpoints, `scripts/run_demo.py`
 - [ ] P4 Command Center wired to SSE (KPIs, LoopDial, PlanBoard, feed, inspector, vendors, outbox, SimDock, provenance)
@@ -20,14 +20,16 @@ Last updated: 2026-11-10 · Current phase: **P1**
 - Python 3.13 virtual environment initialized at `api/.venv` with FastAPI, Pydantic v2, and pytest suite.
 - Golden vectors created in `shared/golden.json` and verified in both Python (`pytest`) and TypeScript (`npm test`).
 - Fast, non-blocking synchronous route testing pattern in `api/tests/test_health.py` allowing complete sandbox compatibility.
+- Landing page (§0 to §07 + Closing) implemented verbatim from `docs/CONTENT.md` and styled per `docs/DESIGN.md` with 4 hand-drawn SVG accents, OrbitLoop visual, slide 1 EventControl preview card, and slide 9 concentric orbit animation.
+- What-If slider dynamically calls pure `evaluatePolicy` with INR formatting and capacity utilisation metrics.
 
 ## Secrets still needed from the user
 - GROQ_API_KEY · Google Cloud project (Sheets + Gmail + Places APIs) · service-account JSON · OAuth client for Gmail · SHEET_ID · PLACES_API_KEY · ORGANIZER_EMAIL / DEMO_VENDOR_EMAIL
 
 ## Half-done / known issues
-- None. Phase P0 completed cleanly with all builds and tests passing.
+- None. Phase P1 completed cleanly with all builds, linter checks, and tests passing.
 
 ## Next session starts with…
-1. Read `docs/BUILD_STATE.md` and open `docs/SPEC.md` §12 for Phase P1.
-2. Implement Phase P1 Design System & Landing Page per `docs/CONTENT.md` and `docs/DESIGN.md`, including orbit visuals and the interactive "Try the rules" slider.
-3. Verify visual layouts at 390 / 768 / 1440 px, run `npm run typecheck` and `npm run build`, tick `BUILD_STATE.md`, and commit.
+1. Read `docs/BUILD_STATE.md` and open `docs/SPEC.md` §12 for Phase P2.
+2. Build Phase P2 Core Logic (backend): policy/constraints + golden tests, fallback rules, sandbox Sheets/Gmail/Places adapters, SSE event bus, and audit tamper-verification test.
+3. Run `pytest -q` to confirm all backend tests pass, tick `BUILD_STATE.md`, and commit.
