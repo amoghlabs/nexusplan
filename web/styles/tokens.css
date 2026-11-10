@@ -1,0 +1,45 @@
+:root {
+  /* Surfaces */
+  --bg-0: #0B0D12;  /* page */
+  --bg-1: #0F141C;  /* section band */
+  --bg-2: #111620;  /* card */
+  --bg-3: #151B26;  /* raised/hover */
+  --bg-4: #121722;  /* inset */
+
+  /* Lines & Borders */
+  --line-1: #253040; /* hairline */
+  --line-2: #273143; /* card border */
+  --line-3: #2A3445; /* strong */
+
+  /* Typography */
+  --text-1: #F7F8FB;
+  --text-2: #DDE2EC;
+  --text-3: #8D96A8;
+  --text-4: #7F8798;
+
+  /* Phases */
+  --observe: #35E0D1;
+  --reason: #FFB15A;
+  --act: #F26CFF;
+  --verify: #63E6BE;
+  --danger: #FF6B6B;
+
+  /* Phase backgrounds */
+  --observe-bg: #13231F;
+  --reason-bg: #2A2014;
+  --act-bg: #28172A;
+  --verify-bg: #17261F;
+  --act-bg-2: #3A2940;
+
+  /* Radii */
+  --radius-card: 18px;
+  --radius-pill: 999px;
+  --radius-sm: 10px;
+
+  /* Phase ring glows */
+  --ring-observe: 0 0 0 1px var(--observe), 0 0 32px -6px color-mix(in srgb, var(--observe) 45%, transparent);
+  --ring-reason: 0 0 0 1px var(--reason), 0 0 32px -6px color-mix(in srgb, var(--reason) 45%, transparent);
+  --ring-act: 0 0 0 1px var(--act), 0 0 32px -6px color-mix(in srgb, var(--act) 45%, transparent);
+  --ring-verify: 0 0 0 1px var(--verify), 0 0 32px -6px color-mix(in srgb, var(--verify) 45%, transparent);
+}
+

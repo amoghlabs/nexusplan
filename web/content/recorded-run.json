@@ -1,0 +1,36 @@
+{
+  "event": {
+    "name": "Neural Nexus Meet-Up",
+    "planned_headcount": 150,
+    "venue_name": "Hall A",
+    "venue_capacity": 200,
+    "confirmed_rsvps": 96,
+    "catering_qty": 105,
+    "food_budget": 31500,
+    "savings": 13500,
+    "status": "consistent"
+  },
+  "actions": [
+    {
+      "seq": 1,
+      "phase": "observe",
+      "summary": "Window closed. 96 RSVPs confirmed (planned 150)."
+    },
+    {
+      "seq": 2,
+      "phase": "reason",
+      "summary": "Policy band evaluated: target 105 meals. Savings ₹13,500. C1-C9 passed."
+    },
+    {
+      "seq": 3,
+      "phase": "act",
+      "summary": "Updated Catering Qty: 150 -> 105. Drafted vendor update to Annapurna Caterers."
+    },
+    {
+      "seq": 4,
+      "phase": "verify",
+      "summary": "Read-back verified. State is consistent."
+    }
+  ]
+}
+

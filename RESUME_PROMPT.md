@@ -1,0 +1,1 @@
+Read `AGENTS.md` and `docs/BUILD_STATE.md`. Continue with the first unchecked phase — only that phase — following the session protocol in `AGENTS.md`. Verify it, tick `BUILD_STATE.md`, commit, and report. If budget runs low, checkpoint `BUILD_STATE.md` before stopping.

@@ -1,0 +1,169 @@
+{
+  "base": {
+    "planned_headcount": 150,
+    "current_catering_qty": 150,
+    "per_plate": 300,
+    "venue_capacity": 200,
+    "food_budget_ceiling": 45000,
+    "buffer_pct": 10,
+    "replan_threshold_meals": 5,
+    "min_order": 50,
+    "hours_to_event": 24,
+    "change_cutoff_hours": 24
+  },
+  "cases": [
+    {
+      "name": "golden_demo_2pm_cutoff",
+      "inputs": {
+        "confirmed": 96,
+        "window": "closed"
+      },
+      "expected": {
+        "status": "changed",
+        "target_qty": 105,
+        "food_budget": 31500,
+        "saved": 13500,
+        "utilisation": 0.48,
+        "needs_organizer": false
+      }
+    },
+    {
+      "name": "moderate_turnout_reduction",
+      "inputs": {
+        "confirmed": 120,
+        "window": "closed"
+      },
+      "expected": {
+        "status": "changed",
+        "target_qty": 132,
+        "food_budget": 39600,
+        "saved": 5400,
+        "needs_organizer": false
+      }
+    },
+    {
+      "name": "within_threshold_136",
+      "inputs": {
+        "confirmed": 136,
+        "window": "closed"
+      },
+      "expected": {
+        "status": "no_change",
+        "target_qty": 150,
+        "food_budget": 45000,
+        "saved": 0,
+        "needs_organizer": false
+      }
+    },
+    {
+      "name": "within_threshold_140",
+      "inputs": {
+        "confirmed": 140,
+        "window": "closed"
+      },
+      "expected": {
+        "status": "no_change",
+        "target_qty": 150,
+        "food_budget": 45000,
+        "saved": 0,
+        "needs_organizer": false
+      }
+    },
+    {
+      "name": "large_drop_violates_c5_max_cut",
+      "inputs": {
+        "confirmed": 30,
+        "window": "closed"
+      },
+      "expected": {
+        "status": "conflict",
+        "needs_organizer": true,
+        "conflict_reason": "C5: single-step cut > 50%"
+      }
+    },
+    {
+      "name": "min_order_floor_from_smaller_base",
+      "inputs": {
+        "confirmed": 30,
+        "current_catering_qty": 80,
+        "window": "closed"
+      },
+      "expected": {
+        "status": "changed",
+        "target_qty": 50,
+        "food_budget": 15000,
+        "saved": 9000,
+        "needs_organizer": false
+      }
+    },
+    {
+      "name": "open_window_never_shrinks",
+      "inputs": {
+        "confirmed": 96,
+        "window": "open"
+      },
+      "expected": {
+        "status": "no_change",
+        "target_qty": 150,
+        "food_budget": 45000,
+        "saved": 0,
+        "needs_organizer": false
+      }
+    },
+    {
+      "name": "cost_exceeds_ceiling_open_window",
+      "inputs": {
+        "confirmed": 160,
+        "window": "open"
+      },
+      "expected": {
+        "status": "conflict",
+        "needs_organizer": true,
+        "conflict_reason": "C3: food cost exceeds budget ceiling"
+      }
+    },
+    {
+      "name": "capacity_exceeded",
+      "inputs": {
+        "confirmed": 210,
+        "window": "closed"
+      },
+      "expected": {
+        "status": "conflict",
+        "needs_organizer": true,
+        "conflict_reason": "C2: confirmed exceeds venue capacity"
+      }
+    },
+    {
+      "name": "vendor_price_increase_recalculates_budget",
+      "inputs": {
+        "confirmed": 96,
+        "current_catering_qty": 105,
+        "per_plate": 360,
+        "window": "closed"
+      },
+      "expected": {
+        "status": "changed",
+        "target_qty": 105,
+        "food_budget": 37800,
+        "needs_organizer": false,
+        "notify_vendor": false
+      }
+    },
+    {
+      "name": "vendor_price_increase_causes_overbudget_conflict",
+      "inputs": {
+        "confirmed": 96,
+        "current_catering_qty": 150,
+        "per_plate": 360,
+        "window": "open"
+      },
+      "expected": {
+        "status": "conflict",
+        "needs_organizer": true,
+        "conflict_reason": "C3: food cost exceeds budget ceiling"
+      }
+    }
+  ]
+}
+
