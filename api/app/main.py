@@ -7,9 +7,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
+import os
+from app.adapters.gmail_live import GmailLiveAdapter
 from app.adapters.gmail_sandbox import GmailSandboxAdapter
 from app.adapters.llm_groq import GroqLLMAdapter
+from app.adapters.places_live import PlacesLiveAdapter
 from app.adapters.places_sandbox import PlacesSandboxAdapter
+from app.adapters.sheets_live import SheetsLiveAdapter
 from app.adapters.sheets_sandbox import SheetsSandboxAdapter
 from app.agent.loop import AgentLoop
 from app.audit import audit_trail
@@ -18,10 +22,16 @@ from app.events import event_bus
 from app.models import RSVP
 from app.security import check_rate_limit, verify_organizer_key
 
-# Adapters initialization
-sheets_adapter = SheetsSandboxAdapter()
-gmail_adapter = GmailSandboxAdapter()
-places_adapter = PlacesSandboxAdapter()
+# Adapters initialization with graceful degradation
+sheets_adapter = (
+    SheetsLiveAdapter() if settings.DATA_MODE == "live" else SheetsSandboxAdapter()
+)
+gmail_adapter = (
+    GmailLiveAdapter() if settings.SEND_MODE == "send" else GmailSandboxAdapter()
+)
+places_adapter = (
+    PlacesLiveAdapter() if settings.PLACES_API_KEY else PlacesSandboxAdapter()
+)
 llm_adapter = GroqLLMAdapter()
 
 agent_loop = AgentLoop(
@@ -62,16 +72,44 @@ app.add_middleware(
 
 @app.get("/health")
 def get_health() -> Dict[str, Any]:
+    sheets_live_ready = bool(
+        settings.DATA_MODE == "live"
+        and os.path.exists(settings.GOOGLE_SERVICE_ACCOUNT_FILE)
+        and settings.SHEET_ID
+    )
+    sheets_status = (
+        "live"
+        if sheets_live_ready
+        else ("degraded" if settings.DATA_MODE == "live" else "sandbox")
+    )
+
+    mail_live_ready = bool(
+        settings.SEND_MODE == "send"
+        and os.path.exists(settings.GMAIL_TOKEN_FILE)
+    )
+    mail_status = (
+        "live"
+        if mail_live_ready
+        else ("degraded" if settings.SEND_MODE == "send" else "sandbox")
+    )
+
+    places_status = "live" if settings.PLACES_API_KEY else "sandbox"
+    groq_status = "live" if settings.GROQ_API_KEY else "fallback"
+
+    overall_status = "ok"
+    if sheets_status == "degraded" or mail_status == "degraded":
+        overall_status = "degraded"
+
     return {
-        "status": "ok",
+        "status": overall_status,
         "data_mode": settings.DATA_MODE,
         "mail_mode": settings.SEND_MODE,
         "model": llm_adapter.active_model(),
         "integrations": {
-            "sheets": "sandbox" if settings.DATA_MODE == "sandbox" else "live",
-            "gmail": "sandbox" if settings.SEND_MODE == "sandbox" else "live",
-            "places": "sandbox" if not settings.PLACES_API_KEY else "live",
-            "groq": "live" if settings.GROQ_API_KEY else "fallback",
+            "sheets": sheets_status,
+            "gmail": mail_status,
+            "places": places_status,
+            "groq": groq_status,
         },
     }
 
