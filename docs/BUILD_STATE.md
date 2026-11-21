@@ -1,13 +1,13 @@
 # BUILD_STATE.md — read me first, update me last
 
-Last updated: 2026-11-21 · Current phase: **P4**
+Last updated: 2026-11-21 · Current phase: **P5**
 
 ## Phases
 - [x] P0 Scaffold — repo, tooling, tokens, fonts, env template, ports + sandbox stubs
 - [x] P1 Design system + Landing page (+ what-if slider, golden test in TS)
 - [x] P2 Core logic — policy/constraints + golden tests, fallback rules, sandbox adapters, SSE bus, audit chain
 - [x] P3 Agent loop + LLM (Groq model discovery, retries, fallback), endpoints, `scripts/run_demo.py`
-- [ ] P4 Command Center wired to SSE (KPIs, LoopDial, PlanBoard, feed, inspector, vendors, outbox, SimDock, provenance)
+- [x] P4 Command Center wired to SSE (KPIs, LoopDial, PlanBoard, feed, inspector, vendors, outbox, SimDock, provenance)
 - [ ] P5 Live integrations (Sheets, RSVP page/Forms, Gmail, Places) + SETUP.md + seed/auth scripts  *(blocked until real keys exist)*
 - [ ] P6 Judge Mode, /audit with chain verification, ⌘K, offline recorded run, OG image, polish (+ setup wizard stretch)
 - [ ] P7 Hardening + ship (a11y, perf, tests, README, DEMO_SCRIPT, deploy notes)
@@ -24,14 +24,15 @@ Last updated: 2026-11-21 · Current phase: **P4**
 - What-If slider dynamically calls pure `evaluatePolicy` with INR formatting and capacity utilisation metrics.
 - P2 Core logic completed: pure policy engine (`evaluate_policy`), constraint engine C1–C9 (`check_c1`..`check_c9`), deterministic rules fallback (`fallback_reason`), sandbox adapters (Sheets, Gmail, Places), SSE event bus with ring buffer and replay via Last-Event-ID, and cryptographic audit trail with SHA256 canonical JSON chain verification and tamper detection. 70/70 backend tests passing cleanly without deprecation warnings.
 - P3 Agent loop completed: Groq adapter with dynamic model discovery and non-blocking startup query, prompt contracts with user-input sanitization, C1–C9 guardrail validation with up to 2 retries, deterministic rules fallback, single-flight async loop lock with re-run queueing, read-back cell verification ledger, audit hash-chain sealing, full simulation endpoints (`/sim/replay`, `/sim/rsvps`, `/sim/close-window`, `/sim/late`, `/sim/vendor-price`, `/sim/reset`), and headless proof script `scripts/run_demo.py` verifying the golden 150 -> 105 demo output. 88/88 backend tests passing.
+- P4 Command Center completed: full mission-control console at `/app` wired to live SSE streams, featuring dynamic KPI cards with tabular-nums and provenance popovers, SVG LoopDial with concentric rings and real millisecond phase highlights, PlanBoard showing `150 → 105` diff strike-throughs and `₹13,500` savings ticker, real-time Activity Feed with colored phase indicators, Decision Inspector (Reasoning summary, Decision JSON, C1–C9 ConstraintGrid, and cell-by-cell Read-Back Ledger), interactive Vendors table with inline price editing that triggers automatic loop replanning, captured communication Outbox panel, collapsible SimDock (`S` key toggle), 90-second Judge Mode overlay stepper, and `⌘K` Command Palette. Zero console or lint errors across web and api.
 
 ## Secrets still needed from the user
 - GROQ_API_KEY · Google Cloud project (Sheets + Gmail + Places APIs) · service-account JSON · OAuth client for Gmail · SHEET_ID · PLACES_API_KEY · ORGANIZER_EMAIL / DEMO_VENDOR_EMAIL
 
 ## Half-done / known issues
-- None. Phase P3 completed cleanly with all builds, linter checks, and 88 backend tests passing.
+- None. Phase P4 completed cleanly with production Next.js build, linter checks, and all 88 backend tests passing.
 
 ## Next session starts with…
-1. Read `docs/BUILD_STATE.md` and open `docs/SPEC.md` §12 for Phase P4.
-2. Build Phase P4 Command Center wired to SSE (`web/app/app/page.tsx` + components: KPIs, LoopDial, PlanBoard, Activity Feed, Decision Inspector tabs, Vendors table with inline edit, Outbox, SimDock, and Provenance popovers).
-3. Verify clicking `Replay the 2:00 PM problem` runs end-to-end in sandbox in < 20s and reflects the golden outcome, tick `BUILD_STATE.md`, and commit.
+1. Read `docs/BUILD_STATE.md` and open `docs/SPEC.md` §12 for Phase P5.
+2. Build Phase P5 Live Integrations: live adapters (`sheets_live.py`, `gmail_live.py`, `places_live.py`), health degradation logic on auth/quota failure, branded public RSVP route `/rsvp/[slug]`, `docs/SETUP.md`, `scripts/seed_sheet.py`, and `scripts/gmail_auth.py`.
+3. If live API keys are provided in `.env`, smoke-test with real APIs; if keys are absent, list needed secrets and mark gracefully blocked on secrets per SPEC §12.

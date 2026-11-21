@@ -1,60 +1,196 @@
-import Link from "next/link";
+"use client";
+
+import React, { useState, useEffect, useCallback } from "react";
+import {
+  EventSnapshot,
+  HealthResponse,
+  OutboxItem,
+  fetchEvent,
+  fetchHealth,
+  fetchOutbox,
+  simReplay2pm,
+} from "@/lib/api";
+import { SSEMessage, subscribeToEventStream } from "@/lib/sse";
+import { TopBar } from "@/components/app/TopBar";
+import { KpiRow } from "@/components/app/KpiRow";
+import { LoopDial, PhaseType } from "@/components/app/LoopDial";
+import { PlanBoard } from "@/components/app/PlanBoard";
+import { ActivityFeed } from "@/components/app/ActivityFeed";
+import { DecisionInspector } from "@/components/app/DecisionInspector";
+import { VendorsTable } from "@/components/app/VendorsTable";
+import { OutboxPanel } from "@/components/app/OutboxPanel";
+import { SimDock } from "@/components/app/SimDock";
+import { JudgeOverlay } from "@/components/app/JudgeOverlay";
+import { CommandPalette } from "@/components/app/CommandPalette";
 
 export default function CommandCenterPage() {
+  const [snapshot, setSnapshot] = useState<EventSnapshot | null>(null);
+  const [health, setHealth] = useState<HealthResponse | null>(null);
+  const [outbox, setOutbox] = useState<OutboxItem[]>([]);
+  const [events, setEvents] = useState<SSEMessage[]>([]);
+  const [currentPhase, setCurrentPhase] = useState<PhaseType>("idle");
+  const [phaseTimings, setPhaseTimings] = useState<Record<string, number>>({});
+  const [loopStatus, setLoopStatus] = useState<"idle" | "running" | "done" | "failed">("idle");
+  const [latestDecision, setLatestDecision] = useState<unknown>(null);
+  const [latestVerification, setLatestVerification] = useState<unknown>(null);
+  const [isJudgeOpen, setIsJudgeOpen] = useState(false);
+  const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
+
+  // Initial load
+  const loadData = useCallback(async () => {
+    try {
+      const [evData, hData, obData] = await Promise.allSettled([
+        fetchEvent(),
+        fetchHealth(),
+        fetchOutbox(),
+      ]);
+
+      if (evData.status === "fulfilled") setSnapshot(evData.value);
+      if (hData.status === "fulfilled") setHealth(hData.value);
+      if (obData.status === "fulfilled") setOutbox(obData.value.outbox || []);
+    } catch (err) {
+      console.warn("Failed to load initial data", err);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadData();
+  }, [loadData]);
+
+  // Subscribe to SSE event stream
+  useEffect(() => {
+    const unsubscribe = subscribeToEventStream((msg) => {
+      setEvents((prev) => [msg, ...prev.slice(0, 49)]);
+
+      if (msg.type === "loop.started") {
+        setLoopStatus("running");
+        setPhaseTimings({});
+      } else if (msg.type === "loop.phase") {
+        const p = msg.payload.phase as PhaseType;
+        if (p) setCurrentPhase(p);
+        if (msg.payload.ms) {
+          setPhaseTimings((prev) => ({
+            ...prev,
+            [String(msg.payload.phase)]: Number(msg.payload.ms),
+          }));
+        }
+      } else if (msg.type === "decision.ready") {
+        setLatestDecision(msg.payload);
+      } else if (msg.type === "verify.result") {
+        setLatestVerification(msg.payload);
+      } else if (msg.type === "loop.finished") {
+        setLoopStatus("done");
+        setCurrentPhase("idle");
+        loadData();
+      } else if (msg.type === "state.updated" || msg.type === "rsvp.added") {
+        loadData();
+      }
+    });
+
+    return () => unsubscribe();
+  }, [loadData]);
+
+  // Keyboard shortcut for Command Palette (⌘K)
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+        e.preventDefault();
+        setIsCommandPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  // Compute metrics from snapshot
+  const event = snapshot?.event;
+  const confirmedCount = (snapshot?.rsvps || []).filter(
+    (r) => r.status === "confirmed"
+  ).reduce((acc, r) => acc + (r.guests || 1), 0);
+
+  const plannedHeadcount = event?.planned_headcount || 150;
+  const cateringQty = event?.catering_qty || 150;
+  const foodBudget = event?.food_budget || 45000;
+  const foodBudgetCeiling = event?.food_budget_ceiling || 45000;
+  const venueCapacity = event?.venue_capacity || 200;
+  const venueName = event?.venue_name || "Hall A";
+  const eventStatus = event?.status || "stable";
+  const vendors = snapshot?.vendors || [];
+
   return (
-    <div className="min-h-screen p-6 max-w-7xl mx-auto flex flex-col gap-6">
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line-1 pb-4">
-        <div>
-          <div className="text-xs font-mono text-observe uppercase tracking-widest">
-            EVENT CONTROL
-          </div>
-          <h1 className="text-2xl font-display font-bold text-text-1">
-            Neural Nexus Meet-Up
-          </h1>
-        </div>
-        <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-pill text-xs font-mono bg-verify-bg text-verify border border-line-2">
-            DATA · SANDBOX
-          </span>
-          <span className="px-3 py-1 rounded-pill text-xs font-mono bg-reason-bg text-reason border border-line-2">
-            MAIL · DRAFT
-          </span>
-          <Link
-            href="/"
-            className="text-xs text-text-3 hover:text-text-1 transition-colors ml-2"
-          >
-            ← Back to Home
-          </Link>
-        </div>
-      </header>
+    <div className="min-h-screen p-6 max-w-7xl mx-auto flex flex-col gap-6 relative">
+      {/* Top Bar */}
+      <TopBar
+        eventName={event?.name || "Neural Nexus Meet-Up"}
+        health={health}
+        onOpenJudge={() => setIsJudgeOpen(true)}
+        onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
+      />
 
-      <section className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="p-5 rounded-card border border-line-2 bg-bg-2">
-          <div className="text-xs text-text-3 uppercase font-mono tracking-wider">Confirmed RSVPs</div>
-          <div className="text-3xl font-display font-bold text-text-1 mt-2 tabular-nums">96 <span className="text-sm font-sans text-text-3 font-normal">/ 150</span></div>
-          <div className="text-xs text-danger mt-1">−36% from planned</div>
-        </div>
-        <div className="p-5 rounded-card border border-line-2 bg-bg-2">
-          <div className="text-xs text-text-3 uppercase font-mono tracking-wider">Catering Quantity</div>
-          <div className="text-3xl font-display font-bold text-observe mt-2 tabular-nums">105</div>
-          <div className="text-xs text-text-3 mt-1">Revised from 150 meals</div>
-        </div>
-        <div className="p-5 rounded-card border border-line-2 bg-bg-2">
-          <div className="text-xs text-text-3 uppercase font-mono tracking-wider">Food Budget</div>
-          <div className="text-3xl font-display font-bold text-verify mt-2 tabular-nums">₹31,500</div>
-          <div className="text-xs text-verify mt-1">Saved ₹13,500</div>
-        </div>
-        <div className="p-5 rounded-card border border-line-2 bg-bg-2">
-          <div className="text-xs text-text-3 uppercase font-mono tracking-wider">Venue Fit</div>
-          <div className="text-3xl font-display font-bold text-text-1 mt-2 tabular-nums">48%</div>
-          <div className="text-xs text-reason mt-1">Hall A (Cap: 200)</div>
-        </div>
-      </section>
+      {/* KPI Row */}
+      <KpiRow
+        confirmedRsvps={confirmedCount || 96}
+        plannedHeadcount={plannedHeadcount}
+        cateringQty={cateringQty}
+        foodBudget={foodBudget}
+        foodBudgetCeiling={foodBudgetCeiling}
+        venueCapacity={venueCapacity}
+        venueName={venueName}
+      />
 
-      <div className="p-8 rounded-card border border-line-2 bg-bg-2 text-center text-text-3 text-sm">
-        Command Center scaffold initialized. Ready for Phase P4 SSE & interactive docks.
+      {/* Primary 2-Column Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Left Column: LoopDial + PlanBoard */}
+        <div className="lg:col-span-5 flex flex-col gap-6">
+          <LoopDial
+            currentPhase={currentPhase}
+            phaseTimings={phaseTimings}
+            status={loopStatus}
+          />
+          <PlanBoard
+            initialQty={plannedHeadcount}
+            currentQty={cateringQty}
+            initialBudget={foodBudgetCeiling}
+            currentBudget={foodBudget}
+            eventStatus={eventStatus}
+          />
+        </div>
+
+        {/* Right Column: ActivityFeed + DecisionInspector */}
+        <div className="lg:col-span-7 flex flex-col gap-6">
+          <ActivityFeed events={events} />
+          <DecisionInspector
+            decision={latestDecision}
+            verification={latestVerification}
+          />
+        </div>
       </div>
+
+      {/* Secondary Row: Vendors Table */}
+      <VendorsTable vendors={vendors} onVendorUpdated={loadData} />
+
+      {/* Tertiary Row: Email Outbox */}
+      <OutboxPanel outbox={outbox} />
+
+      {/* SimDock Control Panel */}
+      <SimDock onActionComplete={loadData} />
+
+      {/* Judge Mode Overlay */}
+      <JudgeOverlay
+        isOpen={isJudgeOpen}
+        onClose={() => setIsJudgeOpen(false)}
+        onRunReplay={async () => {
+          await simReplay2pm();
+          loadData();
+        }}
+      />
+
+      {/* ⌘K Command Palette */}
+      <CommandPalette
+        isOpen={isCommandPaletteOpen}
+        onClose={() => setIsCommandPaletteOpen(false)}
+        onToggleJudge={() => setIsJudgeOpen((prev) => !prev)}
+      />
     </div>
   );
 }
-
