@@ -1,12 +1,12 @@
 # BUILD_STATE.md — read me first, update me last
 
-Last updated: 2026-11-21 · Current phase: **P3**
+Last updated: 2026-11-21 · Current phase: **P4**
 
 ## Phases
 - [x] P0 Scaffold — repo, tooling, tokens, fonts, env template, ports + sandbox stubs
 - [x] P1 Design system + Landing page (+ what-if slider, golden test in TS)
 - [x] P2 Core logic — policy/constraints + golden tests, fallback rules, sandbox adapters, SSE bus, audit chain
-- [ ] P3 Agent loop + LLM (Groq model discovery, retries, fallback), endpoints, `scripts/run_demo.py`
+- [x] P3 Agent loop + LLM (Groq model discovery, retries, fallback), endpoints, `scripts/run_demo.py`
 - [ ] P4 Command Center wired to SSE (KPIs, LoopDial, PlanBoard, feed, inspector, vendors, outbox, SimDock, provenance)
 - [ ] P5 Live integrations (Sheets, RSVP page/Forms, Gmail, Places) + SETUP.md + seed/auth scripts  *(blocked until real keys exist)*
 - [ ] P6 Judge Mode, /audit with chain verification, ⌘K, offline recorded run, OG image, polish (+ setup wizard stretch)
@@ -23,14 +23,15 @@ Last updated: 2026-11-21 · Current phase: **P3**
 - Landing page (§0 to §07 + Closing) implemented verbatim from `docs/CONTENT.md` and styled per `docs/DESIGN.md` with 4 hand-drawn SVG accents, OrbitLoop visual, slide 1 EventControl preview card, and slide 9 concentric orbit animation.
 - What-If slider dynamically calls pure `evaluatePolicy` with INR formatting and capacity utilisation metrics.
 - P2 Core logic completed: pure policy engine (`evaluate_policy`), constraint engine C1–C9 (`check_c1`..`check_c9`), deterministic rules fallback (`fallback_reason`), sandbox adapters (Sheets, Gmail, Places), SSE event bus with ring buffer and replay via Last-Event-ID, and cryptographic audit trail with SHA256 canonical JSON chain verification and tamper detection. 70/70 backend tests passing cleanly without deprecation warnings.
+- P3 Agent loop completed: Groq adapter with dynamic model discovery and non-blocking startup query, prompt contracts with user-input sanitization, C1–C9 guardrail validation with up to 2 retries, deterministic rules fallback, single-flight async loop lock with re-run queueing, read-back cell verification ledger, audit hash-chain sealing, full simulation endpoints (`/sim/replay`, `/sim/rsvps`, `/sim/close-window`, `/sim/late`, `/sim/vendor-price`, `/sim/reset`), and headless proof script `scripts/run_demo.py` verifying the golden 150 -> 105 demo output. 88/88 backend tests passing.
 
 ## Secrets still needed from the user
 - GROQ_API_KEY · Google Cloud project (Sheets + Gmail + Places APIs) · service-account JSON · OAuth client for Gmail · SHEET_ID · PLACES_API_KEY · ORGANIZER_EMAIL / DEMO_VENDOR_EMAIL
 
 ## Half-done / known issues
-- None. Phase P2 completed cleanly with all builds, linter checks, and 70 backend tests passing.
+- None. Phase P3 completed cleanly with all builds, linter checks, and 88 backend tests passing.
 
 ## Next session starts with…
-1. Read `docs/BUILD_STATE.md` and open `docs/SPEC.md` §12 for Phase P3.
-2. Build Phase P3 Agent loop + LLM (Groq adapter with dynamic model discovery, prompt contracts in `prompts.py`, retry/fallback, full `run()` loop execution, endpoints, and headless proof script `scripts/run_demo.py`).
-3. Run `python scripts/run_demo.py` and `pytest -q` to confirm the headless loop prints `150 -> 105`, `₹45,000 -> ₹31,500`, `saved ₹13,500`, `verified: true`, tick `BUILD_STATE.md`, and commit.
+1. Read `docs/BUILD_STATE.md` and open `docs/SPEC.md` §12 for Phase P4.
+2. Build Phase P4 Command Center wired to SSE (`web/app/app/page.tsx` + components: KPIs, LoopDial, PlanBoard, Activity Feed, Decision Inspector tabs, Vendors table with inline edit, Outbox, SimDock, and Provenance popovers).
+3. Verify clicking `Replay the 2:00 PM problem` runs end-to-end in sandbox in < 20s and reflects the golden outcome, tick `BUILD_STATE.md`, and commit.

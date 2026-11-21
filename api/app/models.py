@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any, Dict, List, Literal, Optional
 from pydantic import BaseModel, Field
 
@@ -20,7 +20,7 @@ class EventState(BaseModel):
     food_budget: int = 45000
     status: Literal["stable", "replanning", "consistent", "needs_attention"] = "stable"
     last_run_id: Optional[str] = None
-    updated_at: str = Field(default_factory=lambda: datetime.utcnow().isoformat())
+    updated_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
 
 class RSVP(BaseModel):

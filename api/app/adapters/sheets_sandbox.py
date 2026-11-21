@@ -18,8 +18,19 @@ class SheetsSandboxAdapter(SheetsPort):
             except Exception:
                 pass
 
+        initial = self._initial_seed()
+        self._save(initial)
+        return initial
+
+    def reset_to_seed(self) -> Dict[str, Any]:
+        initial = self._initial_seed()
+        self._state = initial
+        self._save(initial)
+        return initial
+
+    def _initial_seed(self) -> Dict[str, Any]:
         # Default initial seed data per CONTENT.md
-        initial = {
+        return {
             "event": {
                 "name": "Neural Nexus Meet-Up",
                 "event_start": "2026-11-17T10:00:00+05:30",
@@ -93,8 +104,6 @@ class SheetsSandboxAdapter(SheetsPort):
             ],
             "action_log": [],
         }
-        self._save(initial)
-        return initial
 
     def _save(self, state: Dict[str, Any]) -> None:
         try:

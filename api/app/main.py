@@ -1,5 +1,7 @@
-import uuid
+import asyncio
+from contextlib import asynccontextmanager
 from typing import Any, Dict, Optional
+import uuid
 from fastapi import BackgroundTasks, Depends, FastAPI, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
@@ -16,21 +18,6 @@ from app.events import event_bus
 from app.models import RSVP
 from app.security import check_rate_limit, verify_organizer_key
 
-app = FastAPI(
-    title="NexusPlan API",
-    description="Backend orchestration service for NexusPlan closed-loop event operations agent.",
-    version="0.1.0",
-)
-
-# CORS configuration
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=settings.cors_origins_list,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
 # Adapters initialization
 sheets_adapter = SheetsSandboxAdapter()
 gmail_adapter = GmailSandboxAdapter()
@@ -42,6 +29,34 @@ agent_loop = AgentLoop(
     gmail_adapter=gmail_adapter,
     places_adapter=places_adapter,
     llm_adapter=llm_adapter,
+)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Discover Groq models on boot (non-blocking)
+    if settings.GROQ_API_KEY:
+        try:
+            await asyncio.wait_for(llm_adapter.discover_model(), timeout=5.0)
+        except Exception:
+            pass
+    yield
+
+
+app = FastAPI(
+    title="NexusPlan API",
+    description="Backend orchestration service for NexusPlan closed-loop event operations agent.",
+    version="0.1.0",
+    lifespan=lifespan,
+)
+
+# CORS configuration
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origins_list,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
@@ -88,7 +103,7 @@ class PublicRsvpRequest(BaseModel):
 
 
 @app.post("/rsvp")
-def post_rsvp(
+async def post_rsvp(
     payload: PublicRsvpRequest,
     request: Request,
     _rate: None = Depends(check_rate_limit),
@@ -108,6 +123,9 @@ def post_rsvp(
     )
     sheets_adapter.append_rsvp(rsvp)
     event_bus.publish("rsvp.added", rsvp.model_dump())
+    
+    # Trigger loop on RSVP change
+    asyncio.create_task(agent_loop.run(trigger="rsvp_added"))
     return {"status": "ok", "rsvp_id": rsvp.id}
 
 
@@ -119,29 +137,123 @@ async def post_loop_run(_auth: None = Depends(verify_organizer_key)) -> Dict[str
 
 @app.post("/sim/replay")
 async def post_sim_replay(_auth: None = Depends(verify_organizer_key)) -> Dict[str, Any]:
-    """Replays the 2:00 PM problem end-to-end in sandbox."""
+    """Replays the 2:00 PM problem end-to-end in sandbox: 88 -> 96 RSVPs, window closes."""
+    # Reset to baseline seed
+    sheets_adapter.reset_to_seed()
+    
+    # Add 8 RSVPs (to reach 96 confirmed)
+    for i in range(89, 97):
+        sheets_adapter.append_rsvp(
+            RSVP(
+                id=f"rsvp_{i}",
+                ts=f"2026-11-10T13:5{i-89}:00+05:30",
+                name=f"Guest {i}",
+                email=f"guest{i}@example.org",
+                guests=1,
+                status="confirmed",
+                source="simulator",
+            )
+        )
+    # Close window
     sheets_adapter.update_event(rsvp_window="closed")
+    event_bus.publish("state.updated", {"rsvp_window": "closed"})
+
+    # Run loop
     result = await agent_loop.run(trigger="sim_replay")
     return result
+
+
+class SimRsvpsRequest(BaseModel):
+    count: int = Field(default=8, ge=1, le=50)
+    interval_ms: Optional[int] = None
+
+
+@app.post("/sim/rsvps")
+async def post_sim_rsvps(
+    payload: SimRsvpsRequest,
+    _auth: None = Depends(verify_organizer_key),
+) -> Dict[str, Any]:
+    current_count = len(sheets_adapter.read_all()["rsvps"])
+    for i in range(current_count + 1, current_count + payload.count + 1):
+        sheets_adapter.append_rsvp(
+            RSVP(
+                id=f"rsvp_{i}",
+                ts=uuid.uuid4().hex,
+                name=f"Guest {i}",
+                email=f"guest{i}@example.org",
+                guests=1,
+                status="confirmed",
+                source="simulator",
+            )
+        )
+    event_bus.publish("state.updated", {"rsvps_added": payload.count})
+    result = await agent_loop.run(trigger="sim_rsvps")
+    return {"status": "ok", "added": payload.count, "loop_result": result}
 
 
 @app.post("/sim/close-window")
 async def post_sim_close_window(_auth: None = Depends(verify_organizer_key)) -> Dict[str, Any]:
     sheets_adapter.update_event(rsvp_window="closed")
     event_bus.publish("state.updated", {"rsvp_window": "closed"})
-    return {"status": "ok", "window": "closed"}
+    result = await agent_loop.run(trigger="sim_close_window")
+    return {"status": "ok", "window": "closed", "loop_result": result}
+
+
+class SimLateRequest(BaseModel):
+    count: int = Field(default=5, ge=1, le=20)
+
+
+@app.post("/sim/late")
+async def post_sim_late(
+    payload: SimLateRequest,
+    _auth: None = Depends(verify_organizer_key),
+) -> Dict[str, Any]:
+    current_count = len(sheets_adapter.read_all()["rsvps"])
+    for i in range(current_count + 1, current_count + payload.count + 1):
+        sheets_adapter.append_rsvp(
+            RSVP(
+                id=f"rsvp_{i}",
+                ts=uuid.uuid4().hex,
+                name=f"Late Guest {i}",
+                email=f"late{i}@example.org",
+                guests=1,
+                status="confirmed",
+                source="simulator",
+            )
+        )
+    result = await agent_loop.run(trigger="sim_late")
+    return {"status": "ok", "late_rsvps": payload.count, "loop_result": result}
+
+
+class SimVendorPriceRequest(BaseModel):
+    vendor_id: str = "v1"
+    price: int = Field(ge=50, le=1000)
+
+
+@app.post("/sim/vendor-price")
+async def post_sim_vendor_price(
+    payload: SimVendorPriceRequest,
+    _auth: None = Depends(verify_organizer_key),
+) -> Dict[str, Any]:
+    sheets_adapter.update_vendor(payload.vendor_id, price_per_plate=payload.price)
+    # Also update per_plate on event
+    sheets_adapter.update_event(per_plate=payload.price)
+    event_bus.publish("state.updated", {"vendor_id": payload.vendor_id, "price": payload.price})
+    result = await agent_loop.run(trigger="sim_vendor_price")
+    return {"status": "ok", "loop_result": result}
 
 
 @app.post("/sim/reset")
 def post_sim_reset(_auth: None = Depends(verify_organizer_key)) -> Dict[str, Any]:
-    sheets_adapter._state = sheets_adapter._load_or_init()
+    sheets_adapter.reset_to_seed()
+    event_bus.publish("state.updated", {"reset": True})
     return {"status": "ok"}
 
 
 @app.get("/audit")
 def get_audit(verify: bool = False) -> Dict[str, Any]:
     return {
-        "entries": audit_trail.entries,
+        "entries": [e.model_dump() for e in audit_trail.entries],
         "is_valid": audit_trail.verify_chain() if verify else None,
     }
 
@@ -151,4 +263,3 @@ def get_outbox() -> Dict[str, Any]:
     return {
         "outbox": gmail_adapter.outbox,
     }
-

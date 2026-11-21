@@ -60,6 +60,37 @@ class AuditTrail:
         self._last_hash = entry_hash
         return entry
 
+    def mark_run_verified(self, run_id: str) -> None:
+        """Marks entries from the given run_id as verified and seals the hash chain."""
+        expected_prev = "GENESIS"
+        for i, entry in enumerate(self._entries):
+            new_verified = True if entry.run_id == run_id else entry.verified
+            entry_dict = {
+                "seq": entry.seq,
+                "ts": entry.ts,
+                "run_id": entry.run_id,
+                "phase": entry.phase,
+                "action_type": entry.action_type,
+                "summary": entry.summary,
+                "before": entry.before,
+                "after": entry.after,
+                "status": entry.status,
+                "verified": new_verified,
+            }
+
+            hasher = hashlib.sha256()
+            hasher.update((expected_prev + canonical_json(entry_dict)).encode("utf-8"))
+            entry_hash = hasher.hexdigest()
+
+            self._entries[i] = entry.model_copy(update={
+                "verified": new_verified,
+                "prev_hash": expected_prev,
+                "hash": entry_hash,
+            })
+            expected_prev = entry_hash
+
+        self._last_hash = expected_prev
+
     def verify_chain(self) -> bool:
         """Verifies that the entire hash chain is intact."""
         expected_prev = "GENESIS"
