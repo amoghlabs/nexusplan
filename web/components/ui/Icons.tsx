@@ -195,3 +195,4 @@ export function PlayIcon({ size = 16, className = "", ...props }: IconProps) {
     </svg>
   );
 }
+

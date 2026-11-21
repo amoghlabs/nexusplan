@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Dict, List
 from app.adapters.ports import GmailPort
 
@@ -21,7 +21,7 @@ class GmailSandboxAdapter(GmailPort):
             "subject": subject,
             "body": body,
             "status": "captured_draft",
-            "ts": datetime.utcnow().isoformat(),
+            "ts": datetime.now(timezone.utc).isoformat(),
         })
         return draft_id
 
@@ -43,7 +43,7 @@ class GmailSandboxAdapter(GmailPort):
             "subject": subject,
             "body": body,
             "status": "captured_sent",
-            "ts": datetime.utcnow().isoformat(),
+            "ts": datetime.now(timezone.utc).isoformat(),
         })
         return message_id
 

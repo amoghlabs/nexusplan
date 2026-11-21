@@ -109,3 +109,4 @@ export function HandJudgesNote({ className = "" }: { className?: string }) {
     </div>
   );
 }
+

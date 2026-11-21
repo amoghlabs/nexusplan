@@ -2,7 +2,7 @@ import asyncio
 import json
 import time
 from collections import deque
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any, AsyncGenerator, Dict, List, Optional
 from pydantic import BaseModel, Field
 
@@ -10,7 +10,7 @@ from pydantic import BaseModel, Field
 class SSEEnvelope(BaseModel):
     id: str
     type: str
-    ts: str = Field(default_factory=lambda: datetime.utcnow().isoformat())
+    ts: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
     run_id: Optional[str] = None
     payload: Dict[str, Any] = Field(default_factory=dict)
 
