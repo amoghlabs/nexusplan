@@ -14,7 +14,7 @@ export default function MarketingLandingPage() {
     <div className="min-h-screen bg-bg-0 text-text-1 selection:bg-observe selection:text-bg-0 relative">
       <div className="grain-overlay" />
       <Navbar />
-      <main>
+      <div>
         <HeroSection />
         <ProblemSection />
         <SolutionSection />
@@ -24,7 +24,7 @@ export default function MarketingLandingPage() {
         <DifferentiationSection />
         <ImpactSection />
         <ClosingSection />
-      </main>
+      </div>
     </div>
   );
 }

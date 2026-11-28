@@ -94,12 +94,6 @@ body {
   top: 0;
 }
 
-/* Minimum 44 × 44 px tap targets on interactive elements */
-button:not([data-compact]),
-[role="button"]:not([data-compact]) {
-  min-height: 2.75rem;
-}
-
 /* Subtle SVG grain overlay (3-4% opacity) */
 .grain-overlay {
   position: fixed;

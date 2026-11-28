@@ -16,10 +16,6 @@ export function CommandPalette({ isOpen, onClose, onToggleJudge }: CommandPalett
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
-        e.preventDefault();
-        onClose();
-      }
       if (e.key === "Escape" && isOpen) {
         onClose();
       }
@@ -93,7 +89,12 @@ export function CommandPalette({ isOpen, onClose, onToggleJudge }: CommandPalett
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 bg-bg-0/80 backdrop-blur-sm p-4">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Command palette"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-24 bg-bg-0/80 backdrop-blur-sm p-4"
+    >
       <div className="max-w-xl w-full p-4 rounded-card border border-line-3 bg-bg-2 shadow-2xl space-y-3">
         <input
           type="text"

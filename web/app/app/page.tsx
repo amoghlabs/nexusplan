@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
+import { AlertTriangle } from "lucide-react";
 import {
   EventSnapshot,
   HealthResponse,
@@ -16,7 +17,7 @@ import { KpiRow } from "@/components/app/KpiRow";
 import { LoopDial, PhaseType } from "@/components/app/LoopDial";
 import { PlanBoard } from "@/components/app/PlanBoard";
 import { ActivityFeed } from "@/components/app/ActivityFeed";
-import { DecisionInspector } from "@/components/app/DecisionInspector";
+import { DecisionData, DecisionInspector, VerificationData } from "@/components/app/DecisionInspector";
 import { VendorsTable } from "@/components/app/VendorsTable";
 import { OutboxPanel } from "@/components/app/OutboxPanel";
 import { SimDock } from "@/components/app/SimDock";
@@ -25,16 +26,24 @@ import { CommandPalette } from "@/components/app/CommandPalette";
 
 export default function CommandCenterPage() {
   const [snapshot, setSnapshot] = useState<EventSnapshot | null>(null);
-  const [health, setHealth] = useState<HealthResponse | null>(null);
+  const [health, setHealth] = useState<(HealthResponse & { isOffline?: boolean }) | null>(null);
   const [outbox, setOutbox] = useState<OutboxItem[]>([]);
   const [events, setEvents] = useState<SSEMessage[]>([]);
   const [currentPhase, setCurrentPhase] = useState<PhaseType>("idle");
   const [phaseTimings, setPhaseTimings] = useState<Record<string, number>>({});
   const [loopStatus, setLoopStatus] = useState<"idle" | "running" | "done" | "failed">("idle");
-  const [latestDecision, setLatestDecision] = useState<unknown>(null);
-  const [latestVerification, setLatestVerification] = useState<unknown>(null);
+  const [latestDecision, setLatestDecision] = useState<DecisionData | null>(null);
+  const [latestVerification, setLatestVerification] = useState<VerificationData | null>(null);
   const [isJudgeOpen, setIsJudgeOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
+
+  // Open Judge Mode automatically when navigated to /app?judge=1
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("judge") === "1") {
+      setIsJudgeOpen(true);
+    }
+  }, []);
 
   // Initial load
   const loadData = useCallback(async () => {
@@ -75,9 +84,9 @@ export default function CommandCenterPage() {
           }));
         }
       } else if (msg.type === "decision.ready") {
-        setLatestDecision(msg.payload);
+        setLatestDecision(msg.payload as DecisionData);
       } else if (msg.type === "verify.result") {
-        setLatestVerification(msg.payload);
+        setLatestVerification(msg.payload as VerificationData);
       } else if (msg.type === "loop.finished") {
         setLoopStatus("done");
         setCurrentPhase("idle");
@@ -120,9 +129,16 @@ export default function CommandCenterPage() {
   return (
     <div className="min-h-screen p-6 max-w-7xl mx-auto flex flex-col gap-6 relative">
       {/* Offline Fallback Banner per SPEC §9 */}
-      {(health as any)?.isOffline && (
-        <div className="p-3 rounded-sm bg-reason-bg border border-reason/40 text-reason text-xs font-mono flex items-center justify-between">
-          <span className="font-semibold">⚠️ Backend offline — showing a recorded run.</span>
+      {health?.isOffline && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="p-3 rounded-sm bg-reason-bg border border-reason/40 text-reason text-xs font-mono flex items-center justify-between"
+        >
+          <span className="font-semibold inline-flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Backend offline — showing a recorded run.</span>
+          </span>
           <span className="text-[11px] text-text-4">Recorded sandbox session (2:00 PM cutoff)</span>
         </div>
       )}
@@ -137,7 +153,7 @@ export default function CommandCenterPage() {
 
       {/* KPI Row */}
       <KpiRow
-        confirmedRsvps={confirmedCount || 96}
+        confirmedRsvps={snapshot ? confirmedCount : 0}
         plannedHeadcount={plannedHeadcount}
         cateringQty={cateringQty}
         foodBudget={foodBudget}

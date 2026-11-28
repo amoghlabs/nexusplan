@@ -29,7 +29,10 @@ export function ActivityFeed({ events }: ActivityFeedProps) {
     if (evt.type === "action.done") return `Action completed: ${p.type}`;
     if (evt.type === "action.failed") return `Action failed: ${p.type} (${p.error || "error"})`;
     if (evt.type === "verify.result") return `Read-back verification: ${p.verified ? "CONSISTENT ✓" : "NEEDS ATTENTION ✗"}`;
-    if (evt.type === "loop.finished") return `Loop finished: saved ₹${(p.summary as any)?.saved ?? 0}`;
+    if (evt.type === "loop.finished") {
+      const summary = p.summary as { saved?: number } | undefined;
+      return `Loop finished: saved ₹${summary?.saved ?? 0}`;
+    }
     return `Event: ${evt.type}`;
   };
 

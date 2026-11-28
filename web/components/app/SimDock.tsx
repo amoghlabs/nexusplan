@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { Zap } from "lucide-react";
 import {
   simReplay2pm,
   simAddRsvps,
@@ -72,7 +73,10 @@ export function SimDock({ onActionComplete }: SimDockProps) {
               disabled={isLoading}
               className="w-full py-2.5 px-3 rounded-sm bg-observe-bg text-observe border border-observe/40 hover:bg-observe hover:text-bg-0 text-xs font-mono font-bold transition-all text-left flex items-center justify-between"
             >
-              <span>⚡ Replay the 2:00 PM problem</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Zap className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Replay the 2:00 PM problem</span>
+              </span>
               <span className="text-[10px]">88→96</span>
             </button>
 

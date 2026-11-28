@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { simReplay2pm } from "@/lib/api";
+import { Zap } from "lucide-react";
 
 interface JudgeOverlayProps {
   isOpen: boolean;
@@ -63,7 +63,12 @@ export function JudgeOverlay({ isOpen, onClose, onRunReplay }: JudgeOverlayProps
   const step = STEPS[currentStep];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-8 bg-bg-0/80 backdrop-blur-sm p-4">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Judge mode guided walkthrough"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-8 bg-bg-0/80 backdrop-blur-sm p-4"
+    >
       <div className="max-w-2xl w-full p-6 rounded-card border border-observe/40 bg-bg-2 shadow-2xl space-y-4">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-line-1 pb-3">
@@ -87,11 +92,10 @@ export function JudgeOverlay({ isOpen, onClose, onRunReplay }: JudgeOverlayProps
             <button
               key={s.num}
               onClick={() => setCurrentStep(idx)}
-              className={`flex-1 py-1.5 px-2 rounded-sm text-xs font-mono transition-all text-center ${
-                currentStep === idx
+              className={`flex-1 py-1.5 px-2 rounded-sm text-xs font-mono transition-all text-center ${currentStep === idx
                   ? "bg-observe text-bg-0 font-bold"
                   : "bg-bg-3 text-text-3 hover:text-text-1"
-              }`}
+                }`}
             >
               {s.num}. {s.title}
             </button>
@@ -114,9 +118,10 @@ export function JudgeOverlay({ isOpen, onClose, onRunReplay }: JudgeOverlayProps
         <div className="flex items-center justify-between pt-2">
           <button
             onClick={() => onRunReplay()}
-            className="px-4 py-2 rounded-sm bg-observe-bg text-observe border border-observe/40 hover:bg-observe hover:text-bg-0 text-xs font-mono font-bold transition-all"
+            className="px-4 py-2 rounded-sm bg-observe-bg text-observe border border-observe/40 hover:bg-observe hover:text-bg-0 text-xs font-mono font-bold transition-all inline-flex items-center gap-1.5"
           >
-            ⚡ Trigger Replay from this step
+            <Zap className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>Trigger Replay from this step</span>
           </button>
 
           <div className="flex items-center gap-2">

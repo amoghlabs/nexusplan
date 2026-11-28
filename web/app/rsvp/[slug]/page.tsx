@@ -43,8 +43,8 @@ export default function PublicRsvpPage({ params }: PageProps) {
       }
 
       setSubmitted(true);
-    } catch (err: any) {
-      setErrorMsg(err.message || "Failed to submit RSVP. Please try again.");
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : "Failed to submit RSVP. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -62,7 +62,7 @@ export default function PublicRsvpPage({ params }: PageProps) {
         <span className="text-xs font-mono text-text-4">OFFICIAL REGISTRATION</span>
       </header>
 
-      <main className="max-w-md mx-auto w-full my-auto py-8">
+      <div className="max-w-md mx-auto w-full my-auto py-8">
         <div className="p-8 rounded-card border border-line-2 bg-bg-2 shadow-2xl space-y-6">
           {/* Event Header */}
           <div className="space-y-2 border-b border-line-1 pb-6">
@@ -173,7 +173,7 @@ export default function PublicRsvpPage({ params }: PageProps) {
             </form>
           )}
         </div>
-      </main>
+      </div>
 
       <footer className="max-w-md mx-auto w-full pb-6 text-center text-xs font-mono text-text-4">
         Powered by NexusPlan Closed-Loop Agent · Neural Nexus Track 06

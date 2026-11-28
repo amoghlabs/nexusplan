@@ -47,7 +47,7 @@ export default function SetupWizardPage() {
         <span className="text-xs font-mono text-text-4">STEP {step} OF 3</span>
       </header>
 
-      <main className="my-auto py-8">
+      <div className="my-auto py-8">
         <div className="p-8 rounded-card border border-line-2 bg-bg-2 shadow-2xl space-y-6">
           {/* Step Stepper Header */}
           <div className="flex items-center justify-between border-b border-line-1 pb-4">
@@ -256,7 +256,7 @@ export default function SetupWizardPage() {
             )}
           </div>
         </div>
-      </main>
+      </div>
 
       <footer className="text-center text-xs font-mono text-text-4">
         NexusPlan Event Configuration · Neural Nexus
