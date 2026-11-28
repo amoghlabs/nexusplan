@@ -153,6 +153,8 @@ export default function AuditPage() {
             <button
               key={phase}
               onClick={() => setPhaseFilter(phase)}
+              aria-pressed={phaseFilter === phase}
+              aria-label={`Filter by ${phase} phase`}
               className={`px-3 py-1 rounded-sm text-xs font-mono transition-colors ${
                 phaseFilter === phase
                   ? "bg-bg-4 text-text-1 border border-line-3 font-bold"
@@ -166,21 +168,24 @@ export default function AuditPage() {
 
         <div className="flex items-center gap-3 w-full sm:w-auto">
           <input
-            type="text"
+            type="search"
             placeholder="Search action or hash…"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
+            aria-label="Search audit entries by action type or hash"
             className="px-3 py-1.5 rounded-sm bg-bg-4 border border-line-2 text-xs font-mono text-text-1 focus:outline-none focus:border-observe flex-1 sm:w-60"
           />
 
           <button
             onClick={() => exportAuditAsJSON(entries)}
+            aria-label="Export audit log as JSON"
             className="px-3 py-1.5 rounded-sm bg-bg-3 hover:bg-bg-4 text-xs font-mono text-text-2 border border-line-2 transition-colors"
           >
             JSON ↓
           </button>
           <button
             onClick={() => exportAuditAsCSV(entries)}
+            aria-label="Export audit log as CSV"
             className="px-3 py-1.5 rounded-sm bg-bg-3 hover:bg-bg-4 text-xs font-mono text-text-2 border border-line-2 transition-colors"
           >
             CSV ↓
@@ -191,17 +196,17 @@ export default function AuditPage() {
       {/* Audit Log Table */}
       <div className="rounded-card border border-line-2 bg-bg-2 overflow-hidden shadow-card">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs font-mono">
+          <table className="w-full text-left text-xs font-mono" aria-label="Cryptographic audit log">
             <thead>
               <tr className="border-b border-line-1 text-text-4 uppercase tracking-wider bg-bg-1">
-                <th className="py-3 px-3">Seq</th>
-                <th className="py-3 px-3">Time</th>
-                <th className="py-3 px-3">Phase</th>
-                <th className="py-3 px-3">Action Type</th>
-                <th className="py-3 px-3">Summary</th>
-                <th className="py-3 px-3">Before → After</th>
-                <th className="py-3 px-3">Verified</th>
-                <th className="py-3 px-3 text-right">SHA-256 Hash</th>
+                <th scope="col" className="py-3 px-3">Seq</th>
+                <th scope="col" className="py-3 px-3">Time</th>
+                <th scope="col" className="py-3 px-3">Phase</th>
+                <th scope="col" className="py-3 px-3">Action Type</th>
+                <th scope="col" className="py-3 px-3">Summary</th>
+                <th scope="col" className="py-3 px-3">Before → After</th>
+                <th scope="col" className="py-3 px-3">Verified</th>
+                <th scope="col" className="py-3 px-3 text-right">SHA-256 Hash</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line-1 text-text-2">

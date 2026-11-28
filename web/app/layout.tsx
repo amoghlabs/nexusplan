@@ -40,7 +40,8 @@ export default function RootLayout({
       className={`${bricolage.variable} ${instrument.variable} ${jetbrains.variable}`}
     >
       <body className="bg-bg-0 text-text-1 antialiased min-h-screen flex flex-col selection:bg-observe selection:text-bg-0">
-        <main className="flex-1">{children}</main>
+        <a href="#main-content" className="skip-link">Skip to main content</a>
+        <main id="main-content" className="flex-1">{children}</main>
         <footer className="w-full border-t border-line-1 bg-bg-1 py-3 px-6 text-center text-[11px] font-mono tracking-widest text-text-3 uppercase">
           NEURAL NEXUS / ASCENDANT AGENTS / TRACK 06
         </footer>

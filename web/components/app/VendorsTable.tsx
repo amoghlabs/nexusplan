@@ -7,9 +7,10 @@ import { formatINR } from "@/lib/format";
 interface VendorsTableProps {
   vendors: VendorItem[];
   onVendorUpdated?: () => void;
+  isLoading?: boolean;
 }
 
-export function VendorsTable({ vendors, onVendorUpdated }: VendorsTableProps) {
+export function VendorsTable({ vendors, onVendorUpdated, isLoading }: VendorsTableProps) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [tempPrice, setTempPrice] = useState<number>(300);
   const [isUpdating, setIsUpdating] = useState(false);
@@ -49,16 +50,25 @@ export function VendorsTable({ vendors, onVendorUpdated }: VendorsTableProps) {
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-xs font-mono">
+        {isLoading ? (
+          <div className="py-10 text-center text-xs font-mono text-text-4" aria-live="polite" aria-busy="true">
+            <span className="animate-pulse">Loading vendors…</span>
+          </div>
+        ) : vendors.length === 0 ? (
+          <div className="py-10 text-center text-xs font-mono text-text-4">
+            No vendor commitments recorded yet. Run a loop replay to populate.
+          </div>
+        ) : (
+        <table className="w-full text-left text-xs font-mono" aria-label="Vendor commitments">
           <thead>
             <tr className="border-b border-line-1 text-text-4 uppercase tracking-wider">
-              <th className="py-2.5 px-3">Vendor / Role</th>
-              <th className="py-2.5 px-3">Price / Plate</th>
-              <th className="py-2.5 px-3">Min Order</th>
-              <th className="py-2.5 px-3">Change Cutoff</th>
-              <th className="py-2.5 px-3">Notified Qty</th>
-              <th className="py-2.5 px-3">Status</th>
-              <th className="py-2.5 px-3 text-right">Action</th>
+              <th scope="col" className="py-2.5 px-3">Vendor / Role</th>
+              <th scope="col" className="py-2.5 px-3">Price / Plate</th>
+              <th scope="col" className="py-2.5 px-3">Min Order</th>
+              <th scope="col" className="py-2.5 px-3">Change Cutoff</th>
+              <th scope="col" className="py-2.5 px-3">Notified Qty</th>
+              <th scope="col" className="py-2.5 px-3">Status</th>
+              <th scope="col" className="py-2.5 px-3 text-right">Action</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line-1 text-text-2">
@@ -115,6 +125,8 @@ export function VendorsTable({ vendors, onVendorUpdated }: VendorsTableProps) {
                           <button
                             onClick={() => handleSave(vendor.id)}
                             disabled={isUpdating}
+                            data-compact
+                            aria-label={`Save price for ${vendor.name}`}
                             className="px-2 py-1 rounded-sm bg-observe-bg text-observe border border-line-2 hover:bg-bg-3 font-semibold"
                           >
                             Save
@@ -122,6 +134,8 @@ export function VendorsTable({ vendors, onVendorUpdated }: VendorsTableProps) {
                           <button
                             onClick={() => setEditingId(null)}
                             disabled={isUpdating}
+                            data-compact
+                            aria-label="Cancel edit"
                             className="px-2 py-1 rounded-sm bg-bg-4 text-text-4 hover:text-text-2"
                           >
                             Cancel
@@ -130,6 +144,8 @@ export function VendorsTable({ vendors, onVendorUpdated }: VendorsTableProps) {
                       ) : (
                         <button
                           onClick={() => handleStartEdit(vendor)}
+                          data-compact
+                          aria-label={`Edit price for ${vendor.name}`}
                           className="px-2.5 py-1 rounded-sm bg-bg-3 text-text-3 hover:text-text-1 border border-line-2 transition-colors"
                         >
                           Edit Price
@@ -142,6 +158,7 @@ export function VendorsTable({ vendors, onVendorUpdated }: VendorsTableProps) {
             })}
           </tbody>
         </table>
+        )}
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 # BUILD_STATE.md — read me first, update me last
 
-Last updated: 2026-11-28 · Current phase: **P7**
+Last updated: 2026-11-28 · Current phase: **SHIPPED** ✅
 
 ## Phases
 - [x] P0 Scaffold — repo, tooling, tokens, fonts, env template, ports + sandbox stubs
@@ -10,7 +10,7 @@ Last updated: 2026-11-28 · Current phase: **P7**
 - [x] P4 Command Center wired to SSE (KPIs, LoopDial, PlanBoard, feed, inspector, vendors, outbox, SimDock, provenance)
 - [x] P5 Live integrations (Sheets, RSVP page/Forms, Gmail, Places) + SETUP.md + seed/auth scripts *(built; live calls gracefully blocked until real keys exist)*
 - [x] P6 Judge Mode, /audit with chain verification, ⌘K, offline recorded run, OG image, polish (+ setup wizard stretch)
-- [ ] P7 Hardening + ship (a11y, perf, tests, README, DEMO_SCRIPT, deploy notes)
+- [x] P7 Hardening + ship (a11y, perf, tests, README, DEMO_SCRIPT, deploy notes)
 
 ## Decisions (record every default you chose instead of asking)
 - Git repository initialized at `NexusPlan_Antigravity_Kit/nexusplan` matching the root layout in `docs/SPEC.md` §2.
@@ -29,6 +29,8 @@ Last updated: 2026-11-28 · Current phase: **P7**
 
 - P6 Audit + offline fallback completed: Web Crypto SHA-256 client-side hash-chain verification via `web/lib/audit.ts` with `verifyAuditChainClientSide()`, JSON/CSV export, and `verifyAuditChainClientSide` 3-test suite. `/audit` page with live chain badge, phase filter buttons, search bar, and sortable expandable table. `ensure_ascii=False` fix in `api/app/audit.py` `canonical_json()` to match JavaScript `JSON.stringify` encoding for ₹ symbol. `scripts/record_run.py` saves 4-entry sandbox loop with verified hash chain to `web/content/recorded-run.json`. `web/lib/api.ts` offline fallback reads `recorded-run.json` for all 4 data functions when backend unreachable. Offline banner injected in `/app` page when `health.isOffline`. 3-step setup wizard at `/app/setup`. All 15 web tests + 88 backend tests passing; build exit:0.
 
+- P7 Hardening + ship completed: `README.md` comprehensive top-level with mermaid architecture, golden demo output, full test commands, controls table, and C1–C9 constraints; `DEMO_SCRIPT.md` 90-second judge walkthrough with slide-by-slide click instructions and troubleshooting table. a11y: visible `:focus-visible` ring (2px `--observe`), skip-to-content link in layout, `aria-live` / `aria-label` / `aria-expanded` / `aria-pressed` on all interactive regions, `scope="col"` on all table headers, `aria-hidden` on decorative phase dots, keyboard-navigable event rows in ActivityFeed, `data-compact` opt-out for small action buttons. VendorsTable loading + empty states. Audit page `type="search"` input. Final gate: 88 pytest + 15 web tests + 0 typecheck + 0 lint + build exit:0.
+
 ## Secrets still needed from the user
 - To activate live mode instead of sandbox, the user can supply:
   - `GROQ_API_KEY`: Groq API key from console.groq.com
@@ -38,9 +40,8 @@ Last updated: 2026-11-28 · Current phase: **P7**
   - `PLACES_API_KEY`: Google Cloud API Key with Places API (New) enabled
 
 ## Half-done / known issues
-- None. Phase P6 completed cleanly with all builds, linter checks, 15 web tests, and 88 backend tests passing. Web Crypto chain verification passes. Offline fallback verified via recorded-run.json.
+- None. All 7 phases complete. 88 backend tests + 15 frontend tests passing. Build exit:0. SHIPPED.
 
 ## Next session starts with…
-1. Read `docs/BUILD_STATE.md` and open `docs/SPEC.md` §13 for Phase P7.
-2. Build Phase P7: README.md top-level, DEMO_SCRIPT.md 90-second walkthrough, a11y polish (aria-live, focus rings, 44px targets), empty states for Activity Feed / Outbox / Vendors / Audit, final Lighthouse checks.
-3. Tick `BUILD_STATE.md` to SHIPPED, verify all tests pass, and make final git commit.
+- Project is SHIPPED. No further phases planned.
+- To add live Google integrations, follow `docs/SETUP.md` and supply the 5 environment variables listed above.

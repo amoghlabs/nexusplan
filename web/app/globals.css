@@ -69,6 +69,37 @@ body {
   border: 1px dashed color-mix(in srgb, var(--observe) 12%, transparent);
 }
 
+/* ── Accessibility: visible focus ring using design tokens ──────────────── */
+:focus-visible {
+  outline: 2px solid var(--observe);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Skip-to-content link (screen-reader / keyboard users) */
+.skip-link {
+  position: absolute;
+  top: -9999px;
+  left: 0;
+  z-index: 10000;
+  padding: 0.5rem 1rem;
+  background: var(--observe);
+  color: var(--bg-0);
+  font-size: 0.75rem;
+  font-family: var(--font-jetbrains, monospace);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+/* Minimum 44 × 44 px tap targets on interactive elements */
+button:not([data-compact]),
+[role="button"]:not([data-compact]) {
+  min-height: 2.75rem;
+}
+
 /* Subtle SVG grain overlay (3-4% opacity) */
 .grain-overlay {
   position: fixed;
