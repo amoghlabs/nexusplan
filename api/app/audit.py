@@ -6,7 +6,7 @@ from app.models import ActionLogEntry
 
 def canonical_json(obj: Dict[str, Any]) -> str:
     """Produces deterministic, canonical JSON for hashing."""
-    return json.dumps(obj, sort_keys=True, separators=(",", ":"))
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
 
 
 class AuditTrail:

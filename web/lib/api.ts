@@ -103,30 +103,48 @@ export interface OutboxItem {
   message_id?: string;
 }
 
+import recordedRunData from "@/content/recorded-run.json";
+
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
-export async function fetchHealth(): Promise<HealthResponse> {
-  const res = await fetch(`${API_BASE}/health`, { cache: "no-store" });
-  if (!res.ok) throw new Error(`Health check failed with status ${res.status}`);
-  return res.json();
+export async function fetchHealth(): Promise<HealthResponse & { isOffline?: boolean }> {
+  try {
+    const res = await fetch(`${API_BASE}/health`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`Health check failed with status ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    return { ...(recordedRunData.health as HealthResponse), isOffline: true };
+  }
 }
 
 export async function fetchEvent(): Promise<EventSnapshot> {
-  const res = await fetch(`${API_BASE}/event`, { cache: "no-store" });
-  if (!res.ok) throw new Error(`Fetch event failed with status ${res.status}`);
-  return res.json();
+  try {
+    const res = await fetch(`${API_BASE}/event`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`Fetch event failed with status ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    return recordedRunData.snapshot as unknown as EventSnapshot;
+  }
 }
 
 export async function fetchAudit(verify = true): Promise<AuditResponse> {
-  const res = await fetch(`${API_BASE}/audit?verify=${verify}`, { cache: "no-store" });
-  if (!res.ok) throw new Error(`Fetch audit failed with status ${res.status}`);
-  return res.json();
+  try {
+    const res = await fetch(`${API_BASE}/audit?verify=${verify}`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`Fetch audit failed with status ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    return recordedRunData.audit_trail as unknown as AuditResponse;
+  }
 }
 
 export async function fetchOutbox(): Promise<{ outbox: OutboxItem[] }> {
-  const res = await fetch(`${API_BASE}/outbox`, { cache: "no-store" });
-  if (!res.ok) throw new Error(`Fetch outbox failed with status ${res.status}`);
-  return res.json();
+  try {
+    const res = await fetch(`${API_BASE}/outbox`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`Fetch outbox failed with status ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    return { outbox: recordedRunData.outbox as OutboxItem[] };
+  }
 }
 
 export async function runManualLoop(): Promise<unknown> {

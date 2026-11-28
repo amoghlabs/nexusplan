@@ -1,36 +1,1187 @@
 {
-  "event": {
-    "name": "Neural Nexus Meet-Up",
-    "planned_headcount": 150,
-    "venue_name": "Hall A",
-    "venue_capacity": 200,
-    "confirmed_rsvps": 96,
-    "catering_qty": 105,
-    "food_budget": 31500,
-    "savings": 13500,
-    "status": "consistent"
+  "recorded_at": "2026-11-10T14:00:15+05:30",
+  "scenario": "2:00 PM cutoff problem: 150 planned, 96 confirmed, catering cut 150 -> 105, saved \u20b913,500",
+  "is_offline_recording": true,
+  "health": {
+    "status": "ok",
+    "data_mode": "sandbox",
+    "mail_mode": "draft",
+    "model": "rules-engine",
+    "integrations": {
+      "sheets": "sandbox",
+      "gmail": "sandbox",
+      "places": "sandbox",
+      "groq": "fallback"
+    }
   },
-  "actions": [
-    {
-      "seq": 1,
-      "phase": "observe",
-      "summary": "Window closed. 96 RSVPs confirmed (planned 150)."
+  "snapshot": {
+    "event": {
+      "name": "Neural Nexus Meet-Up",
+      "event_start": "2026-11-17T10:00:00+05:30",
+      "venue_name": "Hall A",
+      "venue_capacity": 200,
+      "planned_headcount": 150,
+      "rsvp_cutoff": "14:00",
+      "rsvp_window": "closed",
+      "per_plate": 300,
+      "buffer_pct": 10,
+      "replan_threshold_meals": 5,
+      "food_budget_ceiling": 45000,
+      "total_budget": 84000,
+      "catering_qty": 105,
+      "food_budget": 31500,
+      "status": "consistent",
+      "last_run_id": null,
+      "updated_at": "2026-11-10T14:00:00+05:30"
     },
-    {
-      "seq": 2,
-      "phase": "reason",
-      "summary": "Policy band evaluated: target 105 meals. Savings ₹13,500. C1-C9 passed."
+    "rsvps": [
+      {
+        "id": "rsvp_1",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 1",
+        "email": "guest1@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_2",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 2",
+        "email": "guest2@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_3",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 3",
+        "email": "guest3@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_4",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 4",
+        "email": "guest4@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_5",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 5",
+        "email": "guest5@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_6",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 6",
+        "email": "guest6@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_7",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 7",
+        "email": "guest7@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_8",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 8",
+        "email": "guest8@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_9",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 9",
+        "email": "guest9@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_10",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 10",
+        "email": "guest10@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_11",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 11",
+        "email": "guest11@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_12",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 12",
+        "email": "guest12@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_13",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 13",
+        "email": "guest13@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_14",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 14",
+        "email": "guest14@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_15",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 15",
+        "email": "guest15@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_16",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 16",
+        "email": "guest16@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_17",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 17",
+        "email": "guest17@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_18",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 18",
+        "email": "guest18@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_19",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 19",
+        "email": "guest19@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_20",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 20",
+        "email": "guest20@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_21",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 21",
+        "email": "guest21@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_22",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 22",
+        "email": "guest22@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_23",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 23",
+        "email": "guest23@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_24",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 24",
+        "email": "guest24@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_25",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 25",
+        "email": "guest25@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_26",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 26",
+        "email": "guest26@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_27",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 27",
+        "email": "guest27@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_28",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 28",
+        "email": "guest28@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_29",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 29",
+        "email": "guest29@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_30",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 30",
+        "email": "guest30@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_31",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 31",
+        "email": "guest31@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_32",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 32",
+        "email": "guest32@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_33",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 33",
+        "email": "guest33@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_34",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 34",
+        "email": "guest34@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_35",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 35",
+        "email": "guest35@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_36",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 36",
+        "email": "guest36@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_37",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 37",
+        "email": "guest37@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_38",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 38",
+        "email": "guest38@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_39",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 39",
+        "email": "guest39@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_40",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 40",
+        "email": "guest40@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_41",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 41",
+        "email": "guest41@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_42",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 42",
+        "email": "guest42@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_43",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 43",
+        "email": "guest43@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_44",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 44",
+        "email": "guest44@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_45",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 45",
+        "email": "guest45@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_46",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 46",
+        "email": "guest46@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_47",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 47",
+        "email": "guest47@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_48",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 48",
+        "email": "guest48@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_49",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 49",
+        "email": "guest49@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_50",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 50",
+        "email": "guest50@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_51",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 51",
+        "email": "guest51@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_52",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 52",
+        "email": "guest52@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_53",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 53",
+        "email": "guest53@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_54",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 54",
+        "email": "guest54@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_55",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 55",
+        "email": "guest55@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_56",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 56",
+        "email": "guest56@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_57",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 57",
+        "email": "guest57@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_58",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 58",
+        "email": "guest58@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_59",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 59",
+        "email": "guest59@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_60",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 60",
+        "email": "guest60@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_61",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 61",
+        "email": "guest61@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_62",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 62",
+        "email": "guest62@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_63",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 63",
+        "email": "guest63@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_64",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 64",
+        "email": "guest64@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_65",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 65",
+        "email": "guest65@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_66",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 66",
+        "email": "guest66@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_67",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 67",
+        "email": "guest67@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_68",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 68",
+        "email": "guest68@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_69",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 69",
+        "email": "guest69@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_70",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 70",
+        "email": "guest70@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_71",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 71",
+        "email": "guest71@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_72",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 72",
+        "email": "guest72@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_73",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 73",
+        "email": "guest73@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_74",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 74",
+        "email": "guest74@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_75",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 75",
+        "email": "guest75@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_76",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 76",
+        "email": "guest76@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_77",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 77",
+        "email": "guest77@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_78",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 78",
+        "email": "guest78@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_79",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 79",
+        "email": "guest79@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_80",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 80",
+        "email": "guest80@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_81",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 81",
+        "email": "guest81@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_82",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 82",
+        "email": "guest82@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_83",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 83",
+        "email": "guest83@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_84",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 84",
+        "email": "guest84@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_85",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 85",
+        "email": "guest85@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_86",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 86",
+        "email": "guest86@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_87",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 87",
+        "email": "guest87@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_88",
+        "ts": "2026-11-10T13:00:00+05:30",
+        "name": "Guest 88",
+        "email": "guest88@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_89",
+        "ts": "2026-11-10T13:50:00+05:30",
+        "name": "Guest 89",
+        "email": "guest89@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_90",
+        "ts": "2026-11-10T13:51:00+05:30",
+        "name": "Guest 90",
+        "email": "guest90@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_91",
+        "ts": "2026-11-10T13:52:00+05:30",
+        "name": "Guest 91",
+        "email": "guest91@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_92",
+        "ts": "2026-11-10T13:53:00+05:30",
+        "name": "Guest 92",
+        "email": "guest92@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_93",
+        "ts": "2026-11-10T13:54:00+05:30",
+        "name": "Guest 93",
+        "email": "guest93@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_94",
+        "ts": "2026-11-10T13:55:00+05:30",
+        "name": "Guest 94",
+        "email": "guest94@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_95",
+        "ts": "2026-11-10T13:56:00+05:30",
+        "name": "Guest 95",
+        "email": "guest95@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      },
+      {
+        "id": "rsvp_96",
+        "ts": "2026-11-10T13:57:00+05:30",
+        "name": "Guest 96",
+        "email": "guest96@example.org",
+        "guests": 1,
+        "status": "confirmed",
+        "source": "simulator"
+      }
+    ],
+    "budget": [
+      {
+        "category": "Venue",
+        "allocated": 24000,
+        "note": "Hall A campus booking"
+      },
+      {
+        "category": "Food",
+        "allocated": 31500,
+        "note": "Catering allocation"
+      },
+      {
+        "category": "Vendor/AV",
+        "allocated": 15000,
+        "note": "LightWorks AV"
+      }
+    ],
+    "vendors": [
+      {
+        "id": "v1",
+        "name": "Annapurna Caterers",
+        "category": "catering",
+        "email": "vendor@example.org",
+        "price_per_plate": 300,
+        "min_order": 50,
+        "change_cutoff_hours": 24,
+        "last_notified_qty": 150,
+        "status": "active"
+      },
+      {
+        "id": "v2",
+        "name": "Campus Events Office",
+        "category": "venue",
+        "email": "vendor@example.org",
+        "price_per_plate": null,
+        "min_order": null,
+        "change_cutoff_hours": 48,
+        "last_notified_qty": null,
+        "status": "active"
+      },
+      {
+        "id": "v3",
+        "name": "LightWorks AV",
+        "category": "av",
+        "email": "vendor@example.org",
+        "price_per_plate": null,
+        "min_order": null,
+        "change_cutoff_hours": 24,
+        "last_notified_qty": null,
+        "status": "active"
+      }
+    ],
+    "action_log": []
+  },
+  "loop_result": {
+    "run_id": "run_6274660b",
+    "trigger": "recorded_run",
+    "status": "ok",
+    "decision": {
+      "summary": "Policy evaluated: target 105 meals. Saved \u20b913,500.",
+      "severity": "minor",
+      "drivers": [
+        "rsvp_headcount"
+      ],
+      "actions": [
+        {
+          "type": "set_catering_qty",
+          "params": {
+            "qty": 105,
+            "prev_qty": 150
+          },
+          "rationale": "Revised catering quantity to match policy band."
+        },
+        {
+          "type": "set_food_budget",
+          "params": {
+            "amount": 31500,
+            "prev_amount": 45000
+          },
+          "rationale": "Updated food budget allocation."
+        },
+        {
+          "type": "draft_vendor_email",
+          "params": {
+            "to": "vendor@example.org",
+            "subject": "Update: Neural Nexus Meet-Up Catering Quantity",
+            "body": "Dear Caterer,\n\nWe are adjusting our catering order from 150 to 105 meals due to final confirmed RSVPs (96).\nTotal revised amount: \u20b931,500.\n\nPlease confirm receipt.\n\nSent by NexusPlan on behalf of Neural Nexus Team"
+          },
+          "rationale": "Drafted email to update caterer with final headcount."
+        },
+        {
+          "type": "notify_organizer",
+          "params": {
+            "summary": "Catering adjusted to 105 meals. Saved \u20b913,500."
+          },
+          "rationale": "Informed organizer of revised budget and headcount."
+        }
+      ],
+      "constraints_checked": [
+        {
+          "id": "C1",
+          "passed": true,
+          "detail": "C1 Never under-feed: catering 105 >= confirmed 96"
+        },
+        {
+          "id": "C2",
+          "passed": true,
+          "detail": "C2 Within venue capacity: 105 <= 200"
+        },
+        {
+          "id": "C3",
+          "passed": true,
+          "detail": "C3 Food budget ceiling: \u20b931,500 <= \u20b945,000"
+        },
+        {
+          "id": "C4",
+          "passed": true,
+          "detail": "C4 Upper band limit: 105 <= 105 (window closed)"
+        },
+        {
+          "id": "C5",
+          "passed": true,
+          "detail": "C5 Max single-step cut 50%: current 150 -> new 105"
+        },
+        {
+          "id": "C6",
+          "passed": true,
+          "detail": "C6 Minimum vendor order: 105 >= 50"
+        },
+        {
+          "id": "C7",
+          "passed": true,
+          "detail": "C7 Vendor change cutoff: 24h remaining >= 24h cutoff"
+        },
+        {
+          "id": "C8",
+          "passed": true,
+          "detail": "C8 Allowlisted recipient: vendor@example.org"
+        },
+        {
+          "id": "C9",
+          "passed": true,
+          "detail": "C9 Idempotent vendor notification: last notified 150, new 105"
+        }
+      ],
+      "confidence": 1.0,
+      "needs_organizer": false
     },
-    {
-      "seq": 3,
-      "phase": "act",
-      "summary": "Updated Catering Qty: 150 -> 105. Drafted vendor update to Annapurna Caterers."
+    "actions": [
+      {
+        "type": "set_catering_qty",
+        "status": "done",
+        "qty": 105
+      },
+      {
+        "type": "set_food_budget",
+        "status": "done",
+        "amount": 31500
+      },
+      {
+        "type": "draft_vendor_email",
+        "status": "done",
+        "draft_id": "draft_e669e9df"
+      },
+      {
+        "type": "notify_organizer",
+        "status": "done",
+        "message": "Catering adjusted to 105 meals. Saved \u20b913,500."
+      }
+    ],
+    "verification": {
+      "verified": true,
+      "status": "consistent",
+      "ledger": [
+        {
+          "cell": "Event!catering_qty",
+          "field": "catering_qty",
+          "expected": 105,
+          "actual": 105,
+          "matched": true
+        },
+        {
+          "cell": "Event!food_budget",
+          "field": "food_budget",
+          "expected": 31500,
+          "actual": 31500,
+          "matched": true
+        },
+        {
+          "cell": "Budget!Food",
+          "field": "budget_tab_food",
+          "expected": 31500,
+          "actual": 31500,
+          "matched": true
+        }
+      ],
+      "actual_qty": 105,
+      "expected_qty": 105,
+      "actual_food_budget": 31500,
+      "expected_food_budget": 31500,
+      "policy_status": "consistent",
+      "savings": 13500
     },
+    "summary": {
+      "before": 150,
+      "after": 105,
+      "saved": 13500,
+      "duration_ms": 8,
+      "reasoner": "rules_fallback",
+      "model": "rules-engine"
+    }
+  },
+  "audit_trail": {
+    "entries": [
+      {
+        "seq": 1,
+        "ts": "2026-11-21T06:51:01.052943+00:00",
+        "run_id": "run_6274660b",
+        "phase": "act",
+        "action_type": "set_catering_qty",
+        "summary": "Catering quantity set to 105",
+        "before": "150",
+        "after": "105",
+        "status": "done",
+        "verified": true,
+        "prev_hash": "GENESIS",
+        "hash": "e0ec1154525f81568384ef0adfbda5fe56b2f5170cdad52e4ab46829bd04eba5"
+      },
+      {
+        "seq": 2,
+        "ts": "2026-11-21T06:51:01.055227+00:00",
+        "run_id": "run_6274660b",
+        "phase": "act",
+        "action_type": "set_food_budget",
+        "summary": "Food budget updated to \u20b931,500",
+        "before": "45000",
+        "after": "31500",
+        "status": "done",
+        "verified": true,
+        "prev_hash": "e0ec1154525f81568384ef0adfbda5fe56b2f5170cdad52e4ab46829bd04eba5",
+        "hash": "661bfd41dc68deeab8ab57d11ae79eec3a75641a3a50ce0873bf4a8de379c956"
+      },
+      {
+        "seq": 3,
+        "ts": "2026-11-21T06:51:01.058988+00:00",
+        "run_id": "run_6274660b",
+        "phase": "act",
+        "action_type": "draft_vendor_email",
+        "summary": "Drafted vendor update email to vendor@example.org",
+        "before": null,
+        "after": "draft_e669e9df",
+        "status": "done",
+        "verified": true,
+        "prev_hash": "661bfd41dc68deeab8ab57d11ae79eec3a75641a3a50ce0873bf4a8de379c956",
+        "hash": "e8cfb8b0918cfe56ae379bffb1b68214078781b90043a11177cd8a67035644d9"
+      },
+      {
+        "seq": 4,
+        "ts": "2026-11-21T06:51:01.059064+00:00",
+        "run_id": "run_6274660b",
+        "phase": "act",
+        "action_type": "notify_organizer",
+        "summary": "Notified organizer: Catering adjusted to 105 meals. Saved \u20b913,500.",
+        "before": null,
+        "after": null,
+        "status": "done",
+        "verified": true,
+        "prev_hash": "e8cfb8b0918cfe56ae379bffb1b68214078781b90043a11177cd8a67035644d9",
+        "hash": "c8136a5e3c0317fa562da1778b80ed2a9dbe8ffdbd2eb868ed9e7647df58448f"
+      }
+    ],
+    "is_valid": true
+  },
+  "outbox": [
     {
-      "seq": 4,
-      "phase": "verify",
-      "summary": "Read-back verified. State is consistent."
+      "id": "draft_e669e9df",
+      "type": "draft",
+      "to": "vendor@example.org",
+      "subject": "Update: Neural Nexus Meet-Up Catering Quantity",
+      "body": "Dear Caterer,\n\nWe are adjusting our catering order from 150 to 105 meals due to final confirmed RSVPs (96).\nTotal revised amount: \u20b931,500.\n\nPlease confirm receipt.\n\nSent by NexusPlan on behalf of Neural Nexus Team",
+      "status": "captured_draft",
+      "ts": "2026-11-21T06:51:01.059011+00:00"
     }
   ]
 }
-

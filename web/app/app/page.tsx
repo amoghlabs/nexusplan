@@ -119,6 +119,14 @@ export default function CommandCenterPage() {
 
   return (
     <div className="min-h-screen p-6 max-w-7xl mx-auto flex flex-col gap-6 relative">
+      {/* Offline Fallback Banner per SPEC §9 */}
+      {(health as any)?.isOffline && (
+        <div className="p-3 rounded-sm bg-reason-bg border border-reason/40 text-reason text-xs font-mono flex items-center justify-between">
+          <span className="font-semibold">⚠️ Backend offline — showing a recorded run.</span>
+          <span className="text-[11px] text-text-4">Recorded sandbox session (2:00 PM cutoff)</span>
+        </div>
+      )}
+
       {/* Top Bar */}
       <TopBar
         eventName={event?.name || "Neural Nexus Meet-Up"}

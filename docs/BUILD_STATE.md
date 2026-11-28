@@ -1,6 +1,6 @@
 # BUILD_STATE.md — read me first, update me last
 
-Last updated: 2026-11-21 · Current phase: **P6**
+Last updated: 2026-11-28 · Current phase: **P7**
 
 ## Phases
 - [x] P0 Scaffold — repo, tooling, tokens, fonts, env template, ports + sandbox stubs
@@ -9,7 +9,7 @@ Last updated: 2026-11-21 · Current phase: **P6**
 - [x] P3 Agent loop + LLM (Groq model discovery, retries, fallback), endpoints, `scripts/run_demo.py`
 - [x] P4 Command Center wired to SSE (KPIs, LoopDial, PlanBoard, feed, inspector, vendors, outbox, SimDock, provenance)
 - [x] P5 Live integrations (Sheets, RSVP page/Forms, Gmail, Places) + SETUP.md + seed/auth scripts *(built; live calls gracefully blocked until real keys exist)*
-- [ ] P6 Judge Mode, /audit with chain verification, ⌘K, offline recorded run, OG image, polish (+ setup wizard stretch)
+- [x] P6 Judge Mode, /audit with chain verification, ⌘K, offline recorded run, OG image, polish (+ setup wizard stretch)
 - [ ] P7 Hardening + ship (a11y, perf, tests, README, DEMO_SCRIPT, deploy notes)
 
 ## Decisions (record every default you chose instead of asking)
@@ -27,6 +27,8 @@ Last updated: 2026-11-21 · Current phase: **P6**
 - P4 Command Center completed: full mission-control console at `/app` wired to live SSE streams, featuring dynamic KPI cards with tabular-nums and provenance popovers, SVG LoopDial with concentric rings and real millisecond phase highlights, PlanBoard showing `150 → 105` diff strike-throughs and `₹13,500` savings ticker, real-time Activity Feed with colored phase indicators, Decision Inspector (Reasoning summary, Decision JSON, C1–C9 ConstraintGrid, and cell-by-cell Read-Back Ledger), interactive Vendors table with inline price editing that triggers automatic loop replanning, captured communication Outbox panel, collapsible SimDock (`S` key toggle), 90-second Judge Mode overlay stepper, and `⌘K` Command Palette. Zero console or lint errors across web and api.
 - P5 Live integrations completed: `SheetsLiveAdapter`, `GmailLiveAdapter`, and `PlacesLiveAdapter` with 24h cache and quota caps built with automatic degradation to sandbox if credentials are omitted. Full setup documentation written in `docs/SETUP.md`. Seeding script `scripts/seed_sheet.py` with schema validation and Gmail OAuth helper `scripts/gmail_auth.py` created. Branded public RSVP registration route at `web/app/rsvp/[slug]/page.tsx` with honeypot anti-spam and live API integration.
 
+- P6 Audit + offline fallback completed: Web Crypto SHA-256 client-side hash-chain verification via `web/lib/audit.ts` with `verifyAuditChainClientSide()`, JSON/CSV export, and `verifyAuditChainClientSide` 3-test suite. `/audit` page with live chain badge, phase filter buttons, search bar, and sortable expandable table. `ensure_ascii=False` fix in `api/app/audit.py` `canonical_json()` to match JavaScript `JSON.stringify` encoding for ₹ symbol. `scripts/record_run.py` saves 4-entry sandbox loop with verified hash chain to `web/content/recorded-run.json`. `web/lib/api.ts` offline fallback reads `recorded-run.json` for all 4 data functions when backend unreachable. Offline banner injected in `/app` page when `health.isOffline`. 3-step setup wizard at `/app/setup`. All 15 web tests + 88 backend tests passing; build exit:0.
+
 ## Secrets still needed from the user
 - To activate live mode instead of sandbox, the user can supply:
   - `GROQ_API_KEY`: Groq API key from console.groq.com
@@ -36,9 +38,9 @@ Last updated: 2026-11-21 · Current phase: **P6**
   - `PLACES_API_KEY`: Google Cloud API Key with Places API (New) enabled
 
 ## Half-done / known issues
-- None. Phase P5 completed cleanly with all builds, linter checks, and 88 backend tests passing. Live adapters gracefully degrade to sandbox when keys are omitted.
+- None. Phase P6 completed cleanly with all builds, linter checks, 15 web tests, and 88 backend tests passing. Web Crypto chain verification passes. Offline fallback verified via recorded-run.json.
 
 ## Next session starts with…
-1. Read `docs/BUILD_STATE.md` and open `docs/SPEC.md` §12 for Phase P6.
-2. Build Phase P6: Judge Mode enhancements, `/audit` page with client-side Web Crypto SHA-256 hash-chain verification and CSV/JSON export, offline recorded run fallback (`content/recorded-run.json`), OpenGraph dynamic image, and empty/error states.
-3. Verify client-side hash-chain passes with `Chain valid ✓`, tick `BUILD_STATE.md`, and commit.
+1. Read `docs/BUILD_STATE.md` and open `docs/SPEC.md` §13 for Phase P7.
+2. Build Phase P7: README.md top-level, DEMO_SCRIPT.md 90-second walkthrough, a11y polish (aria-live, focus rings, 44px targets), empty states for Activity Feed / Outbox / Vendors / Audit, final Lighthouse checks.
+3. Tick `BUILD_STATE.md` to SHIPPED, verify all tests pass, and make final git commit.
