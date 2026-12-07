@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
-import { AlertTriangle } from "lucide-react";
 import {
   EventSnapshot,
   HealthResponse,
@@ -17,12 +16,18 @@ import { KpiRow } from "@/components/app/KpiRow";
 import { LoopDial, PhaseType } from "@/components/app/LoopDial";
 import { PlanBoard } from "@/components/app/PlanBoard";
 import { ActivityFeed } from "@/components/app/ActivityFeed";
-import { DecisionData, DecisionInspector, VerificationData } from "@/components/app/DecisionInspector";
+import {
+  DecisionData,
+  DecisionInspector,
+  VerificationData,
+} from "@/components/app/DecisionInspector";
 import { VendorsTable } from "@/components/app/VendorsTable";
 import { OutboxPanel } from "@/components/app/OutboxPanel";
 import { SimDock } from "@/components/app/SimDock";
 import { JudgeOverlay } from "@/components/app/JudgeOverlay";
 import { CommandPalette } from "@/components/app/CommandPalette";
+import { Button, Chip, PaperCard, Tag } from "@/components/kit";
+import { AlertIcon } from "@/components/kit/Icons";
 
 export default function CommandCenterPage() {
   const [snapshot, setSnapshot] = useState<EventSnapshot | null>(null);
@@ -36,8 +41,10 @@ export default function CommandCenterPage() {
   const [latestVerification, setLatestVerification] = useState<VerificationData | null>(null);
   const [isJudgeOpen, setIsJudgeOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isDemoRunning, setIsDemoRunning] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
 
-  // Open Judge Mode automatically when navigated to /app?judge=1
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get("judge") === "1") {
@@ -45,7 +52,6 @@ export default function CommandCenterPage() {
     }
   }, []);
 
-  // Initial load
   const loadData = useCallback(async () => {
     try {
       const [evData, hData, obData] = await Promise.allSettled([
@@ -57,8 +63,8 @@ export default function CommandCenterPage() {
       if (evData.status === "fulfilled") setSnapshot(evData.value);
       if (hData.status === "fulfilled") setHealth(hData.value);
       if (obData.status === "fulfilled") setOutbox(obData.value.outbox || []);
-    } catch (err) {
-      console.warn("Failed to load initial data", err);
+    } finally {
+      setIsLoading(false);
     }
   }, []);
 
@@ -66,7 +72,6 @@ export default function CommandCenterPage() {
     loadData();
   }, [loadData]);
 
-  // Subscribe to SSE event stream
   useEffect(() => {
     const unsubscribe = subscribeToEventStream((msg) => {
       setEvents((prev) => [msg, ...prev.slice(0, 49)]);
@@ -99,7 +104,6 @@ export default function CommandCenterPage() {
     return () => unsubscribe();
   }, [loadData]);
 
-  // Keyboard shortcut for Command Palette (⌘K)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
@@ -111,11 +115,25 @@ export default function CommandCenterPage() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  // Compute metrics from snapshot
+  const handleRunDemo = async () => {
+    try {
+      setIsDemoRunning(true);
+      setActionError(null);
+      await simReplay2pm();
+      await loadData();
+    } catch {
+      setActionError(
+        "Backend API is unreachable. Showing the recorded sandbox run instead."
+      );
+    } finally {
+      setIsDemoRunning(false);
+    }
+  };
+
   const event = snapshot?.event;
-  const confirmedCount = (snapshot?.rsvps || []).filter(
-    (r) => r.status === "confirmed"
-  ).reduce((acc, r) => acc + (r.guests || 1), 0);
+  const confirmedCount = (snapshot?.rsvps || [])
+    .filter((r) => r.status === "confirmed")
+    .reduce((acc, r) => acc + (r.guests || 1), 0);
 
   const plannedHeadcount = event?.planned_headcount || 150;
   const cateringQty = event?.catering_qty || 150;
@@ -127,50 +145,89 @@ export default function CommandCenterPage() {
   const vendors = snapshot?.vendors || [];
 
   return (
-    <div className="min-h-screen p-6 max-w-7xl mx-auto flex flex-col gap-6 relative">
-      {/* Offline Fallback Banner per SPEC §9 */}
-      {health?.isOffline && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="p-3 rounded-sm bg-reason-bg border border-reason/40 text-reason text-xs font-mono flex items-center justify-between"
-        >
-          <span className="font-semibold inline-flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Backend offline — showing a recorded run.</span>
-          </span>
-          <span className="text-[11px] text-text-4">Recorded sandbox session (2:00 PM cutoff)</span>
-        </div>
-      )}
+    <div className="min-h-screen bg-paper py-6 px-4 md:px-8 max-w-7xl mx-auto flex flex-col gap-6 relative">
+      {/* Honest Sandbox Banner + Offline Recorded Fallback */}
+      <div className="flex flex-col gap-2">
+        <PaperCard tint="butter" padding="sm">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 font-sans text-[1rem] font-bold text-ink">
+              <Tag variant="sun">SANDBOX DEMO</Tag>
+              <span>Sandbox demo: emails are drafted, never sent.</span>
+            </div>
+            <Button variant="primary" size="sm" onClick={handleRunDemo} disabled={isDemoRunning}>
+              {isDemoRunning ? "Running 2:00 PM demo…" : "Run the demo"}
+            </Button>
+          </div>
+        </PaperCard>
+
+        {health?.isOffline && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="p-3.5 rounded-card bg-paper border-2 border-ink shadow-[3px_3px_0_var(--ink)] text-ink text-[1rem] font-sans flex flex-wrap items-center justify-between gap-2"
+          >
+            <span className="font-bold inline-flex items-center gap-2">
+              <AlertIcon size={18} className="shrink-0" />
+              <span>Backend offline — showing a recorded run.</span>
+            </span>
+            <Tag variant="pink">Recorded fallback</Tag>
+          </div>
+        )}
+
+        {actionError && (
+          <div
+            role="alert"
+            className="p-3.5 rounded-card bg-tint-butter border-2 border-ink font-sans text-[1rem] font-bold text-ink"
+          >
+            {actionError}
+          </div>
+        )}
+      </div>
 
       {/* Top Bar */}
       <TopBar
-        eventName={event?.name || "Neural Nexus Meet-Up"}
+        eventName={event?.name || "Campus Meet-Up"}
         health={health}
         onOpenJudge={() => setIsJudgeOpen(true)}
         onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
+        onRunDemo={handleRunDemo}
+        isDemoRunning={isDemoRunning}
       />
 
+      {/* One-line Step Legend */}
+      <PaperCard tint="paper" padding="sm">
+        <div className="flex flex-wrap items-center gap-3 font-sans text-[1rem] text-ink">
+          <Tag variant="ink">STEP LEGEND</Tag>
+          <Chip tone="observe">Observe = read state</Chip>
+          <Chip tone="reason">Reason = check C1–C9</Chip>
+          <Chip tone="act">Act = update &amp; draft</Chip>
+          <Chip tone="verify">Verify = read back &amp; chain</Chip>
+        </div>
+      </PaperCard>
+
       {/* KPI Row */}
-      <KpiRow
-        confirmedRsvps={snapshot ? confirmedCount : 0}
-        plannedHeadcount={plannedHeadcount}
-        cateringQty={cateringQty}
-        foodBudget={foodBudget}
-        foodBudgetCeiling={foodBudgetCeiling}
-        venueCapacity={venueCapacity}
-        venueName={venueName}
-      />
+      {isLoading ? (
+        <PaperCard tint="paper" padding="md">
+          <p className="font-sans text-[1.125rem] text-ink-2">
+            Loading event metrics and vendor state…
+          </p>
+        </PaperCard>
+      ) : (
+        <KpiRow
+          confirmedRsvps={snapshot ? confirmedCount : 0}
+          plannedHeadcount={plannedHeadcount}
+          cateringQty={cateringQty}
+          foodBudget={foodBudget}
+          foodBudgetCeiling={foodBudgetCeiling}
+          venueCapacity={venueCapacity}
+          venueName={venueName}
+        />
+      )}
 
       {/* Primary 2-Column Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Column: LoopDial + PlanBoard */}
         <div className="lg:col-span-5 flex flex-col gap-6">
-          <LoopDial
-            currentPhase={currentPhase}
-            phaseTimings={phaseTimings}
-            status={loopStatus}
-          />
+          <LoopDial currentPhase={currentPhase} phaseTimings={phaseTimings} status={loopStatus} />
           <PlanBoard
             initialQty={plannedHeadcount}
             currentQty={cateringQty}
@@ -180,33 +237,26 @@ export default function CommandCenterPage() {
           />
         </div>
 
-        {/* Right Column: ActivityFeed + DecisionInspector */}
         <div className="lg:col-span-7 flex flex-col gap-6">
           <ActivityFeed events={events} />
-          <DecisionInspector
-            decision={latestDecision}
-            verification={latestVerification}
-          />
+          <DecisionInspector decision={latestDecision} verification={latestVerification} />
         </div>
       </div>
 
-      {/* Secondary Row: Vendors Table */}
-      <VendorsTable vendors={vendors} onVendorUpdated={loadData} />
+      {/* Vendors Table */}
+      <VendorsTable vendors={vendors} onVendorUpdated={loadData} isLoading={isLoading} />
 
-      {/* Tertiary Row: Email Outbox */}
+      {/* Email Outbox */}
       <OutboxPanel outbox={outbox} />
 
-      {/* SimDock Control Panel */}
+      {/* SimDock */}
       <SimDock onActionComplete={loadData} />
 
       {/* Judge Mode Overlay */}
       <JudgeOverlay
         isOpen={isJudgeOpen}
         onClose={() => setIsJudgeOpen(false)}
-        onRunReplay={async () => {
-          await simReplay2pm();
-          loadData();
-        }}
+        onRunReplay={handleRunDemo}
       />
 
       {/* ⌘K Command Palette */}

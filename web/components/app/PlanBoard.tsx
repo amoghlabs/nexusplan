@@ -1,6 +1,7 @@
 "use client";
 
 import { formatINR } from "@/lib/format";
+import { HandRule, Note, PaperCard, Stamp, Tag } from "@/components/kit";
 
 interface PlanBoardProps {
   initialQty: number;
@@ -21,74 +22,84 @@ export function PlanBoard({
   const savings = Math.max(0, initialBudget - currentBudget);
 
   return (
-    <div className="p-6 rounded-card border border-line-2 bg-bg-2 flex flex-col justify-between">
-      <div className="flex items-center justify-between border-b border-line-1 pb-3 mb-4">
-        <div className="text-xs font-mono uppercase tracking-widest text-text-3">
-          PLAN BOARD
-        </div>
-        <span
-          className={`px-2.5 py-0.5 rounded-pill text-[11px] font-mono uppercase font-semibold ${
-            isChanged
-              ? "bg-reason-bg text-reason border border-line-2"
-              : "bg-verify-bg text-verify border border-line-2"
-          }`}
-        >
+    <PaperCard
+      tint="paper"
+      tapes={[{ position: "top-right", color: "yellow", rotate: 5 }]}
+      className="flex flex-col justify-between"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-ink pb-3 mb-4">
+        <Tag variant="ink">PLAN BOARD</Tag>
+        <Stamp tone={isChanged ? "tomato" : "mint"} rotate={-2}>
           {isChanged ? "CHANGED" : eventStatus.toUpperCase()}
-        </span>
+        </Stamp>
       </div>
 
-      <div className="space-y-4 my-auto">
+      <div className="space-y-4">
         {/* Row 1: Catering Quantity */}
-        <div className="flex items-center justify-between p-3 rounded-sm bg-bg-1 border border-line-1">
-          <span className="text-xs font-mono text-text-3 uppercase tracking-wider">
+        <div className="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-sm bg-tint-butter/60 border-2 border-ink">
+          <span className="font-mono font-bold text-[0.875rem] uppercase text-ink">
             Catering Order
           </span>
-          <div className="flex items-center gap-2 font-mono text-sm">
+          <div className="flex items-center gap-2 font-mono font-bold text-[1.0625rem] tabular-nums text-ink">
             {isChanged ? (
               <>
-                <span className="line-through text-text-4">{initialQty} meals</span>
-                <span className="text-text-4">→</span>
-                <span className="text-observe font-bold">{currentQty} meals</span>
+                <span className="line-through decoration-tomato decoration-[3px] text-ink-2">
+                  {initialQty}
+                </span>
+                <span>→</span>
+                <span className="bg-sun px-2 py-0.5 border border-ink">{currentQty} meals</span>
               </>
             ) : (
-              <span className="text-text-1 font-bold">{currentQty} meals</span>
+              <span>{currentQty} meals</span>
             )}
           </div>
         </div>
 
         {/* Row 2: Food Budget */}
-        <div className="flex items-center justify-between p-3 rounded-sm bg-bg-1 border border-line-1">
-          <span className="text-xs font-mono text-text-3 uppercase tracking-wider">
-            Food Commitment
+        <div className="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-sm bg-tint-sky/55 border-2 border-ink">
+          <span className="font-mono font-bold text-[0.875rem] uppercase text-ink">
+            Food Budget
           </span>
-          <div className="flex items-center gap-2 font-mono text-sm">
+          <div className="flex items-center gap-2 font-mono font-bold text-[1.0625rem] tabular-nums text-ink">
             {isChanged ? (
               <>
-                <span className="line-through text-text-4">{formatINR(initialBudget)}</span>
-                <span className="text-text-4">→</span>
-                <span className="text-verify font-bold">{formatINR(currentBudget)}</span>
+                <span className="line-through decoration-tomato decoration-[3px] text-ink-2">
+                  {formatINR(initialBudget)}
+                </span>
+                <span>→</span>
+                <span className="bg-mint px-2 py-0.5 border border-ink">
+                  {formatINR(currentBudget)}
+                </span>
               </>
             ) : (
-              <span className="text-text-1 font-bold">{formatINR(currentBudget)}</span>
+              <span>{formatINR(currentBudget)}</span>
             )}
           </div>
         </div>
 
-        {/* Row 3: Computed Savings */}
-        <div className="flex items-center justify-between p-3 rounded-sm bg-verify-bg/20 border border-verify/30">
-          <span className="text-xs font-mono text-verify uppercase tracking-wider font-semibold">
-            Computed Savings
-          </span>
-          <div className="font-display text-lg font-bold text-verify underline underline-offset-4 decoration-verify">
-            {formatINR(savings)}
+        <HandRule className="my-1" />
+
+        {/* Row 3: Computed Savings Slam Stamp */}
+        <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-sm bg-tint-mint border-2 border-ink">
+          <div>
+            <div className="font-mono font-bold text-[0.875rem] uppercase text-ink">
+              Computed Savings
+            </div>
+            {savings > 0 && (
+              <Note tone="tomato" rotate={-1} className="mt-1">
+                avoided over-order!
+              </Note>
+            )}
           </div>
+          <Stamp key={`savings-${savings}`} tone="mint" rotate={-2}>
+            SAVED {formatINR(savings)}
+          </Stamp>
         </div>
       </div>
 
-      <div className="text-[11px] font-mono text-text-4 border-t border-line-1 pt-3 mt-4 flex items-center justify-between">
-        <span>Computed strictly by policy engine</span>
-        <span className="text-text-3">No hardcoded stats</span>
-      </div>
-    </div>
+      <p className="font-sans text-[1rem] text-ink-2 border-t-2 border-dashed border-ink-2/50 pt-3 mt-4">
+        Computed live by the policy engine from current RSVPs and vendor prices.
+      </p>
+    </PaperCard>
   );
 }

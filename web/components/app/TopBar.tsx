@@ -2,12 +2,15 @@
 
 import Link from "next/link";
 import { HealthResponse } from "@/lib/api";
+import { Button, ButtonLink, Chip, Tag } from "@/components/kit";
 
 interface TopBarProps {
   eventName: string;
   health: HealthResponse | null;
   onOpenJudge: () => void;
   onOpenCommandPalette: () => void;
+  onRunDemo?: () => void;
+  isDemoRunning?: boolean;
   sheetUrl?: string;
 }
 
@@ -16,80 +19,74 @@ export function TopBar({
   health,
   onOpenJudge,
   onOpenCommandPalette,
+  onRunDemo,
+  isDemoRunning = false,
   sheetUrl = "https://docs.google.com/spreadsheets/d/mock-sheet-id/edit",
 }: TopBarProps) {
   const dataMode = health?.data_mode || "sandbox";
   const mailMode = health?.mail_mode || "draft";
-  const activeModel = health?.model || "fallback-rules";
+  const activeModel = health?.model || "rules-engine";
+  const displayTitle =
+    !eventName || eventName === "Neural Nexus Meet-Up" ? "Campus Meet-Up" : eventName;
 
   return (
-    <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line-1 pb-4">
-      <div className="flex items-center gap-4">
+    <header className="border-2 border-ink rounded-card bg-paper shadow-card p-4 md:p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <Link href="/" className="inline-flex items-center gap-1.5 mr-2">
+          <span className="font-display text-xl text-ink tracking-tight">Nexus</span>
+          <span className="font-display text-xl bg-violet text-paper px-2 py-0.5 border-2 border-ink shadow-[2px_2px_0_var(--ink)] -rotate-1">
+            Plan
+          </span>
+        </Link>
         <div>
-          <div className="text-xs font-mono text-observe uppercase tracking-widest">
-            EVENT CONTROL
-          </div>
-          <h1 className="text-2xl font-display font-bold text-text-1">
-            {eventName || "Neural Nexus Meet-Up"}
+          <Tag variant="sun" className="mb-1">
+            EVENT DESK
+          </Tag>
+          <h1 className="font-display text-2xl sm:text-3xl text-ink leading-tight">
+            {displayTitle}
           </h1>
         </div>
       </div>
 
       <div className="flex flex-wrap items-center gap-2.5">
-        {/* Mode Chips */}
-        <span
-          className="px-2.5 py-1 rounded-pill text-xs font-mono border border-line-2 bg-verify-bg text-verify"
-          title="Data Storage Adapter"
-        >
+        <Chip tone="observe" title="Data Storage Adapter">
           DATA · {dataMode.toUpperCase()}
-        </span>
-
-        <span
-          className="px-2.5 py-1 rounded-pill text-xs font-mono border border-line-2 bg-reason-bg text-reason"
-          title="Mail Dispatch Adapter"
-        >
-          MAIL · {mailMode.toUpperCase()}
-        </span>
-
-        <span
-          className="px-2.5 py-1 rounded-pill text-xs font-mono border border-line-2 bg-bg-3 text-text-2"
-          title="Active Reasoner / Model"
-        >
+        </Chip>
+        <Chip tone="reason" title="Mail Dispatch Adapter">
+          MAIL · {mailMode === "send" ? "LIVE SEND" : "DRAFT ONLY"}
+        </Chip>
+        <Chip tone="neutral" title="Active Reasoner / Model">
           MODEL · {activeModel}
-        </span>
+        </Chip>
 
-        {/* Quick Actions */}
-        <a
-          href={sheetUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="px-3 py-1 rounded-pill text-xs font-mono bg-bg-2 hover:bg-bg-3 text-text-2 border border-line-2 transition-colors flex items-center gap-1.5"
-        >
-          <span>Open Sheet</span>
-          <span className="text-observe">↗</span>
-        </a>
+        {onRunDemo && (
+          <Button variant="primary" size="sm" onClick={onRunDemo} disabled={isDemoRunning}>
+            {isDemoRunning ? "Running demo…" : "Run the demo"}
+          </Button>
+        )}
 
-        <button
-          onClick={onOpenJudge}
-          className="px-3 py-1 rounded-pill text-xs font-mono bg-observe-bg text-observe border border-line-2 hover:bg-bg-3 transition-colors flex items-center gap-1.5"
-        >
-          <span>Judge Mode</span>
-        </button>
+        <ButtonLink href="/audit" variant="secondary" size="sm">
+          Audit Log
+        </ButtonLink>
 
-        <button
+        <Button variant="secondary" size="sm" onClick={onOpenJudge}>
+          Judge Mode
+        </Button>
+
+        <Button
+          variant="secondary"
+          size="sm"
           onClick={onOpenCommandPalette}
-          className="px-2.5 py-1 rounded-sm text-xs font-mono bg-bg-4 text-text-3 border border-line-2 hover:text-text-1 transition-colors"
-          title="Command Palette (⌘K)"
+          aria-label="Open command palette"
         >
           ⌘K
-        </button>
+        </Button>
 
-        <Link
-          href="/"
-          className="text-xs text-text-3 hover:text-text-1 transition-colors ml-1"
-        >
-          ← Home
-        </Link>
+        {dataMode === "live" && (
+          <ButtonLink href={sheetUrl} target="_blank" rel="noopener noreferrer" variant="secondary" size="sm">
+            Sheet ↗
+          </ButtonLink>
+        )}
       </div>
     </header>
   );

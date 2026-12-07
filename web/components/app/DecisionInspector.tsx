@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { PaperCard, Stamp, Tag } from "@/components/kit";
 
 export interface DecisionAction {
   type: string;
@@ -62,36 +63,43 @@ const DEFAULT_LEDGER: LedgerEntry[] = [
 ];
 
 export function DecisionInspector({ decision, verification }: DecisionInspectorProps) {
-  const [activeTab, setActiveTab] = useState<"reasoning" | "json" | "constraints" | "ledger">("reasoning");
+  const [activeTab, setActiveTab] = useState<"reasoning" | "json" | "constraints" | "ledger">(
+    "reasoning"
+  );
 
   const constraints = decision?.constraints_checked || DEFAULT_CONSTRAINTS;
   const ledger = verification?.ledger || DEFAULT_LEDGER;
 
   return (
-    <div className="p-6 rounded-card border border-line-2 bg-bg-2 flex flex-col h-[420px]">
-      {/* Tabs */}
-      <div className="flex items-center justify-between border-b border-line-1 pb-3 mb-4">
-        <div className="flex items-center gap-2" role="tablist" aria-label="Decision inspector views">
-          {(["reasoning", "json", "constraints", "ledger"] as const).map((tab) => (
-            <button
-              key={tab}
-              role="tab"
-              aria-selected={activeTab === tab}
-              data-compact
-              onClick={() => setActiveTab(tab)}
-              className={`px-3 py-1 rounded-sm text-xs font-mono uppercase tracking-wider transition-colors ${
-                activeTab === tab
-                  ? "bg-bg-4 text-text-1 border border-line-3"
-                  : "text-text-4 hover:text-text-2"
-              }`}
-            >
-              {tab === "json" ? "Decision JSON" : tab}
-            </button>
-          ))}
+    <PaperCard tint="paper" className="flex flex-col h-[420px]">
+      {/* Index-card folder tabs */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-ink pb-3 mb-4">
+        <div
+          className="flex flex-wrap items-center gap-1.5"
+          role="tablist"
+          aria-label="Decision inspector views"
+        >
+          {(["reasoning", "json", "constraints", "ledger"] as const).map((tab) => {
+            const isSelected = activeTab === tab;
+            return (
+              <button
+                key={tab}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => setActiveTab(tab)}
+                className={`px-3 py-1.5 border-2 border-ink rounded-sm font-mono font-bold text-[0.875rem] uppercase tracking-[0.04em] transition-colors ${
+                  isSelected
+                    ? "bg-sun text-ink shadow-[2px_2px_0_var(--ink)]"
+                    : "bg-paper text-ink hover:bg-tint-butter"
+                }`}
+              >
+                {tab === "json" ? "JSON" : tab}
+              </button>
+            );
+          })}
         </div>
-        <span className="text-xs font-mono text-text-4">
-          Confidence: {decision?.confidence ?? "1.0"}
-        </span>
+        <Tag variant="sky">Confidence: {decision?.confidence ?? "1.0"}</Tag>
       </div>
 
       {/* Tab Content */}
@@ -99,31 +107,41 @@ export function DecisionInspector({ decision, verification }: DecisionInspectorP
         {activeTab === "reasoning" && (
           <div className="space-y-4">
             <div>
-              <div className="text-xs font-mono text-text-4 uppercase">Summary</div>
-              <div className="text-sm font-sans text-text-1 mt-1 font-medium">
-                {decision?.summary || "Policy band evaluated: catering reduced to match 96 confirmed RSVPs + buffer."}
+              <div className="font-mono font-bold text-[0.875rem] text-ink-2 uppercase">
+                Summary
               </div>
+              <p className="font-sans text-[1.125rem] text-ink mt-1 font-bold leading-relaxed">
+                {decision?.summary ||
+                  "Policy band evaluated: catering adjusted to match 96 confirmed RSVPs plus 10% safety buffer (105 meals)."}
+              </p>
             </div>
 
-            <div className="flex items-center gap-3">
-              <span className="px-2.5 py-0.5 rounded-pill text-xs font-mono bg-bg-4 border border-line-2 text-text-2">
-                Severity: {decision?.severity || "minor"}
-              </span>
-              <span className="px-2.5 py-0.5 rounded-pill text-xs font-mono bg-bg-4 border border-line-2 text-text-2">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Tag variant="paper">Severity: {decision?.severity || "minor"}</Tag>
+              <Tag variant={decision?.needs_organizer ? "tomato" : "mint"}>
                 Organizer Escalation: {decision?.needs_organizer ? "REQUIRED" : "NONE"}
-              </span>
+              </Tag>
             </div>
 
             <div>
-              <div className="text-xs font-mono text-text-4 uppercase mb-2">Actions Generated</div>
+              <div className="font-mono font-bold text-[0.875rem] text-ink-2 uppercase mb-2">
+                Actions Generated
+              </div>
               <div className="space-y-2">
                 {(decision?.actions || []).length === 0 ? (
-                  <div className="text-xs font-mono text-text-4">No pending actions.</div>
+                  <p className="font-sans text-[1rem] text-ink-2">
+                    Run the demo to inspect live agent actions.
+                  </p>
                 ) : (
                   (decision?.actions || []).map((a, i) => (
-                    <div key={i} className="p-2 rounded-sm bg-bg-1 border border-line-1 text-xs font-mono">
-                      <span className="text-observe font-semibold">{a.type}</span>
-                      <div className="text-text-3 font-sans text-[11px] mt-0.5">{a.rationale}</div>
+                    <div
+                      key={i}
+                      className="p-3 rounded-sm bg-tint-mint/50 border-2 border-ink"
+                    >
+                      <span className="font-mono font-bold text-[0.875rem] text-ink">
+                        {a.type}
+                      </span>
+                      <div className="text-ink font-sans text-[1rem] mt-0.5">{a.rationale}</div>
                     </div>
                   ))
                 )}
@@ -133,60 +151,58 @@ export function DecisionInspector({ decision, verification }: DecisionInspectorP
         )}
 
         {activeTab === "json" && (
-          <pre className="p-3 rounded-sm bg-bg-4 text-xs font-mono text-text-2 overflow-x-auto">
-            {JSON.stringify(decision || { message: "No decision generated yet." }, null, 2)}
+          <pre className="p-3.5 rounded-sm bg-tint-sky/40 border-2 border-ink text-[0.875rem] font-mono text-ink overflow-x-auto">
+            {JSON.stringify(decision || { message: "Run the demo to inspect Decision JSON." }, null, 2)}
           </pre>
         )}
 
         {activeTab === "constraints" && (
-          <div className="grid grid-cols-1 gap-2">
+          <div className="grid grid-cols-1 gap-2.5">
             {constraints.map((c) => (
               <div
                 key={c.id}
-                className="p-2.5 rounded-sm bg-bg-1 border border-line-1 flex items-center justify-between text-xs"
+                className="p-3 rounded-sm bg-paper border-2 border-ink flex flex-wrap items-center justify-between gap-2"
               >
-                <div className="flex items-center gap-2">
-                  <span
-                    className={`font-mono font-bold px-1.5 py-0.5 rounded-sm ${
-                      c.passed ? "bg-verify-bg text-verify" : "bg-danger/20 text-danger"
-                    }`}
-                  >
-                    {c.id}
-                  </span>
-                  <span className="text-text-2">{c.detail}</span>
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <Tag variant={c.passed ? "mint" : "tomato"}>{c.id}</Tag>
+                  <span className="font-sans text-[1rem] font-bold text-ink">{c.detail}</span>
                 </div>
-                <span className="font-mono text-xs">{c.passed ? "PASS" : "FAIL"}</span>
+                <Stamp tone={c.passed ? "mint" : "tomato"} rotate={c.passed ? 1.5 : -2} animate={false}>
+                  {c.passed ? "PASS" : "FAIL"}
+                </Stamp>
               </div>
             ))}
           </div>
         )}
 
         {activeTab === "ledger" && (
-          <div className="space-y-2">
-            <div className="text-xs font-mono text-text-4 uppercase mb-2">
+          <div className="space-y-2.5">
+            <div className="font-mono font-bold text-[0.875rem] text-ink-2 uppercase mb-2">
               Cell-by-Cell Read-Back Ledger
             </div>
             {ledger.map((item, idx) => (
               <div
                 key={idx}
-                className="p-2.5 rounded-sm bg-bg-1 border border-line-1 flex items-center justify-between text-xs font-mono"
+                className="p-3 rounded-sm bg-paper border-2 border-ink flex flex-wrap items-center justify-between gap-2"
               >
                 <div>
-                  <span className="text-observe font-semibold">{item.cell}</span>
-                  <span className="text-text-4 ml-2">({item.field})</span>
-                </div>
-                <div className="flex items-center gap-4">
-                  <span className="text-text-3">Exp: {item.expected}</span>
-                  <span className="text-text-2">Act: {item.actual}</span>
-                  <span className={item.matched ? "text-verify font-bold" : "text-danger font-bold"}>
-                    {item.matched ? "MATCH" : "MISMATCH"}
+                  <span className="font-mono font-bold text-[0.875rem] text-ink">{item.cell}</span>
+                  <span className="font-sans text-[0.9375rem] text-ink-2 ml-2">
+                    ({item.field})
                   </span>
+                </div>
+                <div className="flex items-center gap-3 font-mono font-bold text-[0.875rem] tabular-nums">
+                  <span className="text-ink-2">Exp: {item.expected}</span>
+                  <span className="text-ink">Act: {item.actual}</span>
+                  <Stamp tone={item.matched ? "mint" : "tomato"} rotate={1} animate={false}>
+                    {item.matched ? "MATCH" : "MISMATCH"}
+                  </Stamp>
                 </div>
               </div>
             ))}
           </div>
         )}
       </div>
-    </div>
+    </PaperCard>
   );
 }

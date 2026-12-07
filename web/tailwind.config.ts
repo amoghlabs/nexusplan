@@ -10,6 +10,32 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        ink: {
+          DEFAULT: "var(--ink)",
+          2: "var(--ink-2)",
+        },
+        paper: "var(--paper)",
+        tomato: "var(--tomato)",
+        sun: "var(--sun)",
+        mint: "var(--mint)",
+        pink: "var(--pink)",
+        sky: "var(--sky)",
+        violet: "var(--violet)",
+        tint: {
+          paper: "var(--tint-paper)",
+          mint: "var(--tint-mint)",
+          butter: "var(--tint-butter)",
+          lilac: "var(--tint-lilac)",
+          sky: "var(--tint-sky)",
+          navy: "var(--tint-navy)",
+        },
+        step: {
+          observe: "var(--step-observe)",
+          reason: "var(--step-reason)",
+          act: "var(--step-act)",
+          verify: "var(--step-verify)",
+        },
+        /* Compatibility keys during R1-R4 migration */
         bg: {
           0: "var(--bg-0)",
           1: "var(--bg-1)",
@@ -54,10 +80,16 @@ const config: Config = {
         pill: "var(--radius-pill)",
         sm: "var(--radius-sm)",
       },
+      boxShadow: {
+        card: "var(--shadow-card)",
+        hero: "var(--shadow-hero)",
+        btn: "var(--shadow-btn)",
+      },
       fontFamily: {
-        display: ["var(--font-bricolage)", "system-ui", "sans-serif"],
-        sans: ["var(--font-instrument)", "system-ui", "sans-serif"],
-        mono: ["var(--font-jetbrains)", "monospace"],
+        display: ["var(--font-young-serif)", '"Bookman Old Style"', "Georgia", "serif"],
+        sans: ["var(--font-carlito)", "Calibri", "system-ui", "sans-serif"],
+        mono: ["var(--font-courier-prime)", "Courier", "monospace"],
+        hand: ["var(--font-caveat)", "cursive"],
       },
     },
   },
@@ -65,4 +97,3 @@ const config: Config = {
 };
 
 export default config;
-

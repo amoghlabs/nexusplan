@@ -1,0 +1,2866 @@
+{
+  "routes": {
+    "landing_1440": {
+      "smallTextCount": 172,
+      "smallText": [
+        {
+          "px": 12,
+          "tag": "a.skip-link",
+          "text": "Skip to main content"
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "Track 06 — AI Event Planning Agent"
+        },
+        {
+          "px": 11,
+          "tag": "span.marker-highlight.text-ink",
+          "text": "01 Problem"
+        },
+        {
+          "px": 11,
+          "tag": "a.px-2.5.py-1.5",
+          "text": "02 Solution"
+        },
+        {
+          "px": 11,
+          "tag": "a.px-2.5.py-1.5",
+          "text": "03 Demo"
+        },
+        {
+          "px": 11,
+          "tag": "a.px-2.5.py-1.5",
+          "text": "04 Build"
+        },
+        {
+          "px": 11,
+          "tag": "a.px-2.5.py-1.5",
+          "text": "05 Compare"
+        },
+        {
+          "px": 11,
+          "tag": "a.px-2.5.py-1.5",
+          "text": "06 Impact"
+        },
+        {
+          "px": 12,
+          "tag": "a.pressable-btn.rounded-card",
+          "text": "Watch 90s Run"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Command Center"
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "Theme: Open Innovation"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "OBSERVE"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "REASON"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "ACT"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "VERIFY"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-ink",
+          "text": "Amogh Mani Tripathi · Arnav Mukharji"
+        },
+        {
+          "px": 12,
+          "tag": "p.font-mono.font-bold",
+          "text": "— Real tools. Real state. Real replanning."
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "EVENT CONTROL"
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "PREVIEW"
+        },
+        {
+          "px": 12,
+          "tag": "span.inline-flex.items-center",
+          "text": "LIVE SYSTEM"
+        },
+        {
+          "px": 12,
+          "tag": "p.font-mono.text-xs",
+          "text": "Hall A (Cap: 200) · Cutoff: 14:00 IST"
+        },
+        {
+          "px": 11,
+          "tag": "div.font-mono.font-bold",
+          "text": "RSVP"
+        },
+        {
+          "px": 12,
+          "tag": "span.font-sans.text-xs",
+          "text": "/ 150 planned"
+        },
+        {
+          "px": 11,
+          "tag": "div.font-mono.font-bold",
+          "text": "−36% under plan"
+        },
+        {
+          "px": 11,
+          "tag": "div.font-mono.font-bold",
+          "text": "BUDGET"
+        },
+        {
+          "px": 11,
+          "tag": "div.font-mono.text-[11px]",
+          "text": "venue + food + vendor"
+        },
+        {
+          "px": 11,
+          "tag": "span.font-mono.font-bold",
+          "text": "AGENT ACTIVITY"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-ink-2.font-bold",
+          "text": "14:03"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-ink.font-bold",
+          "text": "96 RSVPs detected"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-ink-2",
+          "text": "Ambient replay"
+        },
+        {
+          "px": 12,
+          "tag": "a.text-violet.hover:underline",
+          "text": "Open live in /app →"
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "01 / THE PROBLEM"
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "THE 2:00 PM PROBLEM"
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "Cutoff Reached"
+        },
+        {
+          "px": 12,
+          "tag": "span.font-mono.font-bold",
+          "text": "WHERE THE OLD PLAN BREAKS"
+        },
+        {
+          "px": 12,
+          "tag": "span.font-mono.font-bold",
+          "text": "4 RISK AREAS"
+        },
+        {
+          "px": 11,
+          "tag": "span.col-span-3",
+          "text": "Area"
+        },
+        {
+          "px": 11,
+          "tag": "span.col-span-5",
+          "text": "Issue"
+        },
+        {
+          "px": 11,
+          "tag": "span.col-span-4.text-right",
+          "text": "Impact"
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "Catering"
+        },
+        {
+          "px": 12,
+          "tag": "div.col-span-4.text-right",
+          "text": "₹10–15k avoidable"
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "Venue"
+        },
+        {
+          "px": 12,
+          "tag": "div.col-span-4.text-right",
+          "text": "Poor fit for turnout"
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "Vendors"
+        },
+        {
+          "px": 12,
+          "tag": "div.col-span-4.text-right",
+          "text": "Manual follow-up"
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "Organizer"
+        },
+        {
+          "px": 12,
+          "tag": "div.col-span-4.text-right",
+          "text": "One more thing to manage"
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "WHAT TYPICAL SOFTWARE DOES"
+        },
+        {
+          "px": 12,
+          "tag": "span.font-mono.font-bold",
+          "text": "Fragmented, manual, fragile"
+        },
+        {
+          "px": 11,
+          "tag": "div.font-mono.font-bold",
+          "text": "Step 01"
+        },
+        {
+          "px": 12,
+          "tag": "div.font-mono.font-bold",
+          "text": "Data changes live"
+        },
+        {
+          "px": 11,
+          "tag": "div.font-mono.font-bold",
+          "text": "Step 02"
+        },
+        {
+          "px": 12,
+          "tag": "div.font-mono.font-bold",
+          "text": "Stays unchanged"
+        },
+        {
+          "px": 11,
+          "tag": "div.font-mono.font-bold",
+          "text": "Step 03"
+        },
+        {
+          "px": 12,
+          "tag": "div.font-mono.font-bold",
+          "text": "Waits for a human"
+        },
+        {
+          "px": 11,
+          "tag": "div.font-mono.font-bold",
+          "text": "Step 04"
+        },
+        {
+          "px": 12,
+          "tag": "div.font-mono.font-bold",
+          "text": "Connects the dots"
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "02 / THE SOLUTION & LOOP"
+        },
+        {
+          "px": 11,
+          "tag": "span",
+          "text": "01"
+        },
+        {
+          "px": 11,
+          "tag": "span",
+          "text": "OBSERVE"
+        },
+        {
+          "px": 11,
+          "tag": "span.font-mono.font-bold",
+          "text": "RSVPs + event state"
+        },
+        {
+          "px": 11,
+          "tag": "span",
+          "text": "02"
+        },
+        {
+          "px": 11,
+          "tag": "span",
+          "text": "REASON"
+        },
+        {
+          "px": 11,
+          "tag": "span.font-mono.font-bold",
+          "text": "LLM + rules"
+        },
+        {
+          "px": 11,
+          "tag": "span",
+          "text": "03"
+        },
+        {
+          "px": 11,
+          "tag": "span",
+          "text": "ACT"
+        },
+        {
+          "px": 11,
+          "tag": "span.font-mono.font-bold",
+          "text": "Sheets + Gmail"
+        },
+        {
+          "px": 11,
+          "tag": "span",
+          "text": "04"
+        },
+        {
+          "px": 11,
+          "tag": "span",
+          "text": "VERIFY"
+        },
+        {
+          "px": 11,
+          "tag": "span.font-mono.font-bold",
+          "text": "Read back + log"
+        },
+        {
+          "px": 11,
+          "tag": "span.font-mono.font-bold",
+          "text": "VERIFY READS IT BACK → RE-ENTERS OBSERVE UNTIL CONSISTENT"
+        },
+        {
+          "px": 12,
+          "tag": "div.font-mono.font-bold",
+          "text": "WHAT IT CAN CHANGE"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Catering quantity"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Vendor messages"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Budget allocation"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Venue choice / capacity"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Timeline + reminders"
+        },
+        {
+          "px": 12,
+          "tag": "div.font-mono.font-bold",
+          "text": "WHY IT FEELS AGENTIC"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Has persistent state"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Uses external tools"
+        }
+      ],
+      "contrastFailureCount": 6,
+      "contrastFailures": [
+        {
+          "ratio": 2.9,
+          "required": 3,
+          "px": 20,
+          "fg": "rgb(255, 75, 62)",
+          "bg": "rgb(255,240,176)",
+          "text": "the plan never moved"
+        },
+        {
+          "ratio": 2.87,
+          "required": 3,
+          "px": 20,
+          "fg": "rgb(255, 75, 62)",
+          "bg": "rgb(214,245,236)",
+          "text": "always closes the loop"
+        },
+        {
+          "ratio": 2.9,
+          "required": 3,
+          "px": 20,
+          "fg": "rgb(255, 75, 62)",
+          "bg": "rgb(255,240,176)",
+          "text": "drag the slider below!"
+        },
+        {
+          "ratio": 3.26,
+          "required": 4.5,
+          "px": 14,
+          "fg": "rgb(255, 75, 62)",
+          "bg": "rgb(255,253,247)",
+          "text": "150"
+        },
+        {
+          "ratio": 3.26,
+          "required": 4.5,
+          "px": 14,
+          "fg": "rgb(255, 75, 62)",
+          "bg": "rgb(255,253,247)",
+          "text": "₹45,000"
+        },
+        {
+          "ratio": 2.61,
+          "required": 3,
+          "px": 20,
+          "fg": "rgb(255, 75, 62)",
+          "bg": "rgb(231,224,255)",
+          "text": "zero!"
+        }
+      ],
+      "a11yIssueCount": 0,
+      "a11yIssues": []
+    },
+    "landing_390": {
+      "smallTextCount": 165,
+      "smallText": [
+        {
+          "px": 12,
+          "tag": "a.skip-link",
+          "text": "Skip to main content"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Command Center"
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "Theme: Open Innovation"
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "Track 06 — AI Event Planning Agent"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "OBSERVE"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "REASON"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "ACT"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "VERIFY"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-ink",
+          "text": "Amogh Mani Tripathi · Arnav Mukharji"
+        },
+        {
+          "px": 12,
+          "tag": "p.font-mono.font-bold",
+          "text": "— Real tools. Real state. Real replanning."
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "EVENT CONTROL"
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "PREVIEW"
+        },
+        {
+          "px": 12,
+          "tag": "span.inline-flex.items-center",
+          "text": "LIVE SYSTEM"
+        },
+        {
+          "px": 12,
+          "tag": "p.font-mono.text-xs",
+          "text": "Hall A (Cap: 200) · Cutoff: 14:00 IST"
+        },
+        {
+          "px": 11,
+          "tag": "div.font-mono.font-bold",
+          "text": "RSVP"
+        },
+        {
+          "px": 12,
+          "tag": "span.font-sans.text-xs",
+          "text": "/ 150 planned"
+        },
+        {
+          "px": 11,
+          "tag": "div.font-mono.font-bold",
+          "text": "−36% under plan"
+        },
+        {
+          "px": 11,
+          "tag": "div.font-mono.font-bold",
+          "text": "BUDGET"
+        },
+        {
+          "px": 11,
+          "tag": "div.font-mono.text-[11px]",
+          "text": "venue + food + vendor"
+        },
+        {
+          "px": 11,
+          "tag": "span.font-mono.font-bold",
+          "text": "AGENT ACTIVITY"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-ink-2.font-bold",
+          "text": "14:03"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-ink.font-bold",
+          "text": "96 RSVPs detected"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-ink-2",
+          "text": "Ambient replay"
+        },
+        {
+          "px": 12,
+          "tag": "a.text-violet.hover:underline",
+          "text": "Open live in /app →"
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "01 / THE PROBLEM"
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "THE 2:00 PM PROBLEM"
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "Cutoff Reached"
+        },
+        {
+          "px": 12,
+          "tag": "span.font-mono.font-bold",
+          "text": "WHERE THE OLD PLAN BREAKS"
+        },
+        {
+          "px": 12,
+          "tag": "span.font-mono.font-bold",
+          "text": "4 RISK AREAS"
+        },
+        {
+          "px": 11,
+          "tag": "span.col-span-3",
+          "text": "Area"
+        },
+        {
+          "px": 11,
+          "tag": "span.col-span-5",
+          "text": "Issue"
+        },
+        {
+          "px": 11,
+          "tag": "span.col-span-4.text-right",
+          "text": "Impact"
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "Catering"
+        },
+        {
+          "px": 12,
+          "tag": "div.col-span-4.text-right",
+          "text": "₹10–15k avoidable"
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "Venue"
+        },
+        {
+          "px": 12,
+          "tag": "div.col-span-4.text-right",
+          "text": "Poor fit for turnout"
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "Vendors"
+        },
+        {
+          "px": 12,
+          "tag": "div.col-span-4.text-right",
+          "text": "Manual follow-up"
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "Organizer"
+        },
+        {
+          "px": 12,
+          "tag": "div.col-span-4.text-right",
+          "text": "One more thing to manage"
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "WHAT TYPICAL SOFTWARE DOES"
+        },
+        {
+          "px": 12,
+          "tag": "span.font-mono.font-bold",
+          "text": "Fragmented, manual, fragile"
+        },
+        {
+          "px": 11,
+          "tag": "div.font-mono.font-bold",
+          "text": "Step 01"
+        },
+        {
+          "px": 12,
+          "tag": "div.font-mono.font-bold",
+          "text": "Data changes live"
+        },
+        {
+          "px": 11,
+          "tag": "div.font-mono.font-bold",
+          "text": "Step 02"
+        },
+        {
+          "px": 12,
+          "tag": "div.font-mono.font-bold",
+          "text": "Stays unchanged"
+        },
+        {
+          "px": 11,
+          "tag": "div.font-mono.font-bold",
+          "text": "Step 03"
+        },
+        {
+          "px": 12,
+          "tag": "div.font-mono.font-bold",
+          "text": "Waits for a human"
+        },
+        {
+          "px": 11,
+          "tag": "div.font-mono.font-bold",
+          "text": "Step 04"
+        },
+        {
+          "px": 12,
+          "tag": "div.font-mono.font-bold",
+          "text": "Connects the dots"
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "02 / THE SOLUTION & LOOP"
+        },
+        {
+          "px": 11,
+          "tag": "span",
+          "text": "01"
+        },
+        {
+          "px": 11,
+          "tag": "span",
+          "text": "OBSERVE"
+        },
+        {
+          "px": 11,
+          "tag": "span.font-mono.font-bold",
+          "text": "RSVPs + event state"
+        },
+        {
+          "px": 11,
+          "tag": "span",
+          "text": "02"
+        },
+        {
+          "px": 11,
+          "tag": "span",
+          "text": "REASON"
+        },
+        {
+          "px": 11,
+          "tag": "span.font-mono.font-bold",
+          "text": "LLM + rules"
+        },
+        {
+          "px": 11,
+          "tag": "span",
+          "text": "03"
+        },
+        {
+          "px": 11,
+          "tag": "span",
+          "text": "ACT"
+        },
+        {
+          "px": 11,
+          "tag": "span.font-mono.font-bold",
+          "text": "Sheets + Gmail"
+        },
+        {
+          "px": 11,
+          "tag": "span",
+          "text": "04"
+        },
+        {
+          "px": 11,
+          "tag": "span",
+          "text": "VERIFY"
+        },
+        {
+          "px": 11,
+          "tag": "span.font-mono.font-bold",
+          "text": "Read back + log"
+        },
+        {
+          "px": 11,
+          "tag": "span.font-mono.font-bold",
+          "text": "VERIFY READS IT BACK → RE-ENTERS OBSERVE UNTIL CONSISTENT"
+        },
+        {
+          "px": 12,
+          "tag": "div.font-mono.font-bold",
+          "text": "WHAT IT CAN CHANGE"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Catering quantity"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Vendor messages"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Budget allocation"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Venue choice / capacity"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Timeline + reminders"
+        },
+        {
+          "px": 12,
+          "tag": "div.font-mono.font-bold",
+          "text": "WHY IT FEELS AGENTIC"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Has persistent state"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Uses external tools"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Makes a decision"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Executes the action"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Checks the result"
+        },
+        {
+          "px": 11,
+          "tag": "span.inline-flex.items-center",
+          "text": "TRIGGER"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "RSVP count changes"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "agent evaluates downstream effects"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "plan is rewritten"
+        }
+      ],
+      "contrastFailureCount": 6,
+      "contrastFailures": [
+        {
+          "ratio": 2.9,
+          "required": 3,
+          "px": 20,
+          "fg": "rgb(255, 75, 62)",
+          "bg": "rgb(255,240,176)",
+          "text": "the plan never moved"
+        },
+        {
+          "ratio": 2.87,
+          "required": 3,
+          "px": 20,
+          "fg": "rgb(255, 75, 62)",
+          "bg": "rgb(214,245,236)",
+          "text": "always closes the loop"
+        },
+        {
+          "ratio": 2.9,
+          "required": 3,
+          "px": 20,
+          "fg": "rgb(255, 75, 62)",
+          "bg": "rgb(255,240,176)",
+          "text": "drag the slider below!"
+        },
+        {
+          "ratio": 3.26,
+          "required": 4.5,
+          "px": 14,
+          "fg": "rgb(255, 75, 62)",
+          "bg": "rgb(255,253,247)",
+          "text": "150"
+        },
+        {
+          "ratio": 3.26,
+          "required": 4.5,
+          "px": 14,
+          "fg": "rgb(255, 75, 62)",
+          "bg": "rgb(255,253,247)",
+          "text": "₹45,000"
+        },
+        {
+          "ratio": 2.61,
+          "required": 3,
+          "px": 20,
+          "fg": "rgb(255, 75, 62)",
+          "bg": "rgb(231,224,255)",
+          "text": "zero!"
+        }
+      ],
+      "a11yIssueCount": 0,
+      "a11yIssues": []
+    },
+    "app_1440": {
+      "smallTextCount": 112,
+      "smallText": [
+        {
+          "px": 12,
+          "tag": "a.skip-link",
+          "text": "Skip to main content"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Backend offline — showing a recorded run."
+        },
+        {
+          "px": 11,
+          "tag": "span.text-[11px].text-text-4",
+          "text": "Recorded sandbox session (2:00 PM cutoff)"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "EVENT CONTROL"
+        },
+        {
+          "px": 12,
+          "tag": "span.px-2.5.py-1",
+          "text": "DATA ·"
+        },
+        {
+          "px": 12,
+          "tag": "span.px-2.5.py-1",
+          "text": "SANDBOX"
+        },
+        {
+          "px": 12,
+          "tag": "span.px-2.5.py-1",
+          "text": "MAIL ·"
+        },
+        {
+          "px": 12,
+          "tag": "span.px-2.5.py-1",
+          "text": "DRAFT"
+        },
+        {
+          "px": 12,
+          "tag": "span.px-2.5.py-1",
+          "text": "MODEL ·"
+        },
+        {
+          "px": 12,
+          "tag": "span.px-2.5.py-1",
+          "text": "rules-engine"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Open Sheet"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-observe",
+          "text": "↗"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Judge Mode"
+        },
+        {
+          "px": 12,
+          "tag": "button.px-2.5.py-1",
+          "text": "⌘K"
+        },
+        {
+          "px": 12,
+          "tag": "a.text-xs.text-text-3",
+          "text": "← Home"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-text-3",
+          "text": "Confirmed RSVPs"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-danger",
+          "text": "−"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-danger",
+          "text": "36"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-danger",
+          "text": "% from planned"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-text-3",
+          "text": "Catering Quantity"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-text-3",
+          "text": "Revised from 150 meals"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-text-3",
+          "text": "Food Budget"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-verify",
+          "text": "Saved"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-verify",
+          "text": "₹13,500"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-text-3",
+          "text": "Venue Fit"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-reason",
+          "text": "Hall A"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-reason",
+          "text": "(Cap:"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-reason",
+          "text": "200"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-reason",
+          "text": ")"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "AGENT CLOSED LOOP"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-text-2.uppercase",
+          "text": "idle"
+        },
+        {
+          "px": 10,
+          "tag": "span.text-[10px].font-mono",
+          "text": "NEXUS"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-xs.font-display",
+          "text": "PLAN"
+        },
+        {
+          "px": 12,
+          "tag": "div.w-10.h-10",
+          "text": "1"
+        },
+        {
+          "px": 11,
+          "tag": "span.text-[11px].font-mono",
+          "text": "OBSERVE"
+        },
+        {
+          "px": 12,
+          "tag": "div.w-10.h-10",
+          "text": "2"
+        },
+        {
+          "px": 11,
+          "tag": "span.text-[11px].font-mono",
+          "text": "REASON"
+        },
+        {
+          "px": 12,
+          "tag": "div.w-10.h-10",
+          "text": "3"
+        },
+        {
+          "px": 11,
+          "tag": "span.text-[11px].font-mono",
+          "text": "ACT"
+        },
+        {
+          "px": 12,
+          "tag": "div.w-10.h-10",
+          "text": "4"
+        },
+        {
+          "px": 11,
+          "tag": "span.text-[11px].font-mono",
+          "text": "VERIFY"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "Single-flight locked · Read-back verified · SHA-256 sealed"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "PLAN BOARD"
+        },
+        {
+          "px": 11,
+          "tag": "span.px-2.5.py-0.5",
+          "text": "CHANGED"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-xs.font-mono",
+          "text": "Catering Order"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-xs.font-mono",
+          "text": "Food Commitment"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-xs.font-mono",
+          "text": "Computed Savings"
+        },
+        {
+          "px": 11,
+          "tag": "span",
+          "text": "Computed strictly by policy engine"
+        },
+        {
+          "px": 11,
+          "tag": "span.text-text-3",
+          "text": "No hardcoded stats"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "ACTIVITY FEED"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "Live Realtime (SSE)"
+        },
+        {
+          "px": 12,
+          "tag": "div.h-full.flex",
+          "text": "Awaiting live telemetry events…"
+        },
+        {
+          "px": 12,
+          "tag": "button.px-3.py-1",
+          "text": "reasoning"
+        },
+        {
+          "px": 12,
+          "tag": "button.px-3.py-1",
+          "text": "Decision JSON"
+        },
+        {
+          "px": 12,
+          "tag": "button.px-3.py-1",
+          "text": "constraints"
+        },
+        {
+          "px": 12,
+          "tag": "button.px-3.py-1",
+          "text": "ledger"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-xs.font-mono",
+          "text": "Confidence:"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-xs.font-mono",
+          "text": "1.0"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "Summary"
+        },
+        {
+          "px": 12,
+          "tag": "span.px-2.5.py-0.5",
+          "text": "Severity:"
+        },
+        {
+          "px": 12,
+          "tag": "span.px-2.5.py-0.5",
+          "text": "minor"
+        },
+        {
+          "px": 12,
+          "tag": "span.px-2.5.py-0.5",
+          "text": "Organizer Escalation:"
+        },
+        {
+          "px": 12,
+          "tag": "span.px-2.5.py-0.5",
+          "text": "NONE"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "Actions Generated"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "No pending actions."
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "VENDORS & COMMITMENTS"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-text-4",
+          "text": "Inline edit caterer price triggers dynamic closed-loop budge"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-xs.font-mono",
+          "text": "Synced with Sheet"
+        },
+        {
+          "px": 12,
+          "tag": "th.py-2.5.px-3",
+          "text": "Vendor / Role"
+        },
+        {
+          "px": 12,
+          "tag": "th.py-2.5.px-3",
+          "text": "Price / Plate"
+        },
+        {
+          "px": 12,
+          "tag": "th.py-2.5.px-3",
+          "text": "Min Order"
+        },
+        {
+          "px": 12,
+          "tag": "th.py-2.5.px-3",
+          "text": "Change Cutoff"
+        },
+        {
+          "px": 12,
+          "tag": "th.py-2.5.px-3",
+          "text": "Notified Qty"
+        },
+        {
+          "px": 12,
+          "tag": "th.py-2.5.px-3",
+          "text": "Status"
+        },
+        {
+          "px": 12,
+          "tag": "th.py-2.5.px-3",
+          "text": "Action"
+        },
+        {
+          "px": 12,
+          "tag": "div.font-semibold.text-text-1",
+          "text": "Annapurna Caterers"
+        },
+        {
+          "px": 11,
+          "tag": "div.text-[11px].text-text-4",
+          "text": "catering"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-text-1.font-bold",
+          "text": "₹300"
+        },
+        {
+          "px": 12,
+          "tag": "td.py-3.px-3",
+          "text": "50 meals"
+        },
+        {
+          "px": 12,
+          "tag": "td.py-3.px-3",
+          "text": "24h"
+        }
+      ],
+      "contrastFailureCount": 35,
+      "contrastFailures": [
+        {
+          "ratio": 1.34,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 201, 51)",
+          "bg": "rgb(255,240,176)",
+          "text": "Backend offline — showing a recorded run."
+        },
+        {
+          "ratio": 2.13,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "EVENT CONTROL"
+        },
+        {
+          "ratio": 1.87,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(214,245,236)",
+          "text": "DATA ·"
+        },
+        {
+          "ratio": 1.87,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(214,245,236)",
+          "text": "SANDBOX"
+        },
+        {
+          "ratio": 1.34,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 201, 51)",
+          "bg": "rgb(255,240,176)",
+          "text": "MAIL ·"
+        },
+        {
+          "ratio": 1.34,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 201, 51)",
+          "bg": "rgb(255,240,176)",
+          "text": "DRAFT"
+        },
+        {
+          "ratio": 2.13,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "↗"
+        },
+        {
+          "ratio": 1.87,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(214,245,236)",
+          "text": "Judge Mode"
+        },
+        {
+          "ratio": 3.26,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 75, 62)",
+          "bg": "rgb(255,253,247)",
+          "text": "−"
+        },
+        {
+          "ratio": 3.26,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 75, 62)",
+          "bg": "rgb(255,253,247)",
+          "text": "36"
+        },
+        {
+          "ratio": 3.26,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 75, 62)",
+          "bg": "rgb(255,253,247)",
+          "text": "% from planned"
+        },
+        {
+          "ratio": 2.13,
+          "required": 3,
+          "px": 30,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "105"
+        },
+        {
+          "ratio": 2.13,
+          "required": 3,
+          "px": 30,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "₹31,500"
+        },
+        {
+          "ratio": 2.13,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "Saved"
+        },
+        {
+          "ratio": 2.13,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "₹13,500"
+        },
+        {
+          "ratio": 1.51,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 201, 51)",
+          "bg": "rgb(255,253,247)",
+          "text": "Hall A"
+        },
+        {
+          "ratio": 1.51,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 201, 51)",
+          "bg": "rgb(255,253,247)",
+          "text": "(Cap:"
+        },
+        {
+          "ratio": 1.51,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 201, 51)",
+          "bg": "rgb(255,253,247)",
+          "text": "200"
+        },
+        {
+          "ratio": 1.51,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 201, 51)",
+          "bg": "rgb(255,253,247)",
+          "text": ")"
+        },
+        {
+          "ratio": 1.87,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(214,245,236)",
+          "text": "1"
+        },
+        {
+          "ratio": 1.34,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 201, 51)",
+          "bg": "rgb(255,240,176)",
+          "text": "2"
+        },
+        {
+          "ratio": 1.77,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 143, 177)",
+          "bg": "rgb(255,226,236)",
+          "text": "3"
+        },
+        {
+          "ratio": 1.87,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(214,245,236)",
+          "text": "4"
+        },
+        {
+          "ratio": 1.34,
+          "required": 4.5,
+          "px": 11,
+          "fg": "rgb(255, 201, 51)",
+          "bg": "rgb(255,240,176)",
+          "text": "CHANGED"
+        },
+        {
+          "ratio": 2.13,
+          "required": 4.5,
+          "px": 14,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "meals"
+        },
+        {
+          "ratio": 2.13,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "Computed Savings"
+        },
+        {
+          "ratio": 2.13,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "Synced with Sheet"
+        },
+        {
+          "ratio": 1.87,
+          "required": 4.5,
+          "px": 10,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(214,245,236)",
+          "text": "active"
+        },
+        {
+          "ratio": 1.34,
+          "required": 4.5,
+          "px": 10,
+          "fg": "rgb(255, 201, 51)",
+          "bg": "rgb(255,240,176)",
+          "text": "CAPTURED (SANDBOX)"
+        },
+        {
+          "ratio": 2.1,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 143, 177)",
+          "bg": "rgb(255,253,247)",
+          "text": "TO:"
+        },
+        {
+          "ratio": 2.1,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 143, 177)",
+          "bg": "rgb(255,253,247)",
+          "text": "vendor@example.org"
+        },
+        {
+          "ratio": 1.87,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(214,245,236)",
+          "text": "Replay the 2:00 PM problem"
+        },
+        {
+          "ratio": 1.87,
+          "required": 4.5,
+          "px": 10,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(214,245,236)",
+          "text": "88→96"
+        },
+        {
+          "ratio": 1.34,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 201, 51)",
+          "bg": "rgb(255,240,176)",
+          "text": "Cutoff"
+        },
+        {
+          "ratio": 2.9,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 75, 62)",
+          "bg": "rgb(255,240,176)",
+          "text": "Late"
+        }
+      ],
+      "a11yIssueCount": 0,
+      "a11yIssues": []
+    },
+    "app_390": {
+      "smallTextCount": 112,
+      "smallText": [
+        {
+          "px": 12,
+          "tag": "a.skip-link",
+          "text": "Skip to main content"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Backend offline — showing a recorded run."
+        },
+        {
+          "px": 11,
+          "tag": "span.text-[11px].text-text-4",
+          "text": "Recorded sandbox session (2:00 PM cutoff)"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "EVENT CONTROL"
+        },
+        {
+          "px": 12,
+          "tag": "span.px-2.5.py-1",
+          "text": "DATA ·"
+        },
+        {
+          "px": 12,
+          "tag": "span.px-2.5.py-1",
+          "text": "SANDBOX"
+        },
+        {
+          "px": 12,
+          "tag": "span.px-2.5.py-1",
+          "text": "MAIL ·"
+        },
+        {
+          "px": 12,
+          "tag": "span.px-2.5.py-1",
+          "text": "DRAFT"
+        },
+        {
+          "px": 12,
+          "tag": "span.px-2.5.py-1",
+          "text": "MODEL ·"
+        },
+        {
+          "px": 12,
+          "tag": "span.px-2.5.py-1",
+          "text": "rules-engine"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Open Sheet"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-observe",
+          "text": "↗"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Judge Mode"
+        },
+        {
+          "px": 12,
+          "tag": "button.px-2.5.py-1",
+          "text": "⌘K"
+        },
+        {
+          "px": 12,
+          "tag": "a.text-xs.text-text-3",
+          "text": "← Home"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-text-3",
+          "text": "Confirmed RSVPs"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-danger",
+          "text": "−"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-danger",
+          "text": "36"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-danger",
+          "text": "% from planned"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-text-3",
+          "text": "Catering Quantity"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-text-3",
+          "text": "Revised from 150 meals"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-text-3",
+          "text": "Food Budget"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-verify",
+          "text": "Saved"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-verify",
+          "text": "₹13,500"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-text-3",
+          "text": "Venue Fit"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-reason",
+          "text": "Hall A"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-reason",
+          "text": "(Cap:"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-reason",
+          "text": "200"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-reason",
+          "text": ")"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "AGENT CLOSED LOOP"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-text-2.uppercase",
+          "text": "idle"
+        },
+        {
+          "px": 10,
+          "tag": "span.text-[10px].font-mono",
+          "text": "NEXUS"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-xs.font-display",
+          "text": "PLAN"
+        },
+        {
+          "px": 12,
+          "tag": "div.w-10.h-10",
+          "text": "1"
+        },
+        {
+          "px": 11,
+          "tag": "span.text-[11px].font-mono",
+          "text": "OBSERVE"
+        },
+        {
+          "px": 12,
+          "tag": "div.w-10.h-10",
+          "text": "2"
+        },
+        {
+          "px": 11,
+          "tag": "span.text-[11px].font-mono",
+          "text": "REASON"
+        },
+        {
+          "px": 12,
+          "tag": "div.w-10.h-10",
+          "text": "3"
+        },
+        {
+          "px": 11,
+          "tag": "span.text-[11px].font-mono",
+          "text": "ACT"
+        },
+        {
+          "px": 12,
+          "tag": "div.w-10.h-10",
+          "text": "4"
+        },
+        {
+          "px": 11,
+          "tag": "span.text-[11px].font-mono",
+          "text": "VERIFY"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "Single-flight locked · Read-back verified · SHA-256 sealed"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "PLAN BOARD"
+        },
+        {
+          "px": 11,
+          "tag": "span.px-2.5.py-0.5",
+          "text": "CHANGED"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-xs.font-mono",
+          "text": "Catering Order"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-xs.font-mono",
+          "text": "Food Commitment"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-xs.font-mono",
+          "text": "Computed Savings"
+        },
+        {
+          "px": 11,
+          "tag": "span",
+          "text": "Computed strictly by policy engine"
+        },
+        {
+          "px": 11,
+          "tag": "span.text-text-3",
+          "text": "No hardcoded stats"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "ACTIVITY FEED"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "Live Realtime (SSE)"
+        },
+        {
+          "px": 12,
+          "tag": "div.h-full.flex",
+          "text": "Awaiting live telemetry events…"
+        },
+        {
+          "px": 12,
+          "tag": "button.px-3.py-1",
+          "text": "reasoning"
+        },
+        {
+          "px": 12,
+          "tag": "button.px-3.py-1",
+          "text": "Decision JSON"
+        },
+        {
+          "px": 12,
+          "tag": "button.px-3.py-1",
+          "text": "constraints"
+        },
+        {
+          "px": 12,
+          "tag": "button.px-3.py-1",
+          "text": "ledger"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-xs.font-mono",
+          "text": "Confidence:"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-xs.font-mono",
+          "text": "1.0"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "Summary"
+        },
+        {
+          "px": 12,
+          "tag": "span.px-2.5.py-0.5",
+          "text": "Severity:"
+        },
+        {
+          "px": 12,
+          "tag": "span.px-2.5.py-0.5",
+          "text": "minor"
+        },
+        {
+          "px": 12,
+          "tag": "span.px-2.5.py-0.5",
+          "text": "Organizer Escalation:"
+        },
+        {
+          "px": 12,
+          "tag": "span.px-2.5.py-0.5",
+          "text": "NONE"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "Actions Generated"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "No pending actions."
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "VENDORS & COMMITMENTS"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.text-text-4",
+          "text": "Inline edit caterer price triggers dynamic closed-loop budge"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-xs.font-mono",
+          "text": "Synced with Sheet"
+        },
+        {
+          "px": 12,
+          "tag": "th.py-2.5.px-3",
+          "text": "Vendor / Role"
+        },
+        {
+          "px": 12,
+          "tag": "th.py-2.5.px-3",
+          "text": "Price / Plate"
+        },
+        {
+          "px": 12,
+          "tag": "th.py-2.5.px-3",
+          "text": "Min Order"
+        },
+        {
+          "px": 12,
+          "tag": "th.py-2.5.px-3",
+          "text": "Change Cutoff"
+        },
+        {
+          "px": 12,
+          "tag": "th.py-2.5.px-3",
+          "text": "Notified Qty"
+        },
+        {
+          "px": 12,
+          "tag": "th.py-2.5.px-3",
+          "text": "Status"
+        },
+        {
+          "px": 12,
+          "tag": "th.py-2.5.px-3",
+          "text": "Action"
+        },
+        {
+          "px": 12,
+          "tag": "div.font-semibold.text-text-1",
+          "text": "Annapurna Caterers"
+        },
+        {
+          "px": 11,
+          "tag": "div.text-[11px].text-text-4",
+          "text": "catering"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-text-1.font-bold",
+          "text": "₹300"
+        },
+        {
+          "px": 12,
+          "tag": "td.py-3.px-3",
+          "text": "50 meals"
+        },
+        {
+          "px": 12,
+          "tag": "td.py-3.px-3",
+          "text": "24h"
+        }
+      ],
+      "contrastFailureCount": 35,
+      "contrastFailures": [
+        {
+          "ratio": 1.34,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 201, 51)",
+          "bg": "rgb(255,240,176)",
+          "text": "Backend offline — showing a recorded run."
+        },
+        {
+          "ratio": 2.13,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "EVENT CONTROL"
+        },
+        {
+          "ratio": 1.87,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(214,245,236)",
+          "text": "DATA ·"
+        },
+        {
+          "ratio": 1.87,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(214,245,236)",
+          "text": "SANDBOX"
+        },
+        {
+          "ratio": 1.34,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 201, 51)",
+          "bg": "rgb(255,240,176)",
+          "text": "MAIL ·"
+        },
+        {
+          "ratio": 1.34,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 201, 51)",
+          "bg": "rgb(255,240,176)",
+          "text": "DRAFT"
+        },
+        {
+          "ratio": 2.13,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "↗"
+        },
+        {
+          "ratio": 1.87,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(214,245,236)",
+          "text": "Judge Mode"
+        },
+        {
+          "ratio": 3.26,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 75, 62)",
+          "bg": "rgb(255,253,247)",
+          "text": "−"
+        },
+        {
+          "ratio": 3.26,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 75, 62)",
+          "bg": "rgb(255,253,247)",
+          "text": "36"
+        },
+        {
+          "ratio": 3.26,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 75, 62)",
+          "bg": "rgb(255,253,247)",
+          "text": "% from planned"
+        },
+        {
+          "ratio": 2.13,
+          "required": 3,
+          "px": 30,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "105"
+        },
+        {
+          "ratio": 2.13,
+          "required": 3,
+          "px": 30,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "₹31,500"
+        },
+        {
+          "ratio": 2.13,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "Saved"
+        },
+        {
+          "ratio": 2.13,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "₹13,500"
+        },
+        {
+          "ratio": 1.51,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 201, 51)",
+          "bg": "rgb(255,253,247)",
+          "text": "Hall A"
+        },
+        {
+          "ratio": 1.51,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 201, 51)",
+          "bg": "rgb(255,253,247)",
+          "text": "(Cap:"
+        },
+        {
+          "ratio": 1.51,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 201, 51)",
+          "bg": "rgb(255,253,247)",
+          "text": "200"
+        },
+        {
+          "ratio": 1.51,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 201, 51)",
+          "bg": "rgb(255,253,247)",
+          "text": ")"
+        },
+        {
+          "ratio": 1.87,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(214,245,236)",
+          "text": "1"
+        },
+        {
+          "ratio": 1.34,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 201, 51)",
+          "bg": "rgb(255,240,176)",
+          "text": "2"
+        },
+        {
+          "ratio": 1.77,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 143, 177)",
+          "bg": "rgb(255,226,236)",
+          "text": "3"
+        },
+        {
+          "ratio": 1.87,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(214,245,236)",
+          "text": "4"
+        },
+        {
+          "ratio": 1.34,
+          "required": 4.5,
+          "px": 11,
+          "fg": "rgb(255, 201, 51)",
+          "bg": "rgb(255,240,176)",
+          "text": "CHANGED"
+        },
+        {
+          "ratio": 2.13,
+          "required": 4.5,
+          "px": 14,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "meals"
+        },
+        {
+          "ratio": 2.13,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "Computed Savings"
+        },
+        {
+          "ratio": 2.13,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "Synced with Sheet"
+        },
+        {
+          "ratio": 1.87,
+          "required": 4.5,
+          "px": 10,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(214,245,236)",
+          "text": "active"
+        },
+        {
+          "ratio": 1.34,
+          "required": 4.5,
+          "px": 10,
+          "fg": "rgb(255, 201, 51)",
+          "bg": "rgb(255,240,176)",
+          "text": "CAPTURED (SANDBOX)"
+        },
+        {
+          "ratio": 2.1,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 143, 177)",
+          "bg": "rgb(255,253,247)",
+          "text": "TO:"
+        },
+        {
+          "ratio": 2.1,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 143, 177)",
+          "bg": "rgb(255,253,247)",
+          "text": "vendor@example.org"
+        },
+        {
+          "ratio": 1.87,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(214,245,236)",
+          "text": "Replay the 2:00 PM problem"
+        },
+        {
+          "ratio": 1.87,
+          "required": 4.5,
+          "px": 10,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(214,245,236)",
+          "text": "88→96"
+        },
+        {
+          "ratio": 1.34,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 201, 51)",
+          "bg": "rgb(255,240,176)",
+          "text": "Cutoff"
+        },
+        {
+          "ratio": 2.9,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 75, 62)",
+          "bg": "rgb(255,240,176)",
+          "text": "Late"
+        }
+      ],
+      "a11yIssueCount": 0,
+      "a11yIssues": []
+    },
+    "audit_1440": {
+      "smallTextCount": 52,
+      "smallText": [
+        {
+          "px": 12,
+          "tag": "a.skip-link",
+          "text": "Skip to main content"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "05 / CRYPTOGRAPHIC AUDIT LOG"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Chain valid ✓ (Web Crypto Verified)"
+        },
+        {
+          "px": 12,
+          "tag": "a.px-3.py-1.5",
+          "text": "← Command Center"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "Total Log Entries"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "Chain Genesis"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "Latest Hash"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "c8136a5e3c0317fa562da1778b80ed2a9dbe8ffdbd2eb868ed9e7647df58"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "Verification Engine"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "SubtleCrypto SHA-256"
+        },
+        {
+          "px": 12,
+          "tag": "button.px-3.py-1",
+          "text": "ALL"
+        },
+        {
+          "px": 12,
+          "tag": "button.px-3.py-1",
+          "text": "OBSERVE"
+        },
+        {
+          "px": 12,
+          "tag": "button.px-3.py-1",
+          "text": "REASON"
+        },
+        {
+          "px": 12,
+          "tag": "button.px-3.py-1",
+          "text": "ACT"
+        },
+        {
+          "px": 12,
+          "tag": "button.px-3.py-1",
+          "text": "VERIFY"
+        },
+        {
+          "px": 12,
+          "tag": "button.px-3.py-1.5",
+          "text": "JSON ↓"
+        },
+        {
+          "px": 12,
+          "tag": "button.px-3.py-1.5",
+          "text": "CSV ↓"
+        },
+        {
+          "px": 12,
+          "tag": "th.py-3.px-3",
+          "text": "Seq"
+        },
+        {
+          "px": 12,
+          "tag": "th.py-3.px-3",
+          "text": "Time"
+        },
+        {
+          "px": 12,
+          "tag": "th.py-3.px-3",
+          "text": "Phase"
+        },
+        {
+          "px": 12,
+          "tag": "th.py-3.px-3",
+          "text": "Action Type"
+        },
+        {
+          "px": 12,
+          "tag": "th.py-3.px-3",
+          "text": "Summary"
+        },
+        {
+          "px": 12,
+          "tag": "th.py-3.px-3",
+          "text": "Before → After"
+        },
+        {
+          "px": 12,
+          "tag": "th.py-3.px-3",
+          "text": "Verified"
+        },
+        {
+          "px": 12,
+          "tag": "th.py-3.px-3",
+          "text": "SHA-256 Hash"
+        },
+        {
+          "px": 12,
+          "tag": "td.py-3.px-3",
+          "text": "#"
+        },
+        {
+          "px": 12,
+          "tag": "td.py-3.px-3",
+          "text": "1"
+        },
+        {
+          "px": 12,
+          "tag": "td.py-3.px-3",
+          "text": "06:51:01"
+        },
+        {
+          "px": 10,
+          "tag": "span.px-2.py-0.5",
+          "text": "act"
+        },
+        {
+          "px": 12,
+          "tag": "td.py-3.px-3",
+          "text": "set_catering_qty"
+        },
+        {
+          "px": 12,
+          "tag": "td.py-3.px-3",
+          "text": "Catering quantity set to 105"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "150 →"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-text-1.font-bold",
+          "text": "105"
+        },
+        {
+          "px": 10,
+          "tag": "span.px-1.5.py-0.5",
+          "text": "VERIFIED ✓"
+        },
+        {
+          "px": 11,
+          "tag": "button.font-mono.text-observe",
+          "text": "e0ec115452…"
+        },
+        {
+          "px": 12,
+          "tag": "td.py-3.px-3",
+          "text": "2"
+        },
+        {
+          "px": 12,
+          "tag": "td.py-3.px-3",
+          "text": "set_food_budget"
+        },
+        {
+          "px": 12,
+          "tag": "td.py-3.px-3",
+          "text": "Food budget updated to ₹31,500"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "45000 →"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-text-1.font-bold",
+          "text": "31500"
+        },
+        {
+          "px": 11,
+          "tag": "button.font-mono.text-observe",
+          "text": "661bfd41dc…"
+        },
+        {
+          "px": 12,
+          "tag": "td.py-3.px-3",
+          "text": "3"
+        },
+        {
+          "px": 12,
+          "tag": "td.py-3.px-3",
+          "text": "draft_vendor_email"
+        },
+        {
+          "px": 12,
+          "tag": "td.py-3.px-3",
+          "text": "Drafted vendor update email to vendor@example.org"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-text-1.font-bold",
+          "text": "draft_e669e9df"
+        },
+        {
+          "px": 11,
+          "tag": "button.font-mono.text-observe",
+          "text": "e8cfb8b091…"
+        },
+        {
+          "px": 12,
+          "tag": "td.py-3.px-3",
+          "text": "4"
+        },
+        {
+          "px": 12,
+          "tag": "td.py-3.px-3",
+          "text": "notify_organizer"
+        },
+        {
+          "px": 12,
+          "tag": "td.py-3.px-3",
+          "text": "Notified organizer: Catering adjusted to 105 meals. Saved ₹1"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-text-4",
+          "text": "—"
+        },
+        {
+          "px": 11,
+          "tag": "button.font-mono.text-observe",
+          "text": "c8136a5e3c…"
+        },
+        {
+          "px": 12,
+          "tag": "footer.w-full.border-t-2",
+          "text": "NEXUSPLAN · AMOGH MANI TRIPATHI · ARNAV MUKHARJI · TRACK 06 "
+        }
+      ],
+      "contrastFailureCount": 10,
+      "contrastFailures": [
+        {
+          "ratio": 2.13,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "05 / CRYPTOGRAPHIC AUDIT LOG"
+        },
+        {
+          "ratio": 1.87,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(214,245,236)",
+          "text": "Chain valid ✓ (Web Crypto Verified)"
+        },
+        {
+          "ratio": 2.13,
+          "required": 4.5,
+          "px": 14,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "GENESIS"
+        },
+        {
+          "ratio": 2.13,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "SubtleCrypto SHA-256"
+        },
+        {
+          "ratio": 1.77,
+          "required": 4.5,
+          "px": 10,
+          "fg": "rgb(255, 143, 177)",
+          "bg": "rgb(255,226,236)",
+          "text": "act"
+        },
+        {
+          "ratio": 1.87,
+          "required": 4.5,
+          "px": 10,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(214,245,236)",
+          "text": "VERIFIED ✓"
+        },
+        {
+          "ratio": 2.13,
+          "required": 4.5,
+          "px": 11,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "e0ec115452…"
+        },
+        {
+          "ratio": 2.13,
+          "required": 4.5,
+          "px": 11,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "661bfd41dc…"
+        },
+        {
+          "ratio": 2.13,
+          "required": 4.5,
+          "px": 11,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "e8cfb8b091…"
+        },
+        {
+          "ratio": 2.13,
+          "required": 4.5,
+          "px": 11,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "c8136a5e3c…"
+        }
+      ],
+      "a11yIssueCount": 0,
+      "a11yIssues": []
+    },
+    "rsvp_1440": {
+      "smallTextCount": 12,
+      "smallText": [
+        {
+          "px": 12,
+          "tag": "a.skip-link",
+          "text": "Skip to main content"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-xs.font-mono",
+          "text": "OFFICIAL REGISTRATION"
+        },
+        {
+          "px": 12,
+          "tag": "div.text-xs.font-mono",
+          "text": "01 / RSVP INVITATION"
+        },
+        {
+          "px": 12,
+          "tag": "p.text-xs.font-mono",
+          "text": "Nov 17, 2026 · Hall A (Campus Level 2) · 10:00 AM IST"
+        },
+        {
+          "px": 12,
+          "tag": "span",
+          "text": "Cutoff: 14:00 IST (2:00 PM)"
+        },
+        {
+          "px": 12,
+          "tag": "span.font-bold",
+          "text": "Window Open"
+        },
+        {
+          "px": 12,
+          "tag": "label.text-xs.font-mono",
+          "text": "Full Name"
+        },
+        {
+          "px": 12,
+          "tag": "label.text-xs.font-mono",
+          "text": "Email Address"
+        },
+        {
+          "px": 12,
+          "tag": "label.text-xs.font-mono",
+          "text": "Number of Attendees"
+        },
+        {
+          "px": 12,
+          "tag": "button.w-full.py-2.5",
+          "text": "Confirm RSVP"
+        },
+        {
+          "px": 12,
+          "tag": "footer.max-w-md.mx-auto",
+          "text": "Powered by NexusPlan Closed-Loop Agent · Neural Nexus Track "
+        },
+        {
+          "px": 12,
+          "tag": "footer.w-full.border-t-2",
+          "text": "NEXUSPLAN · AMOGH MANI TRIPATHI · ARNAV MUKHARJI · TRACK 06 "
+        }
+      ],
+      "contrastFailureCount": 4,
+      "contrastFailures": [
+        {
+          "ratio": 2.13,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "01 / RSVP INVITATION"
+        },
+        {
+          "ratio": 1.51,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 201, 51)",
+          "bg": "rgb(255,253,247)",
+          "text": "Cutoff: 14:00 IST (2:00 PM)"
+        },
+        {
+          "ratio": 1.51,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 201, 51)",
+          "bg": "rgb(255,253,247)",
+          "text": "Window Open"
+        },
+        {
+          "ratio": 2.13,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 253, 247)",
+          "bg": "rgb(46,196,182)",
+          "text": "Confirm RSVP"
+        }
+      ],
+      "a11yIssueCount": 2,
+      "a11yIssues": [
+        "Input missing label/aria-label (type=text, placeholder=Amogh Mani Tripathi)",
+        "Input missing label/aria-label (type=email, placeholder=guest@example.org)"
+      ]
+    },
+    "setup_1440": {
+      "smallTextCount": 16,
+      "smallText": [
+        {
+          "px": 12,
+          "tag": "a.skip-link",
+          "text": "Skip to main content"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-xs.font-mono",
+          "text": "STEP"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-xs.font-mono",
+          "text": "1"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-xs.font-mono",
+          "text": "OF 3"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-xs.font-mono",
+          "text": "1. Event Parameters"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-xs.font-mono",
+          "text": "2. Venue & Vendors"
+        },
+        {
+          "px": 12,
+          "tag": "span.text-xs.font-mono",
+          "text": "3. Review & Deploy"
+        },
+        {
+          "px": 12,
+          "tag": "p.text-xs.text-text-3",
+          "text": "Set baseline capacity, headcount, and budget ceilings for yo"
+        },
+        {
+          "px": 12,
+          "tag": "label.text-xs.font-mono",
+          "text": "Event Name"
+        },
+        {
+          "px": 12,
+          "tag": "label.text-xs.font-mono",
+          "text": "Planned Headcount"
+        },
+        {
+          "px": 12,
+          "tag": "label.text-xs.font-mono",
+          "text": "Total Budget (₹)"
+        },
+        {
+          "px": 12,
+          "tag": "label.text-xs.font-mono",
+          "text": "Food Ceiling (₹)"
+        },
+        {
+          "px": 12,
+          "tag": "button.px-4.py-2",
+          "text": "← Back"
+        },
+        {
+          "px": 12,
+          "tag": "button.px-4.py-2",
+          "text": "Next Step →"
+        },
+        {
+          "px": 12,
+          "tag": "footer.text-center.text-xs",
+          "text": "NexusPlan Event Configuration · Neural Nexus"
+        },
+        {
+          "px": 12,
+          "tag": "footer.w-full.border-t-2",
+          "text": "NEXUSPLAN · AMOGH MANI TRIPATHI · ARNAV MUKHARJI · TRACK 06 "
+        }
+      ],
+      "contrastFailureCount": 2,
+      "contrastFailures": [
+        {
+          "ratio": 2.13,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(46, 196, 182)",
+          "bg": "rgb(255,253,247)",
+          "text": "1. Event Parameters"
+        },
+        {
+          "ratio": 2.13,
+          "required": 4.5,
+          "px": 12,
+          "fg": "rgb(255, 253, 247)",
+          "bg": "rgb(46,196,182)",
+          "text": "Next Step →"
+        }
+      ],
+      "a11yIssueCount": 4,
+      "a11yIssues": [
+        "Input missing label/aria-label (type=text, placeholder=)",
+        "Input missing label/aria-label (type=number, placeholder=)",
+        "Input missing label/aria-label (type=number, placeholder=)",
+        "Input missing label/aria-label (type=number, placeholder=)"
+      ]
+    }
+  }
+}

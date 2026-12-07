@@ -6,8 +6,11 @@ export interface TeamMember {
 
 export const teamMembers: TeamMember[] = [
   {
-    name: "[Add team names]",
-    role: "Neural Nexus Lead",
+    name: "Amogh Mani Tripathi",
+    role: "Track 06 — AI Event Planning Agent",
+  },
+  {
+    name: "Arnav Mukharji",
+    role: "Track 06 — AI Event Planning Agent",
   },
 ];
-

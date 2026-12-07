@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { simReplay2pm, simCloseWindow, simReset } from "@/lib/api";
+import { Button, PaperCard, Tag } from "@/components/kit";
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -75,7 +76,7 @@ export function CommandPalette({ isOpen, onClose, onToggleJudge }: CommandPalett
     {
       id: "landing",
       title: "Go to Home / Landing Page",
-      detail: "Return to marketing presentation",
+      detail: "Return to overview presentation",
       action: () => {
         router.push("/");
         onClose();
@@ -83,9 +84,10 @@ export function CommandPalette({ isOpen, onClose, onToggleJudge }: CommandPalett
     },
   ];
 
-  const filtered = actions.filter((a) =>
-    a.title.toLowerCase().includes(search.toLowerCase()) ||
-    a.detail.toLowerCase().includes(search.toLowerCase())
+  const filtered = actions.filter(
+    (a) =>
+      a.title.toLowerCase().includes(search.toLowerCase()) ||
+      a.detail.toLowerCase().includes(search.toLowerCase())
   );
 
   return (
@@ -93,39 +95,51 @@ export function CommandPalette({ isOpen, onClose, onToggleJudge }: CommandPalett
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
-      className="fixed inset-0 z-50 flex items-start justify-center pt-24 bg-bg-0/80 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-20 bg-ink/70 p-4"
     >
-      <div className="max-w-xl w-full p-4 rounded-card border border-line-3 bg-bg-2 shadow-2xl space-y-3">
+      <PaperCard tint="paper" shadow="hero" padding="md" className="max-w-xl w-full space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <Tag variant="sun">QUICK COMMANDS</Tag>
+          <Button variant="secondary" size="sm" onClick={onClose}>
+            Close (ESC)
+          </Button>
+        </div>
+
+        <label htmlFor="command-search" className="sr-only">
+          Filter commands
+        </label>
         <input
+          id="command-search"
           type="text"
           autoFocus
-          placeholder="Type a command or jump to route… (ESC to close)"
+          placeholder="Type a command or jump to route…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full px-3 py-2.5 rounded-sm bg-bg-4 border border-line-2 text-sm font-mono text-text-1 focus:outline-none focus:border-observe"
+          className="w-full px-3.5 py-2.5 rounded-sm bg-paper border-2 border-ink font-sans text-[1rem] text-ink placeholder:text-ink-2"
         />
 
-        <div className="max-h-80 overflow-y-auto space-y-1 divide-y divide-line-1">
+        <div className="max-h-80 overflow-y-auto space-y-2 pt-1">
           {filtered.length === 0 ? (
-            <div className="p-4 text-center text-xs font-mono text-text-4">
-              No matching commands.
+            <div className="p-4 text-center font-sans text-[1rem] text-ink-2">
+              No matching commands found.
             </div>
           ) : (
             filtered.map((item) => (
               <button
                 key={item.id}
+                type="button"
                 onClick={item.action}
-                className="w-full p-3 rounded-sm hover:bg-bg-3 transition-colors text-left flex flex-col gap-0.5 group"
+                className="w-full p-3 min-h-[44px] rounded-sm border-2 border-ink bg-paper hover:bg-sun transition-colors text-left flex flex-col gap-0.5"
               >
-                <div className="text-xs font-mono font-bold text-text-1 group-hover:text-observe transition-colors">
+                <div className="font-mono font-bold text-[0.9375rem] text-ink">
                   {item.title}
                 </div>
-                <div className="text-[11px] font-sans text-text-3">{item.detail}</div>
+                <div className="font-sans text-[1rem] text-ink-2">{item.detail}</div>
               </button>
             ))
           )}
         </div>
-      </div>
+      </PaperCard>
     </div>
   );
 }

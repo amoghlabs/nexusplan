@@ -2,6 +2,7 @@
 
 import { ProvenanceTooltip } from "./ProvenanceTooltip";
 import { formatINR } from "@/lib/format";
+import { PaperCard, Tag } from "@/components/kit";
 
 interface KpiRowProps {
   confirmedRsvps: number;
@@ -22,89 +23,120 @@ export function KpiRow({
   venueCapacity,
   venueName,
 }: KpiRowProps) {
-  const percentFromPlanned = Math.round(
-    ((confirmedRsvps - plannedHeadcount) / plannedHeadcount) * 100
-  );
+  const percentFromPlanned =
+    plannedHeadcount > 0
+      ? Math.round(((confirmedRsvps - plannedHeadcount) / plannedHeadcount) * 100)
+      : 0;
   const diffSign = percentFromPlanned < 0 ? "−" : "+";
   const absPercent = Math.abs(percentFromPlanned);
 
   const savings = Math.max(0, foodBudgetCeiling - foodBudget);
   const utilisation = venueCapacity > 0 ? Math.round((confirmedRsvps / venueCapacity) * 100) : 0;
+  const qtyRevised = cateringQty !== plannedHeadcount;
+  const budgetRevised = foodBudget !== foodBudgetCeiling;
 
   return (
-    <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" aria-label="Key Event Metrics">
-      {/* KPI 1: RSVPs */}
-      <div className="p-5 rounded-card border border-line-2 bg-bg-2 flex flex-col justify-between">
-        <div className="text-xs text-text-3 uppercase font-mono tracking-wider">
-          Confirmed RSVPs
+    <section
+      className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 pt-2"
+      aria-label="Key Event Metrics"
+    >
+      {/* Ticket 1: Observe (Mint) */}
+      <PaperCard
+        tint="paper"
+        tapes={[{ position: "top-center", color: "yellow" }]}
+        className="flex flex-col justify-between"
+      >
+        <div className="mb-3">
+          <Tag variant="mint">01 · Confirmed RSVPs</Tag>
         </div>
-        <div className="mt-2">
+        <div>
           <ProvenanceTooltip fieldKey="confirmed_rsvps">
-            <div className="text-3xl font-display font-bold text-text-1 tabular-nums">
+            <div className="font-display text-4xl text-ink tabular-nums">
               {confirmedRsvps}{" "}
-              <span className="text-sm font-sans text-text-3 font-normal">
+              <span className="font-sans text-[1rem] text-ink-2 font-bold">
                 / {plannedHeadcount} planned
               </span>
             </div>
           </ProvenanceTooltip>
-          <div className="text-xs text-danger font-mono mt-1">
-            {diffSign}{absPercent}% from planned
-          </div>
+          <p className="font-mono font-bold text-[0.875rem] text-ink mt-2 tabular-nums">
+            {diffSign}
+            {absPercent}% from planned
+          </p>
         </div>
-      </div>
+      </PaperCard>
 
-      {/* KPI 2: Catering Quantity */}
-      <div className="p-5 rounded-card border border-line-2 bg-bg-2 flex flex-col justify-between">
-        <div className="text-xs text-text-3 uppercase font-mono tracking-wider">
-          Catering Quantity
+      {/* Ticket 2: Reason (Sun) */}
+      <PaperCard
+        tint="paper"
+        tapes={[{ position: "top-center", color: "pink" }]}
+        className="flex flex-col justify-between"
+      >
+        <div className="mb-3">
+          <Tag variant="sun">02 · Catering Qty</Tag>
         </div>
-        <div className="mt-2">
+        <div>
           <ProvenanceTooltip fieldKey="catering_qty">
-            <div className="text-3xl font-display font-bold text-observe tabular-nums">
-              {cateringQty}
+            <div className="font-display text-4xl text-ink tabular-nums flex items-baseline gap-2">
+              {qtyRevised && (
+                <span className="text-2xl line-through decoration-tomato decoration-[3px] text-ink-2">
+                  {plannedHeadcount}
+                </span>
+              )}
+              <span>{cateringQty} meals</span>
             </div>
           </ProvenanceTooltip>
-          <div className="text-xs text-text-3 font-mono mt-1">
-            {cateringQty < plannedHeadcount
-              ? `Revised from ${plannedHeadcount} meals`
-              : `At planned capacity`}
-          </div>
+          <p className="font-sans font-bold text-[1rem] text-ink-2 mt-2">
+            {qtyRevised
+              ? `Revised from ${plannedHeadcount} planned`
+              : "At planned capacity"}
+          </p>
         </div>
-      </div>
+      </PaperCard>
 
-      {/* KPI 3: Food Budget & Savings */}
-      <div className="p-5 rounded-card border border-line-2 bg-bg-2 flex flex-col justify-between">
-        <div className="text-xs text-text-3 uppercase font-mono tracking-wider">
-          Food Budget
+      {/* Ticket 3: Act (Pink) */}
+      <PaperCard
+        tint="paper"
+        tapes={[{ position: "top-center", color: "blue" }]}
+        className="flex flex-col justify-between"
+      >
+        <div className="mb-3">
+          <Tag variant="pink">03 · Food Budget</Tag>
         </div>
-        <div className="mt-2">
+        <div>
           <ProvenanceTooltip fieldKey="food_budget">
-            <div className="text-3xl font-display font-bold text-verify tabular-nums">
-              {formatINR(foodBudget)}
+            <div className="font-display text-3xl sm:text-4xl text-ink tabular-nums flex flex-wrap items-baseline gap-2">
+              {budgetRevised && (
+                <span className="text-xl line-through decoration-tomato decoration-[3px] text-ink-2">
+                  {formatINR(foodBudgetCeiling)}
+                </span>
+              )}
+              <span>{formatINR(foodBudget)}</span>
             </div>
           </ProvenanceTooltip>
-          <div className="text-xs text-verify font-mono mt-1 font-medium">
+          <p className="font-mono font-bold text-[0.875rem] text-ink mt-2 tabular-nums">
             Saved {formatINR(savings)}
-          </div>
+          </p>
         </div>
-      </div>
+      </PaperCard>
 
-      {/* KPI 4: Venue Fit */}
-      <div className="p-5 rounded-card border border-line-2 bg-bg-2 flex flex-col justify-between">
-        <div className="text-xs text-text-3 uppercase font-mono tracking-wider">
-          Venue Fit
+      {/* Ticket 4: Verify (Sky) */}
+      <PaperCard
+        tint="paper"
+        tapes={[{ position: "top-center", color: "yellow" }]}
+        className="flex flex-col justify-between"
+      >
+        <div className="mb-3">
+          <Tag variant="sky">04 · Venue Fit</Tag>
         </div>
-        <div className="mt-2">
+        <div>
           <ProvenanceTooltip fieldKey="venue_capacity">
-            <div className="text-3xl font-display font-bold text-text-1 tabular-nums">
-              {utilisation}%
-            </div>
+            <div className="font-display text-4xl text-ink tabular-nums">{utilisation}%</div>
           </ProvenanceTooltip>
-          <div className="text-xs text-reason font-mono mt-1">
+          <p className="font-sans font-bold text-[1rem] text-ink-2 mt-2">
             {venueName} (Cap: {venueCapacity})
-          </div>
+          </p>
         </div>
-      </div>
+      </PaperCard>
     </section>
   );
 }

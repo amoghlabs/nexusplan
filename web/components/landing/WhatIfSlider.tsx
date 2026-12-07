@@ -1,148 +1,104 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
-import { evaluatePolicy } from "../../lib/policy";
-import { formatINR } from "../../lib/format";
+import React from "react";
+import { Button, Tag } from "../kit";
 
-export function WhatIfSlider() {
-  const [confirmed, setConfirmed] = useState<number>(96);
+export interface NotchedRsvpSliderProps {
+  value: number;
+  onChange: (value: number) => void;
+  onReset?: () => void;
+  min?: number;
+  max?: number;
+  planned?: number;
+  defaultResetValue?: number;
+  id?: string;
+}
 
-  const evaluation = useMemo(() => {
-    return evaluatePolicy({
-      confirmed,
-      current_qty: 150,
-      window: "closed",
-      capacity: 200,
-      per_plate: 300,
-      food_budget_ceiling: 45000,
-      buffer_pct: 10,
-      threshold: 5,
-      min_order: 50,
-    });
-  }, [confirmed]);
+const NOTCHES = [0, 50, 96, 136, 150, 200] as const;
 
-  const utilisationPct = Math.round((confirmed / 200) * 100);
+export function WhatIfSlider({
+  value,
+  onChange,
+  onReset,
+  min = 0,
+  max = 200,
+  planned = 150,
+  defaultResetValue = 96,
+  id = "rsvp-slider",
+}: NotchedRsvpSliderProps) {
+  const pctFromPlan = Math.round(((value - planned) / planned) * 100);
+  const pctLabel =
+    pctFromPlan === 0
+      ? "0% vs plan"
+      : pctFromPlan < 0
+      ? `−${Math.abs(pctFromPlan)}% from plan`
+      : `+${pctFromPlan}% above plan`;
 
   return (
-    <div className="w-full rounded-card border border-line-2 bg-bg-2 p-6 md:p-8 relative overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-        <div>
-          <div className="text-xs font-mono text-observe uppercase tracking-widest mb-1">
-            INTERACTIVE SIMULATION
-          </div>
-          <h3 className="text-xl md:text-2xl font-display font-bold text-text-1">
-            Try the rules
-          </h3>
-        </div>
-        <div className="px-3 py-1 rounded-pill bg-bg-1 border border-line-2 text-xs font-mono text-text-3">
-          Window: CLOSED · Baseline: 150 Planned
-        </div>
-      </div>
-
-      <div className="mb-8">
-        <div className="flex justify-between items-baseline mb-2">
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           <label
-            htmlFor="rsvp-slider"
-            className="text-sm font-mono text-text-2 uppercase tracking-wider"
+            htmlFor={id}
+            className="font-mono font-bold text-[0.875rem] uppercase tracking-[0.06em] text-ink"
           >
-            Confirmed RSVPs:
+            Confirmed RSVPs (Try the rules)
           </label>
-          <span className="text-3xl font-display font-bold text-text-1 tabular-nums">
-            {confirmed} <span className="text-sm font-sans text-text-3 font-normal">/ 200 cap</span>
+          <Tag variant="ink">{pctLabel}</Tag>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="font-display text-3xl sm:text-4xl text-ink tabular-nums leading-none">
+            {value}
+            <span className="font-sans text-[1rem] text-ink-2 ml-2">/ {max} cap</span>
           </span>
+          {onReset && (
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={onReset}
+              disabled={value === defaultResetValue}
+              aria-label={`Reset RSVPs to ${defaultResetValue}`}
+            >
+              Reset ({defaultResetValue})
+            </Button>
+          )}
         </div>
+      </div>
+
+      {/* Chunky tactile slider */}
+      <div className="relative pt-1 pb-1">
         <input
-          id="rsvp-slider"
+          id={id}
           type="range"
-          min="0"
-          max="200"
-          value={confirmed}
-          onChange={(e) => setConfirmed(Number(e.target.value))}
-          className="w-full h-2 bg-bg-4 rounded-lg appearance-none cursor-pointer accent-observe"
+          min={min}
+          max={max}
+          value={value}
+          onChange={(e) => onChange(Number(e.target.value))}
+          className="w-full h-5 bg-tint-butter border-2 border-ink rounded-sm appearance-none cursor-pointer accent-violet shadow-[2px_2px_0_var(--ink)]"
         />
-        <div className="flex justify-between text-xs font-mono text-text-4 mt-2">
-          <span>0</span>
-          <span className="text-reason font-medium">96 (The 2:00 PM problem)</span>
-          <span>150 (Planned)</span>
-          <span>200 (Capacity)</span>
-        </div>
-      </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-        {/* Output 1: Catering Qty */}
-        <div className="p-4 rounded-sm bg-bg-1 border border-line-1">
-          <div className="text-xs font-mono text-text-3 uppercase tracking-wider">
-            Catering qty
-          </div>
-          <div className="text-2xl md:text-3xl font-display font-bold text-observe mt-2 tabular-nums">
-            {evaluation.status === "conflict" ? "—" : evaluation.target_qty}
-          </div>
-          <div className="text-[11px] text-text-4 font-mono mt-1">
-            {evaluation.status === "conflict"
-              ? "Needs organizer"
-              : evaluation.target_qty === 150
-              ? "Within safe band"
-              : `150 → ${evaluation.target_qty} meals`}
-          </div>
+        {/* Notched quick-jump markers (min 14px & >= 44px height) */}
+        <div className="flex flex-wrap items-center justify-between gap-2 mt-3">
+          {NOTCHES.map((notch) => {
+            const isSelected = value === notch;
+            return (
+              <button
+                key={notch}
+                type="button"
+                onClick={() => onChange(notch)}
+                className={`px-3 py-2 min-h-[44px] border-2 rounded-sm font-mono font-bold text-[0.875rem] tabular-nums transition-colors ${
+                  isSelected
+                    ? "border-ink bg-sun text-ink shadow-[2px_2px_0_var(--ink)]"
+                    : "border-ink bg-paper text-ink hover:bg-tint-butter"
+                }`}
+              >
+                {notch === 96 ? "96 (2 PM)" : notch === 150 ? "150 (Plan)" : notch}
+              </button>
+            );
+          })}
         </div>
-
-        {/* Output 2: Food budget */}
-        <div className="p-4 rounded-sm bg-bg-1 border border-line-1">
-          <div className="text-xs font-mono text-text-3 uppercase tracking-wider">
-            Food budget
-          </div>
-          <div className="text-2xl md:text-3xl font-display font-bold text-text-1 mt-2 tabular-nums">
-            {formatINR(evaluation.food_budget)}
-          </div>
-          <div className="text-[11px] text-text-4 font-mono mt-1">
-            @ ₹300 per plate
-          </div>
-        </div>
-
-        {/* Output 3: You save */}
-        <div className="p-4 rounded-sm bg-bg-1 border border-line-1">
-          <div className="text-xs font-mono text-text-3 uppercase tracking-wider">
-            You save
-          </div>
-          <div
-            className={`text-2xl md:text-3xl font-display font-bold mt-2 tabular-nums ${
-              evaluation.savings > 0 ? "text-verify" : "text-text-3"
-            }`}
-          >
-            {formatINR(evaluation.savings)}
-          </div>
-          <div className="text-[11px] text-text-4 font-mono mt-1">
-            {evaluation.savings > 0 ? "Avoidable over-order" : "No excess"}
-          </div>
-        </div>
-
-        {/* Output 4: Venue fit */}
-        <div className="p-4 rounded-sm bg-bg-1 border border-line-1">
-          <div className="text-xs font-mono text-text-3 uppercase tracking-wider">
-            Venue fit
-          </div>
-          <div className="text-2xl md:text-3xl font-display font-bold text-text-1 mt-2 tabular-nums">
-            {utilisationPct}%
-          </div>
-          <div className="text-[11px] text-text-4 font-mono mt-1">
-            {utilisationPct < 55
-              ? "Hall A may be oversized"
-              : "Good capacity fit"}
-          </div>
-        </div>
-      </div>
-
-      {evaluation.status === "conflict" && (
-        <div className="p-3 mb-4 rounded-sm bg-danger/10 border border-danger/30 text-danger text-xs font-mono flex items-center gap-2">
-          <span>⚠ ESCALATION TRIGGERED:</span>
-          <span>{evaluation.conflict_reason || "Requires organizer decision."}</span>
-        </div>
-      )}
-
-      <div className="text-xs font-mono text-text-4 text-center mt-4">
-        Same rule engine as the live agent. Sample data.
       </div>
     </div>
   );
 }
-

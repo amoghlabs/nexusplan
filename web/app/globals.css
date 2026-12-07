@@ -5,105 +5,263 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id],
+[id] {
+  scroll-margin-top: 5rem;
 }
 
 body {
-  background-color: var(--bg-0);
-  color: var(--text-1);
-  font-family: var(--font-instrument), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-carlito), Calibri, system-ui, -apple-system, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
-/* Ensure tabular nums on counters and numbers */
+/* Tabular numerals */
 .tabular-nums,
 [data-tabular] {
   font-variant-numeric: tabular-nums;
 }
 
-/* Base custom scrollbar per DESIGN §8 */
+/* Light notebook scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-1);
+  background: var(--tint-paper);
+  border-left: 1px solid var(--grid-major);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--line-2);
-  border-radius: var(--radius-sm);
+  background: var(--ink-2);
+  border: 2px solid var(--tint-paper);
+  border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--line-3);
+  background: var(--ink);
 }
 
-/* Dot grid background echoing slide 1 */
-.bg-dot-grid {
-  background-image: radial-gradient(circle, var(--line-3) 1px, transparent 1px);
-  background-size: 24px 24px;
+/* ── CSS Graph Paper Grids (24px minor / 96px major) ─────────────────────── */
+.graph-paper {
+  background-color: var(--tint-paper);
+  background-image:
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
 }
 
-/* Top-right teal arc echoing deck slide 1 */
-.teal-arc-bg {
-  position: absolute;
-  top: -240px;
-  right: -240px;
-  width: 720px;
-  height: 720px;
-  border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--observe) 20%, transparent);
-  pointer-events: none;
-  z-index: 0;
+.graph-paper-mint {
+  background-color: var(--tint-mint);
+  background-image:
+    linear-gradient(to right, rgba(22, 33, 62, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 33, 62, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(22, 33, 62, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 33, 62, 0.06) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
 }
 
-.teal-arc-bg::after {
+.graph-paper-butter {
+  background-color: var(--tint-butter);
+  background-image:
+    linear-gradient(to right, rgba(22, 33, 62, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 33, 62, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(22, 33, 62, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 33, 62, 0.06) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+}
+
+.graph-paper-lilac {
+  background-color: var(--tint-lilac);
+  background-image:
+    linear-gradient(to right, rgba(22, 33, 62, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 33, 62, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(22, 33, 62, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 33, 62, 0.06) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+}
+
+.graph-paper-sky {
+  background-color: var(--tint-sky);
+  background-image:
+    linear-gradient(to right, rgba(22, 33, 62, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 33, 62, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(22, 33, 62, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 33, 62, 0.06) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+}
+
+.graph-paper-navy {
+  background-color: var(--tint-navy);
+  color: var(--paper);
+  background-image:
+    linear-gradient(to right, var(--grid-navy-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-navy-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-navy-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-navy-minor) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+}
+
+/* ── Marker Highlight (behind text, rotated -0.8deg, no mix-blend-mode) ──── */
+.marker-highlight {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+  padding-inline: 0.28em;
+}
+
+.marker-highlight::before {
   content: "";
   position: absolute;
-  inset: 48px;
-  border-radius: 50%;
-  border: 1px dashed color-mix(in srgb, var(--observe) 12%, transparent);
+  inset: 0.08em -0.04em 0.04em -0.04em;
+  background-color: var(--marker-color, var(--sun));
+  transform: rotate(-0.8deg);
+  z-index: -1;
+  border-radius: 2px;
 }
 
-/* ── Accessibility: visible focus ring using design tokens ──────────────── */
+/* ── Tactile Paper Pressable & Card Interactions ─────────────────────────── */
+.pressable-btn {
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow-btn);
+  transition: transform 90ms ease-out, box-shadow 90ms ease-out, background-color 120ms ease-out;
+}
+
+.pressable-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-btn-hover);
+}
+
+.pressable-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: var(--shadow-btn-active);
+}
+
+.tape-card {
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.tape-card:hover {
+  transform: translateY(-2px);
+}
+
+.tape-card:hover .tape-strip {
+  transform: rotate(calc(var(--tape-rot, -4deg) + 1deg)) !important;
+}
+
+/* ── Stamp Slam Animation (1.35 -> 1, 180ms + subtle card settle) ────────── */
+@keyframes stamp-slam {
+  0% {
+    opacity: 0;
+    transform: scale(1.35) rotate(calc(var(--stamp-rot, -2deg) - 4deg));
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(0.96) rotate(var(--stamp-rot, -2deg));
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(var(--stamp-rot, -2deg));
+  }
+}
+
+.stamp-slam {
+  animation: stamp-slam 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Accessibility: 3px Violet Focus Ring, 2px offset (REDESIGN §6) ──────── */
 :focus-visible {
-  outline: 2px solid var(--observe);
-  outline-offset: 3px;
+  outline: 3px solid var(--violet);
+  outline-offset: 2px;
   border-radius: var(--radius-sm);
 }
 
-/* Skip-to-content link (screen-reader / keyboard users) */
 .skip-link {
   position: absolute;
   top: -9999px;
   left: 0;
   z-index: 10000;
-  padding: 0.5rem 1rem;
-  background: var(--observe);
-  color: var(--bg-0);
-  font-size: 0.75rem;
-  font-family: var(--font-jetbrains, monospace);
-  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  padding: 0.75rem 1.125rem;
+  background: var(--violet);
+  color: var(--paper);
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-family: var(--font-courier-prime), monospace;
+  border: 2px solid var(--ink);
   text-decoration: none;
 }
+
 .skip-link:focus {
-  top: 0;
+  top: 0.5rem;
+  left: 0.5rem;
 }
 
-/* Subtle SVG grain overlay (3-4% opacity) */
-.grain-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+/* ── Scroll-Draw SVG Stroke & Slow Orbit Animations ──────────────────────── */
+@keyframes svg-draw {
+  from {
+    stroke-dashoffset: var(--stroke-len, 300);
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.svg-draw-line {
+  stroke-dasharray: var(--stroke-len, 300);
+  stroke-dashoffset: var(--stroke-len, 300);
+}
+
+.svg-draw-line.is-drawn {
+  animation: svg-draw 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-slow {
+  animation: orbit-spin 42s linear infinite;
+}
+
+/* ── Reduced Motion ──────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+
+  .pressable-btn,
+  .tape-card,
+  .tape-strip,
+  .stamp-slam,
+  .svg-draw-line,
+  .orbit-slow {
+    animation: none !important;
+    transition: none !important;
+    transform: none;
+  }
+
+  .svg-draw-line {
+    stroke-dashoffset: 0 !important;
+  }
 }

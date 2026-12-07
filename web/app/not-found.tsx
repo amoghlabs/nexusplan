@@ -1,24 +1,23 @@
-import Link from "next/link";
+import { ButtonLink, PaperCard, Tag } from "@/components/kit";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center">
-      <div className="text-sm font-mono text-danger uppercase tracking-widest mb-2">
-        404 / NOT FOUND
-      </div>
-      <h1 className="text-4xl font-display font-bold text-text-1 mb-4">
-        Page Not Found
-      </h1>
-      <p className="text-text-3 max-w-md mb-6 font-sans">
-        The requested resource is not available or has been moved.
-      </p>
-      <Link
-        href="/"
-        className="px-6 py-2.5 rounded-pill bg-bg-2 border border-line-2 text-text-1 hover:bg-bg-3 transition-colors text-sm font-medium"
-      >
-        Return to Home
-      </Link>
+    <div className="min-h-screen bg-sun flex items-center justify-center p-6">
+      <PaperCard tint="paper" shadow="hero" padding="lg" className="max-w-md w-full text-center space-y-4">
+        <Tag variant="tomato">404 / PAGE NOT FOUND</Tag>
+        <h1 className="font-display text-4xl text-ink">Page Not Found</h1>
+        <p className="font-sans text-[1.125rem] text-ink-2 leading-relaxed">
+          That page moved or does not exist. Jump back to the event notebook below.
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <ButtonLink href="/" variant="primary" size="md">
+            Return Home
+          </ButtonLink>
+          <ButtonLink href="/app" variant="secondary" size="md">
+            Open Command Center
+          </ButtonLink>
+        </div>
+      </PaperCard>
     </div>
   );
 }
-

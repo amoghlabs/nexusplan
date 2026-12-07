@@ -1,32 +1,40 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { Young_Serif, Carlito, Courier_Prime, Caveat } from "next/font/google";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
+const youngSerif = Young_Serif({
   subsets: ["latin"],
-  weight: ["700", "800"],
-  variable: "--font-bricolage",
+  weight: ["400"],
+  variable: "--font-young-serif",
   display: "swap",
 });
 
-const instrument = Instrument_Sans({
+const carlito = Carlito({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-instrument",
+  weight: ["400", "700"],
+  variable: "--font-carlito",
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
+const courierPrime = Courier_Prime({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains",
+  weight: ["400", "700"],
+  variable: "--font-courier-prime",
+  display: "swap",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["700"],
+  variable: "--font-caveat",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
   title: "NexusPlan — Plan the event. Then let the plan change.",
-  description: "A closed-loop AI agent that watches live RSVPs, reasons over the event state, and takes the next operational action.",
+  description:
+    "A closed-loop event operations agent that watches live RSVPs, reasons over constraints C1–C9, and updates the plan automatically.",
 };
 
 export default function RootLayout({
@@ -37,16 +45,19 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${instrument.variable} ${jetbrains.variable}`}
+      className={`${youngSerif.variable} ${carlito.variable} ${courierPrime.variable} ${caveat.variable}`}
     >
-      <body className="bg-bg-0 text-text-1 antialiased min-h-screen flex flex-col selection:bg-observe selection:text-bg-0">
-        <a href="#main-content" className="skip-link">Skip to main content</a>
-        <main id="main-content" className="flex-1">{children}</main>
-        <footer className="w-full border-t border-line-1 bg-bg-1 py-3 px-6 text-center text-[11px] font-mono tracking-widest text-text-3 uppercase">
-          NEURAL NEXUS / ASCENDANT AGENTS / TRACK 06
+      <body className="graph-paper text-ink antialiased min-h-screen flex flex-col selection:bg-sun selection:text-ink">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
+        <footer className="w-full border-t-2 border-ink bg-ink text-paper py-5 px-6 text-center text-[0.875rem] font-mono font-bold tracking-[0.06em] uppercase">
+          NexusPlan · Amogh Mani Tripathi · Arnav Mukharji · Track 06 — AI Event Planning Agent
         </footer>
       </body>
     </html>
   );
 }
-

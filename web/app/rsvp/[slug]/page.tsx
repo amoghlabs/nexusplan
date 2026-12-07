@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { Button, HandRule, PaperCard, Stamp, Tag } from "@/components/kit";
 
 interface PageProps {
   params: {
@@ -20,7 +21,7 @@ export default function PublicRsvpPage({ params }: PageProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (honeypot) return; // bot detected
+    if (honeypot) return;
 
     setIsSubmitting(true);
     setErrorMsg("");
@@ -34,7 +35,7 @@ export default function PublicRsvpPage({ params }: PageProps) {
           name: name.trim(),
           email: email.trim(),
           guests: Number(guests),
-          honeypot: honeypot,
+          honeypot,
         }),
       });
 
@@ -44,110 +45,132 @@ export default function PublicRsvpPage({ params }: PageProps) {
 
       setSubmitted(true);
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : "Failed to submit RSVP. Please try again.");
+      setErrorMsg(
+        err instanceof Error ? err.message : "Failed to submit RSVP. Please try again."
+      );
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-bg-0 text-text-1 flex flex-col justify-between p-6">
-      <header className="max-w-md mx-auto w-full pt-8 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-full bg-observe/10 border border-observe/40 flex items-center justify-center">
-            <span className="w-2 h-2 rounded-full bg-observe" />
-          </div>
-          <span className="font-display font-bold text-sm tracking-tight">NexusPlan</span>
+    <div className="min-h-screen bg-sun py-8 px-4 flex flex-col justify-between gap-8">
+      <header className="max-w-lg mx-auto w-full flex flex-wrap items-center justify-between gap-3">
+        <Link href="/" className="inline-flex items-center gap-1.5">
+          <span className="font-display text-xl text-ink tracking-tight">Nexus</span>
+          <span className="font-display text-xl bg-violet text-paper px-2 py-0.5 border-2 border-ink shadow-[2px_2px_0_var(--ink)] -rotate-1">
+            Plan
+          </span>
         </Link>
-        <span className="text-xs font-mono text-text-4">OFFICIAL REGISTRATION</span>
+        <Tag variant="paper">RSVP INVITATION · {params.slug.toUpperCase()}</Tag>
       </header>
 
-      <div className="max-w-md mx-auto w-full my-auto py-8">
-        <div className="p-8 rounded-card border border-line-2 bg-bg-2 shadow-2xl space-y-6">
-          {/* Event Header */}
-          <div className="space-y-2 border-b border-line-1 pb-6">
-            <div className="text-xs font-mono text-observe uppercase tracking-widest font-semibold">
-              01 / RSVP INVITATION
-            </div>
-            <h1 className="text-3xl font-display font-extrabold text-text-1">
-              Neural Nexus Meet-Up
-            </h1>
-            <p className="text-xs font-mono text-text-3">
+      <div className="max-w-lg mx-auto w-full my-auto">
+        <PaperCard
+          tint="paper"
+          shadow="hero"
+          padding="lg"
+          tapes={[
+            { position: "top-left", color: "yellow", rotate: -7 },
+            { position: "top-right", color: "pink", rotate: 6 },
+          ]}
+          className="space-y-6"
+        >
+          <div className="space-y-2 border-b-2 border-ink pb-5">
+            <Tag variant="mint" className="mb-2">
+              01 / GUEST INVITATION
+            </Tag>
+            <h1 className="font-display text-3xl sm:text-4xl text-ink">Campus Meet-Up</h1>
+            <p className="font-sans text-[1rem] text-ink-2">
               Nov 17, 2026 · Hall A (Campus Level 2) · 10:00 AM IST
             </p>
-            <div className="p-2.5 rounded-sm bg-reason-bg/30 border border-reason/30 text-reason text-xs font-mono flex items-center justify-between">
+            <div className="p-3 rounded-sm bg-tint-butter border-2 border-ink flex flex-wrap items-center justify-between gap-2 font-mono font-bold text-[0.875rem] text-ink">
               <span>Cutoff: 14:00 IST (2:00 PM)</span>
-              <span className="font-bold">Window Open</span>
+              <Tag variant="mint">Window Open</Tag>
             </div>
           </div>
 
-          {/* Form or Success State */}
           {submitted ? (
             <div className="space-y-4 py-4 text-center">
-              <div className="w-12 h-12 rounded-full bg-verify-bg text-verify border border-line-2 flex items-center justify-center mx-auto text-xl font-bold">
-                ✓
+              <div className="flex justify-center">
+                <Stamp tone="mint" rotate={-2}>
+                  YOU ARE IN
+                </Stamp>
               </div>
-              <h2 className="text-xl font-display font-bold text-text-1">
-                RSVP Confirmed
-              </h2>
-              <p className="text-xs font-sans text-text-2">
-                Thank you, <strong className="text-text-1">{name}</strong>. We have registered{" "}
-                <strong className="text-text-1">{guests} {guests > 1 ? "guests" : "guest"}</strong> under{" "}
-                <span className="font-mono text-observe">{email}</span>.
+              <h2 className="font-display text-2xl text-ink">RSVP Confirmed</h2>
+              <p className="font-sans text-[1.125rem] text-ink leading-relaxed">
+                Thank you, <strong>{name}</strong>. We registered{" "}
+                <strong>
+                  {guests} {guests > 1 ? "guests" : "guest"}
+                </strong>{" "}
+                under <span className="font-mono font-bold">{email}</span>.
               </p>
-              <div className="text-[11px] font-mono text-text-4 pt-2">
-                Logged to Event State of Record · Read-back verified
-              </div>
+              <HandRule />
+              <p className="font-sans text-[1rem] text-ink-2">
+                Recorded in the event ledger. Sandbox mode does not send real email.
+              </p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
-              {/* Anti-spam honeypot */}
               <input
                 type="text"
                 name="company_url"
                 value={honeypot}
                 onChange={(e) => setHoneypot(e.target.value)}
+                aria-hidden="true"
                 style={{ display: "none" }}
                 tabIndex={-1}
                 autoComplete="off"
               />
 
-              <div className="space-y-1">
-                <label className="text-xs font-mono text-text-3 uppercase tracking-wider block">
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="rsvp-name"
+                  className="font-mono font-bold text-[0.875rem] text-ink uppercase block"
+                >
                   Full Name
                 </label>
                 <input
+                  id="rsvp-name"
                   type="text"
                   required
-                  placeholder="Amogh Mani Tripathi"
+                  placeholder="Your full name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-sm bg-bg-4 border border-line-2 text-xs font-mono text-text-1 focus:outline-none focus:border-observe"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-sm bg-paper border-2 border-ink font-sans text-[1rem] text-ink placeholder:text-ink-2"
                 />
               </div>
 
-              <div className="space-y-1">
-                <label className="text-xs font-mono text-text-3 uppercase tracking-wider block">
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="rsvp-email"
+                  className="font-mono font-bold text-[0.875rem] text-ink uppercase block"
+                >
                   Email Address
                 </label>
                 <input
+                  id="rsvp-email"
                   type="email"
                   required
                   placeholder="guest@example.org"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3 py-2 rounded-sm bg-bg-4 border border-line-2 text-xs font-mono text-text-1 focus:outline-none focus:border-observe"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-sm bg-paper border-2 border-ink font-sans text-[1rem] text-ink placeholder:text-ink-2"
                 />
               </div>
 
-              <div className="space-y-1">
-                <label className="text-xs font-mono text-text-3 uppercase tracking-wider block">
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="rsvp-guests"
+                  className="font-mono font-bold text-[0.875rem] text-ink uppercase block"
+                >
                   Number of Attendees
                 </label>
                 <select
+                  id="rsvp-guests"
                   value={guests}
                   onChange={(e) => setGuests(Number(e.target.value))}
-                  className="w-full px-3 py-2 rounded-sm bg-bg-4 border border-line-2 text-xs font-mono text-text-1 focus:outline-none focus:border-observe"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-sm bg-paper border-2 border-ink font-sans text-[1rem] text-ink"
                 >
                   {[1, 2, 3, 4, 5].map((n) => (
                     <option key={n} value={n}>
@@ -158,26 +181,25 @@ export default function PublicRsvpPage({ params }: PageProps) {
               </div>
 
               {errorMsg && (
-                <div className="p-2 rounded-sm bg-danger/10 border border-danger/30 text-danger text-xs font-mono">
+                <div
+                  role="alert"
+                  className="p-3 rounded-sm bg-tint-butter border-2 border-ink font-sans text-[1rem] font-bold text-ink"
+                >
                   {errorMsg}
                 </div>
               )}
 
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full py-2.5 px-4 rounded-sm bg-observe text-bg-0 font-mono text-xs font-bold hover:bg-observe/90 transition-all shadow-md disabled:opacity-50"
-              >
+              <Button type="submit" variant="primary" size="lg" disabled={isSubmitting} className="w-full">
                 {isSubmitting ? "Registering…" : "Confirm RSVP"}
-              </button>
+              </Button>
             </form>
           )}
-        </div>
+        </PaperCard>
       </div>
 
-      <footer className="max-w-md mx-auto w-full pb-6 text-center text-xs font-mono text-text-4">
-        Powered by NexusPlan Closed-Loop Agent · Neural Nexus Track 06
-      </footer>
+      <div className="max-w-lg mx-auto w-full text-center">
+        <Tag variant="ink">Sandbox Demo · Track 06 — AI Event Planning Agent</Tag>
+      </div>
     </div>
   );
 }

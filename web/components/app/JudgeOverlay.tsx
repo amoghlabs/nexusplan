@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Zap } from "lucide-react";
+import { ReasonSparkIcon } from "@/components/kit/Icons";
+import { Button, Note, PaperCard, Tag } from "@/components/kit";
 
 interface JudgeOverlayProps {
   isOpen: boolean;
@@ -14,19 +15,19 @@ const STEPS = [
     num: "1",
     title: "The Problem",
     deckSlide: "Slide 2",
-    caption: "150 planned, ₹45,000 committed. 2:00 PM cutoff approaches with only 96 confirmed.",
+    caption: "150 planned, ₹45,000 committed. 2:00 PM cutoff reaches with only 96 confirmed.",
   },
   {
     num: "2",
     title: "The Trigger",
     deckSlide: "Slide 3",
-    caption: "RSVP window closes at 14:00. The agent detects a -36% deviation beyond threshold.",
+    caption: "RSVP window closes at 14:00. The agent detects a −36% deviation beyond threshold.",
   },
   {
     num: "3",
     title: "Closed Loop",
     deckSlide: "Slide 4",
-    caption: "OBSERVE → REASON (LLM + C1–C9 constraints) → ACT (order reduced to 105) → VERIFY.",
+    caption: "OBSERVE → REASON (LLM + C1–C9 constraints) → ACT (order cut to 105) → VERIFY.",
   },
   {
     num: "4",
@@ -38,7 +39,7 @@ const STEPS = [
     num: "5",
     title: "Audit Trail",
     deckSlide: "Slide 6",
-    caption: "Cryptographic SHA-256 hash chain sealed. Every cell edit verified by read-back ledger.",
+    caption: "Cryptographic SHA-256 hash chain sealed. Every edit verified by read-back ledger.",
   },
 ];
 
@@ -67,81 +68,77 @@ export function JudgeOverlay({ isOpen, onClose, onRunReplay }: JudgeOverlayProps
       role="dialog"
       aria-modal="true"
       aria-label="Judge mode guided walkthrough"
-      className="fixed inset-0 z-50 flex items-start justify-center pt-8 bg-bg-0/80 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-10 bg-ink/70 p-4"
     >
-      <div className="max-w-2xl w-full p-6 rounded-card border border-observe/40 bg-bg-2 shadow-2xl space-y-4">
+      <PaperCard tint="paper" shadow="hero" padding="md" className="max-w-2xl w-full space-y-4">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-line-1 pb-3">
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-observe" />
-            <span className="text-xs font-mono uppercase tracking-widest text-observe font-bold">
-              JUDGE MODE · 90-SECOND GUIDED RUN
-            </span>
-          </div>
-          <button
-            onClick={onClose}
-            className="text-text-4 hover:text-text-2 text-xs font-mono"
-          >
-            ESC to close
-          </button>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-ink pb-3">
+          <Tag variant="sun">JUDGE MODE · 90-SECOND GUIDED RUN</Tag>
+          <Button variant="secondary" size="sm" onClick={onClose}>
+            Close (ESC)
+          </Button>
         </div>
 
-        {/* Stepper Navigation */}
-        <div className="flex items-center justify-between gap-2 border-b border-line-1 pb-4">
+        {/* Stepper Tabs */}
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 border-b-2 border-ink pb-4">
           {STEPS.map((s, idx) => (
             <button
               key={s.num}
+              type="button"
               onClick={() => setCurrentStep(idx)}
-              className={`flex-1 py-1.5 px-2 rounded-sm text-xs font-mono transition-all text-center ${currentStep === idx
-                  ? "bg-observe text-bg-0 font-bold"
-                  : "bg-bg-3 text-text-3 hover:text-text-1"
-                }`}
+              className={`py-2 px-2 min-h-[44px] border-2 border-ink rounded-sm font-mono font-bold text-[0.875rem] transition-colors text-center ${
+                currentStep === idx
+                  ? "bg-sun text-ink shadow-[2px_2px_0_var(--ink)]"
+                  : "bg-paper text-ink hover:bg-tint-butter"
+              }`}
             >
               {s.num}. {s.title}
             </button>
           ))}
         </div>
 
-        {/* Current Step Display */}
-        <div className="p-4 rounded-sm bg-bg-1 border border-line-1 space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-mono text-text-4">{step.deckSlide}</span>
-            <span className="text-xs font-mono text-observe font-semibold">
+        {/* Current Step Sticky */}
+        <PaperCard tint="butter" padding="sm" className="space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <Tag variant="ink">{step.deckSlide}</Tag>
+            <span className="font-mono font-bold text-[0.875rem] text-ink">
               Step {currentStep + 1} of {STEPS.length}
             </span>
           </div>
-          <h3 className="text-lg font-display font-bold text-text-1">{step.title}</h3>
-          <p className="text-sm font-sans text-text-2">{step.caption}</p>
-        </div>
+          <h3 className="font-display text-2xl text-ink">{step.title}</h3>
+          <p className="font-sans text-[1.125rem] text-ink leading-relaxed">{step.caption}</p>
+          <Note tone="tomato" rotate={-1}>
+            arrows ← / → step through
+          </Note>
+        </PaperCard>
 
-        {/* Action Controls */}
-        <div className="flex items-center justify-between pt-2">
-          <button
-            onClick={() => onRunReplay()}
-            className="px-4 py-2 rounded-sm bg-observe-bg text-observe border border-observe/40 hover:bg-observe hover:text-bg-0 text-xs font-mono font-bold transition-all inline-flex items-center gap-1.5"
-          >
-            <Zap className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+        {/* Controls */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <Button variant="primary" size="md" onClick={() => onRunReplay()}>
+            <ReasonSparkIcon size={16} />
             <span>Trigger Replay from this step</span>
-          </button>
+          </Button>
 
           <div className="flex items-center gap-2">
-            <button
+            <Button
+              variant="secondary"
+              size="sm"
               onClick={() => setCurrentStep((p) => Math.max(0, p - 1))}
               disabled={currentStep === 0}
-              className="px-3 py-1.5 rounded-sm bg-bg-3 text-text-2 border border-line-2 text-xs font-mono disabled:opacity-40"
             >
               ← Prev
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
               onClick={() => setCurrentStep((p) => Math.min(STEPS.length - 1, p + 1))}
               disabled={currentStep === STEPS.length - 1}
-              className="px-3 py-1.5 rounded-sm bg-bg-3 text-text-2 border border-line-2 text-xs font-mono disabled:opacity-40"
             >
               Next →
-            </button>
+            </Button>
           </div>
         </div>
-      </div>
+      </PaperCard>
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { VendorItem, simUpdateVendorPrice } from "@/lib/api";
 import { formatINR } from "@/lib/format";
+import { Button, HandRule, PaperCard, Tag } from "@/components/kit";
 
 interface VendorsTableProps {
   vendors: VendorItem[];
@@ -14,152 +15,194 @@ export function VendorsTable({ vendors, onVendorUpdated, isLoading }: VendorsTab
   const [editingId, setEditingId] = useState<string | null>(null);
   const [tempPrice, setTempPrice] = useState<number>(300);
   const [isUpdating, setIsUpdating] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const handleStartEdit = (vendor: VendorItem) => {
     if (vendor.category === "catering" && vendor.price_per_plate) {
       setEditingId(vendor.id);
       setTempPrice(vendor.price_per_plate);
+      setErrorMsg(null);
     }
   };
 
   const handleSave = async (vendorId: string) => {
     try {
       setIsUpdating(true);
+      setErrorMsg(null);
       await simUpdateVendorPrice(vendorId, tempPrice);
       setEditingId(null);
       if (onVendorUpdated) onVendorUpdated();
-    } catch (err) {
-      console.error("Failed to update vendor price", err);
+    } catch {
+      setErrorMsg("Could not reach the backend to update vendor price. Check if the API is running.");
     } finally {
       setIsUpdating(false);
     }
   };
 
   return (
-    <div className="p-6 rounded-card border border-line-2 bg-bg-2">
-      <div className="flex items-center justify-between border-b border-line-1 pb-3 mb-4">
+    <PaperCard tint="paper">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink pb-3 mb-4">
         <div>
-          <div className="text-xs font-mono uppercase tracking-widest text-text-3">
-            VENDORS & COMMITMENTS
-          </div>
-          <div className="text-xs text-text-4 font-sans mt-0.5">
-            Inline edit caterer price triggers dynamic closed-loop budget replan
-          </div>
+          <Tag variant="ink" className="mb-1.5">
+            VENDORS &amp; COMMITMENTS
+          </Tag>
+          <p className="font-sans text-[1rem] text-ink-2">
+            Edit the caterer price per plate to trigger a live budget replan.
+          </p>
         </div>
-        <span className="text-xs font-mono text-observe">Synced with Sheet</span>
+        <Tag variant={isUpdating ? "sun" : "mint"}>
+          {isUpdating ? "Replanning…" : "Synced with State"}
+        </Tag>
       </div>
+
+      {errorMsg && (
+        <div
+          role="alert"
+          className="mb-4 p-3 rounded-sm bg-tint-butter border-2 border-ink font-sans text-[1rem] font-bold text-ink"
+        >
+          {errorMsg}
+        </div>
+      )}
 
       <div className="overflow-x-auto">
         {isLoading ? (
-          <div className="py-10 text-center text-xs font-mono text-text-4" aria-live="polite" aria-busy="true">
-            <span className="animate-pulse">Loading vendors…</span>
+          <div
+            className="py-10 text-center font-sans text-[1.125rem] text-ink-2"
+            aria-live="polite"
+            aria-busy="true"
+          >
+            Loading vendor commitments…
           </div>
         ) : vendors.length === 0 ? (
-          <div className="py-10 text-center text-xs font-mono text-text-4">
-            No vendor commitments recorded yet. Run a loop replay to populate.
+          <div className="py-10 text-center font-sans text-[1.125rem] text-ink-2">
+            No vendors yet. Add one or run the demo and the agent will price it in.
           </div>
         ) : (
-        <table className="w-full text-left text-xs font-mono" aria-label="Vendor commitments">
-          <thead>
-            <tr className="border-b border-line-1 text-text-4 uppercase tracking-wider">
-              <th scope="col" className="py-2.5 px-3">Vendor / Role</th>
-              <th scope="col" className="py-2.5 px-3">Price / Plate</th>
-              <th scope="col" className="py-2.5 px-3">Min Order</th>
-              <th scope="col" className="py-2.5 px-3">Change Cutoff</th>
-              <th scope="col" className="py-2.5 px-3">Notified Qty</th>
-              <th scope="col" className="py-2.5 px-3">Status</th>
-              <th scope="col" className="py-2.5 px-3 text-right">Action</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-line-1 text-text-2">
-            {vendors.map((vendor) => {
-              const isEditing = editingId === vendor.id;
+          <table className="w-full text-left" aria-label="Vendor commitments">
+            <thead>
+              <tr className="border-b-2 border-ink font-mono font-bold text-[0.875rem] uppercase tracking-[0.06em] text-ink">
+                <th scope="col" className="py-3 px-3">
+                  Vendor / Role
+                </th>
+                <th scope="col" className="py-3 px-3">
+                  Price / Plate
+                </th>
+                <th scope="col" className="py-3 px-3">
+                  Min Order
+                </th>
+                <th scope="col" className="py-3 px-3">
+                  Change Cutoff
+                </th>
+                <th scope="col" className="py-3 px-3">
+                  Notified Qty
+                </th>
+                <th scope="col" className="py-3 px-3">
+                  Status
+                </th>
+                <th scope="col" className="py-3 px-3 text-right">
+                  Action
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y-2 divide-dashed divide-ink-2/35 font-sans text-[1rem] text-ink">
+              {vendors.map((vendor) => {
+                const isEditing = editingId === vendor.id;
 
-              return (
-                <tr key={vendor.id} className="hover:bg-bg-1/50 transition-colors">
-                  <td className="py-3 px-3">
-                    <div className="font-semibold text-text-1">{vendor.name}</div>
-                    <div className="text-[11px] text-text-4 capitalize">{vendor.category}</div>
-                  </td>
+                return (
+                  <tr
+                    key={vendor.id}
+                    className={
+                      isUpdating && isEditing
+                        ? "bg-sun/40 transition-colors"
+                        : "hover:bg-tint-butter/40 transition-colors"
+                    }
+                  >
+                    <td className="py-3.5 px-3">
+                      <div className="font-bold text-[1.0625rem] text-ink">{vendor.name}</div>
+                      <div className="font-mono text-[0.875rem] text-ink-2 capitalize">
+                        {vendor.category}
+                      </div>
+                    </td>
 
-                  <td className="py-3 px-3">
-                    {isEditing ? (
-                      <input
-                        type="number"
-                        min={50}
-                        max={1000}
-                        value={tempPrice}
-                        onChange={(e) => setTempPrice(Number(e.target.value))}
-                        className="w-20 px-2 py-1 rounded-sm bg-bg-4 border border-line-3 text-text-1 font-mono text-xs focus:outline-none focus:border-observe"
-                        disabled={isUpdating}
-                      />
-                    ) : vendor.price_per_plate ? (
-                      <span className="text-text-1 font-bold">{formatINR(vendor.price_per_plate)}</span>
-                    ) : (
-                      <span className="text-text-4">—</span>
-                    )}
-                  </td>
-
-                  <td className="py-3 px-3">
-                    {vendor.min_order ? `${vendor.min_order} meals` : "—"}
-                  </td>
-
-                  <td className="py-3 px-3">
-                    {vendor.change_cutoff_hours ? `${vendor.change_cutoff_hours}h` : "—"}
-                  </td>
-
-                  <td className="py-3 px-3">
-                    {vendor.last_notified_qty ? `${vendor.last_notified_qty} meals` : "—"}
-                  </td>
-
-                  <td className="py-3 px-3">
-                    <span className="px-2 py-0.5 rounded-pill text-[10px] uppercase font-bold bg-verify-bg text-verify border border-line-2">
-                      {vendor.status}
-                    </span>
-                  </td>
-
-                  <td className="py-3 px-3 text-right">
-                    {vendor.category === "catering" && (
-                      isEditing ? (
-                        <div className="flex items-center justify-end gap-1.5">
-                          <button
-                            onClick={() => handleSave(vendor.id)}
-                            disabled={isUpdating}
-                            data-compact
-                            aria-label={`Save price for ${vendor.name}`}
-                            className="px-2 py-1 rounded-sm bg-observe-bg text-observe border border-line-2 hover:bg-bg-3 font-semibold"
-                          >
-                            Save
-                          </button>
-                          <button
-                            onClick={() => setEditingId(null)}
-                            disabled={isUpdating}
-                            data-compact
-                            aria-label="Cancel edit"
-                            className="px-2 py-1 rounded-sm bg-bg-4 text-text-4 hover:text-text-2"
-                          >
-                            Cancel
-                          </button>
-                        </div>
+                    <td className="py-3.5 px-3 font-mono font-bold tabular-nums">
+                      {isEditing ? (
+                        <input
+                          type="number"
+                          min={50}
+                          max={1000}
+                          value={tempPrice}
+                          onChange={(e) => setTempPrice(Number(e.target.value))}
+                          aria-label={`Price per plate for ${vendor.name}`}
+                          className="w-28 px-3 py-2 rounded-sm bg-paper border-2 border-ink text-ink font-mono font-bold text-[1rem]"
+                          disabled={isUpdating}
+                        />
+                      ) : vendor.price_per_plate ? (
+                        <span className="border-b-2 border-dashed border-ink pb-0.5">
+                          {formatINR(vendor.price_per_plate)}
+                        </span>
                       ) : (
-                        <button
-                          onClick={() => handleStartEdit(vendor)}
-                          data-compact
-                          aria-label={`Edit price for ${vendor.name}`}
-                          className="px-2.5 py-1 rounded-sm bg-bg-3 text-text-3 hover:text-text-1 border border-line-2 transition-colors"
-                        >
-                          Edit Price
-                        </button>
-                      )
-                    )}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+                        <span className="text-ink-2">—</span>
+                      )}
+                    </td>
+
+                    <td className="py-3.5 px-3 font-mono text-[0.9375rem]">
+                      {vendor.min_order ? `${vendor.min_order} meals` : "—"}
+                    </td>
+
+                    <td className="py-3.5 px-3 font-mono text-[0.9375rem]">
+                      {vendor.change_cutoff_hours ? `${vendor.change_cutoff_hours}h` : "—"}
+                    </td>
+
+                    <td className="py-3.5 px-3 font-mono text-[0.9375rem]">
+                      {vendor.last_notified_qty ? `${vendor.last_notified_qty} meals` : "—"}
+                    </td>
+
+                    <td className="py-3.5 px-3">
+                      <Tag variant="mint">{vendor.status}</Tag>
+                    </td>
+
+                    <td className="py-3.5 px-3 text-right">
+                      {vendor.category === "catering" &&
+                        (isEditing ? (
+                          <div className="flex items-center justify-end gap-2">
+                            <Button
+                              variant="primary"
+                              size="sm"
+                              onClick={() => handleSave(vendor.id)}
+                              disabled={isUpdating}
+                              aria-label={`Save price for ${vendor.name}`}
+                            >
+                              Save
+                            </Button>
+                            <Button
+                              variant="secondary"
+                              size="sm"
+                              onClick={() => setEditingId(null)}
+                              disabled={isUpdating}
+                              aria-label="Cancel edit"
+                            >
+                              Cancel
+                            </Button>
+                          </div>
+                        ) : (
+                          <Button
+                            variant="secondary"
+                            size="sm"
+                            onClick={() => handleStartEdit(vendor)}
+                            aria-label={`Edit price for ${vendor.name}`}
+                          >
+                            Edit Price
+                          </Button>
+                        ))}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         )}
       </div>
-    </div>
+      <HandRule variant="dashed" className="mt-3 mb-0" />
+    </PaperCard>
   );
 }

@@ -1,45 +1,68 @@
 :root {
-  /* Surfaces */
-  --bg-0: #0B0D12;  /* page */
-  --bg-1: #0F141C;  /* section band */
-  --bg-2: #111620;  /* card */
-  --bg-3: #151B26;  /* raised/hover */
-  --bg-4: #121722;  /* inset */
+  /* Core Notebook Palette */
+  --ink: #16213E;
+  --ink-2: #24335A;
+  --paper: #FFFDF7;
+  --tomato: #FF4B3E;
+  --tomato-ink: #9E1C13;
+  --sun: #FFC933;
+  --mint: #2EC4B6;
+  --pink: #FF8FB1;
+  --sky: #4CC9F0;
+  --violet: #6C4DFF;
 
-  /* Lines & Borders */
-  --line-1: #253040; /* hairline */
-  --line-2: #273143; /* card border */
-  --line-3: #2A3445; /* strong */
+  /* Section & Page Tints */
+  --tint-paper: #FFFDF7;
+  --tint-mint: #D6F5EC;
+  --tint-butter: #FFF0B0;
+  --tint-lilac: #E7E0FF;
+  --tint-sky: #D3F0FB;
+  --tint-navy: #16213E;
 
-  /* Typography */
-  --text-1: #F7F8FB;
-  --text-2: #DDE2EC;
-  --text-3: #8D96A8;
-  --text-4: #7F8798;
+  /* Graph Paper Grid Lines */
+  --grid-minor: #DCE6F2;
+  --grid-major: #BFD3EA;
+  --grid-navy-minor: #3C5484;
+  --grid-navy-major: #4E6AA0;
 
-  /* Phases */
-  --observe: #35E0D1;
-  --reason: #FFB15A;
-  --act: #F26CFF;
-  --verify: #63E6BE;
-  --danger: #FF6B6B;
+  /* Fixed Step Semantics (Observe=mint, Reason=sun, Act=pink, Verify=sky) */
+  --step-observe: var(--mint);
+  --step-reason: var(--sun);
+  --step-act: var(--pink);
+  --step-verify: var(--sky);
 
-  /* Phase backgrounds */
-  --observe-bg: #13231F;
-  --reason-bg: #2A2014;
-  --act-bg: #28172A;
-  --verify-bg: #17261F;
-  --act-bg-2: #3A2940;
-
-  /* Radii */
-  --radius-card: 18px;
+  /* Radii & Shadows */
+  --radius-card: 4px;
   --radius-pill: 999px;
-  --radius-sm: 10px;
+  --radius-sm: 2px;
 
-  /* Phase ring glows */
-  --ring-observe: 0 0 0 1px var(--observe), 0 0 32px -6px color-mix(in srgb, var(--observe) 45%, transparent);
-  --ring-reason: 0 0 0 1px var(--reason), 0 0 32px -6px color-mix(in srgb, var(--reason) 45%, transparent);
-  --ring-act: 0 0 0 1px var(--act), 0 0 32px -6px color-mix(in srgb, var(--act) 45%, transparent);
-  --ring-verify: 0 0 0 1px var(--verify), 0 0 32px -6px color-mix(in srgb, var(--verify) 45%, transparent);
+  --shadow-card: 4px 4px 0 var(--ink);
+  --shadow-hero: 6px 6px 0 var(--violet);
+  --shadow-btn: 4px 4px 0 var(--ink);
+  --shadow-btn-hover: 5px 5px 0 var(--ink);
+  --shadow-btn-active: 1px 1px 0 var(--ink);
+
+  /* Compatibility aliases while R1-R4 migrate legacy route classes */
+  --bg-0: var(--paper);
+  --bg-1: var(--tint-paper);
+  --bg-2: var(--paper);
+  --bg-3: var(--tint-butter);
+  --bg-4: var(--tint-lilac);
+  --line-1: var(--grid-major);
+  --line-2: var(--ink);
+  --line-3: var(--ink);
+  --text-1: var(--ink);
+  --text-2: var(--ink);
+  --text-3: var(--ink-2);
+  --text-4: var(--ink-2);
+  --observe: var(--ink);
+  --reason: var(--ink);
+  --act: var(--ink);
+  --verify: var(--ink);
+  --danger: var(--tomato-ink);
+  --observe-bg: var(--tint-mint);
+  --reason-bg: var(--tint-butter);
+  --act-bg: #FFE2EC;
+  --verify-bg: var(--tint-mint);
+  --act-bg-2: var(--tint-lilac);
 }
-

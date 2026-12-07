@@ -16,27 +16,29 @@ export function ProvenanceTooltip({ fieldKey, timestamp, children }: ProvenanceT
 
   return (
     <div
-      className="relative inline-flex items-center group cursor-help"
+      className="relative inline-flex items-center gap-2 group"
       onMouseEnter={() => setIsOpen(true)}
       onMouseLeave={() => setIsOpen(false)}
-      onFocus={() => setIsOpen(true)}
-      onBlur={() => setIsOpen(false)}
-      tabIndex={0}
-      aria-label={`Source: ${ref}`}
     >
       {children}
+      <button
+        type="button"
+        onClick={() => setIsOpen((v) => !v)}
+        onFocus={() => setIsOpen(true)}
+        onBlur={() => setIsOpen(false)}
+        aria-expanded={isOpen}
+        aria-label={`Inspect data source cell ${ref}`}
+        className="w-7 h-7 rounded-full border-2 border-ink bg-paper font-mono font-bold text-[0.875rem] text-ink hover:bg-sun flex items-center justify-center shrink-0"
+      >
+        ?
+      </button>
+
       {isOpen && (
         <div
-          role="tooltip"
-          className="absolute z-50 bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-1.5 rounded-sm bg-bg-4 border border-line-3 text-xs font-mono text-text-2 shadow-card whitespace-nowrap pointer-events-none"
+          role="note"
+          className="absolute z-50 bottom-full left-0 mb-2 px-3.5 py-2 rounded-card bg-tint-butter border-2 border-ink text-[0.875rem] font-mono font-bold text-ink shadow-card whitespace-nowrap"
         >
-          <div className="flex items-center gap-2">
-            <span className="text-observe font-semibold">Source {ref}</span>
-            <span className="text-text-4">·</span>
-            <span className="text-text-3">read {displayTime}</span>
-            <span className="text-text-4">·</span>
-            <span className="text-verify">Sheet ↗</span>
-          </div>
+          Source: {ref} · read {displayTime}
         </div>
       )}
     </div>
