@@ -1,7 +1,8 @@
 /**
- * SSE client helper for /api/stream
+ * SSE client helper for /stream
  * Reference: docs/SPEC.md §8
  */
+import { getApiBaseUrl } from "@/lib/env";
 
 export interface SSEMessage {
   id: string;
@@ -30,22 +31,25 @@ export function subscribeToEventStream(
   onMessage: (event: SSEMessage) => void,
   onError?: (err: Event) => void
 ): () => void {
-  const url = `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"}/stream`;
+  const apiBase = getApiBaseUrl();
+  if (!apiBase) {
+    return () => {};
+  }
+
+  const url = `${apiBase}/stream`;
   const eventSource = new EventSource(url);
 
   const handler = (e: MessageEvent) => {
     try {
       const data = JSON.parse(e.data) as SSEMessage;
       onMessage(data);
-    } catch (err) {
-      console.error("Failed to parse SSE payload", err);
+    } catch {
+      // Ignore malformed SSE chunks cleanly
     }
   };
 
-  // Standard messages
   eventSource.onmessage = handler;
 
-  // Named events sent with `event: <name>`
   EVENT_TYPES.forEach((type) => {
     eventSource.addEventListener(type, handler as EventListener);
   });

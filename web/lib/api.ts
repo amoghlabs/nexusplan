@@ -104,51 +104,67 @@ export interface OutboxItem {
 }
 
 import recordedRunData from "@/content/recorded-run.json";
-
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+import { getApiBaseUrl } from "@/lib/env";
 
 export async function fetchHealth(): Promise<HealthResponse & { isOffline?: boolean }> {
+  const apiBase = getApiBaseUrl();
+  if (!apiBase) {
+    return { ...(recordedRunData.health as HealthResponse), isOffline: true };
+  }
   try {
-    const res = await fetch(`${API_BASE}/health`, { cache: "no-store" });
+    const res = await fetch(`${apiBase}/health`, { cache: "no-store" });
     if (!res.ok) throw new Error(`Health check failed with status ${res.status}`);
     return await res.json();
-  } catch (err) {
+  } catch {
     return { ...(recordedRunData.health as HealthResponse), isOffline: true };
   }
 }
 
 export async function fetchEvent(): Promise<EventSnapshot> {
+  const apiBase = getApiBaseUrl();
+  if (!apiBase) {
+    return recordedRunData.snapshot as unknown as EventSnapshot;
+  }
   try {
-    const res = await fetch(`${API_BASE}/event`, { cache: "no-store" });
+    const res = await fetch(`${apiBase}/event`, { cache: "no-store" });
     if (!res.ok) throw new Error(`Fetch event failed with status ${res.status}`);
     return await res.json();
-  } catch (err) {
+  } catch {
     return recordedRunData.snapshot as unknown as EventSnapshot;
   }
 }
 
 export async function fetchAudit(verify = true): Promise<AuditResponse> {
+  const apiBase = getApiBaseUrl();
+  if (!apiBase) {
+    return recordedRunData.audit_trail as unknown as AuditResponse;
+  }
   try {
-    const res = await fetch(`${API_BASE}/audit?verify=${verify}`, { cache: "no-store" });
+    const res = await fetch(`${apiBase}/audit?verify=${verify}`, { cache: "no-store" });
     if (!res.ok) throw new Error(`Fetch audit failed with status ${res.status}`);
     return await res.json();
-  } catch (err) {
+  } catch {
     return recordedRunData.audit_trail as unknown as AuditResponse;
   }
 }
 
 export async function fetchOutbox(): Promise<{ outbox: OutboxItem[] }> {
+  const apiBase = getApiBaseUrl();
+  if (!apiBase) {
+    return { outbox: recordedRunData.outbox as OutboxItem[] };
+  }
   try {
-    const res = await fetch(`${API_BASE}/outbox`, { cache: "no-store" });
+    const res = await fetch(`${apiBase}/outbox`, { cache: "no-store" });
     if (!res.ok) throw new Error(`Fetch outbox failed with status ${res.status}`);
     return await res.json();
-  } catch (err) {
+  } catch {
     return { outbox: recordedRunData.outbox as OutboxItem[] };
   }
 }
 
 export async function runManualLoop(): Promise<unknown> {
-  const res = await fetch(`${API_BASE}/loop/run`, {
+  const apiBase = getApiBaseUrl();
+  const res = await fetch(`${apiBase}/loop/run`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
   });
@@ -157,7 +173,8 @@ export async function runManualLoop(): Promise<unknown> {
 }
 
 export async function simReplay2pm(): Promise<unknown> {
-  const res = await fetch(`${API_BASE}/sim/replay`, {
+  const apiBase = getApiBaseUrl();
+  const res = await fetch(`${apiBase}/sim/replay`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
   });
@@ -166,7 +183,8 @@ export async function simReplay2pm(): Promise<unknown> {
 }
 
 export async function simAddRsvps(count = 8): Promise<unknown> {
-  const res = await fetch(`${API_BASE}/sim/rsvps`, {
+  const apiBase = getApiBaseUrl();
+  const res = await fetch(`${apiBase}/sim/rsvps`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ count }),
@@ -176,7 +194,8 @@ export async function simAddRsvps(count = 8): Promise<unknown> {
 }
 
 export async function simCloseWindow(): Promise<unknown> {
-  const res = await fetch(`${API_BASE}/sim/close-window`, {
+  const apiBase = getApiBaseUrl();
+  const res = await fetch(`${apiBase}/sim/close-window`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
   });
@@ -185,7 +204,8 @@ export async function simCloseWindow(): Promise<unknown> {
 }
 
 export async function simAddLate(count = 5): Promise<unknown> {
-  const res = await fetch(`${API_BASE}/sim/late`, {
+  const apiBase = getApiBaseUrl();
+  const res = await fetch(`${apiBase}/sim/late`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ count }),
@@ -195,7 +215,8 @@ export async function simAddLate(count = 5): Promise<unknown> {
 }
 
 export async function simUpdateVendorPrice(vendorId: string, price: number): Promise<unknown> {
-  const res = await fetch(`${API_BASE}/sim/vendor-price`, {
+  const apiBase = getApiBaseUrl();
+  const res = await fetch(`${apiBase}/sim/vendor-price`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ vendor_id: vendorId, price }),
@@ -205,7 +226,8 @@ export async function simUpdateVendorPrice(vendorId: string, price: number): Pro
 }
 
 export async function simReset(): Promise<unknown> {
-  const res = await fetch(`${API_BASE}/sim/reset`, {
+  const apiBase = getApiBaseUrl();
+  const res = await fetch(`${apiBase}/sim/reset`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
   });

@@ -1,26 +1,29 @@
 # NexusPlan
 
 > **Plan the event. Then let the plan change.**  
-> Ascendant Agents · Track 06 (AI Event Planning Agent) · Team **Neural Nexus**
+> Track 06 — AI Event Planning Agent · Theme: Open Innovation  
+> **Amogh Mani Tripathi · Arnav Mukharji**
 
-A closed-loop AI agent that watches live RSVPs, reasons over event state against hard constraints (C1–C9), and autonomously takes the next operational action — updating Google Sheets, drafting/sending vendor emails, adjusting budgets, and logging a tamper-evident SHA-256 audit chain.
+A closed-loop event operations agent that watches live RSVPs, checks constraints (C1–C9), adjusts catering and budgets automatically, drafts vendor updates, and seals a tamper-evident SHA-256 audit log.
 
-**Golden demo output:**
+**Canonical demo outcome:**
 ```
 150 -> 105, ₹45,000 -> ₹31,500, saved ₹13,500, verified: true
 ```
 
+> **Sandbox Mode Note:** By default, NexusPlan runs cleanly in **sandbox mode** (`DATA_MODE=sandbox`, `SEND_MODE=draft`) with **zero API keys required**. In sandbox mode, emails are **drafted in the in-app Outbox and never sent** (`SEND_MODE` must be explicitly configured alongside OAuth credentials for live sending).
+
 ---
 
-## What & Why
+## What It Is
 
-Events change after planning. When 150 seats are planned at ₹300/plate (₹45,000 ceiling) and the RSVP window closes at 2:00 PM with 96 confirmed guests, static spreadsheets don't adjust catering or notify vendors.
+When 150 seats are planned at ₹300/plate (₹45,000 food budget ceiling) and the RSVP window closes at 2:00 PM with 96 confirmed guests, static spreadsheets stay stale.
 
-NexusPlan runs a continuous **Observe → Reason → Act → Verify** closed loop on top of the event state of record:
-1. **Observe** — Reads RSVPs, Event config, Budget, and Vendors; diffs against the prior snapshot and evaluates integer-arithmetic policy bounds.
-2. **Reason** — Prompts Groq LLM (with auto-retry and deterministic rules fallback) to produce a constrained `Decision` JSON.
-3. **Act** — Executes idempotent, code-ordered side effects (`set_catering_qty`, `set_food_budget`, `draft_vendor_email`, optional `send_vendor_email`, `suggest_venues`, `notify_organizer`, `flag_conflict`).
-4. **Verify** — Re-reads every modified cell into a read-back verification ledger and seals a canonical JSON SHA-256 hash chain in `ActionLog`.
+NexusPlan runs a continuous **Observe → Reason → Act → Verify** closed loop:
+1. **Observe (Mint)** — Reads RSVPs, event targets, budget, and vendors; detects headcount shifts and evaluates integer-arithmetic policy bounds.
+2. **Reason (Sun)** — Prompts Groq LLM (with auto-retry and deterministic rules fallback) to produce a constrained `Decision` JSON.
+3. **Act (Pink)** — Executes idempotent actions in fixed code order (`set_catering_qty`, `set_food_budget`, `draft_vendor_email`, optional live send if explicitly enabled, `suggest_venues`, `notify_organizer`, `flag_conflict`).
+4. **Verify (Sky)** — Re-reads every modified cell into a read-back verification ledger and seals a canonical JSON SHA-256 hash chain in `ActionLog`.
 
 ---
 
@@ -38,16 +41,16 @@ flowchart LR
 
     subgraph Loop ["NexusPlan Agent Loop"]
         direction TB
-        Observe["01 OBSERVE<br/>Read live RSVPs & policy band"]
-        Reason["02 REASON<br/>Groq LLM + C1–C9 guardrails"]
-        Act["03 ACT<br/>Write Sheets & Gmail draft/send"]
-        Verify["04 VERIFY<br/>Read-back ledger verification"]
+        Observe["01 OBSERVE (Mint)<br/>Read live RSVPs & policy band"]
+        Reason["02 REASON (Sun)<br/>Groq LLM + C1–C9 guardrails"]
+        Act["03 ACT (Pink)<br/>Update state & draft emails"]
+        Verify["04 VERIFY (Sky)<br/>Read-back ledger verification"]
         Observe --> Reason --> Act --> Verify
     end
 
     subgraph External ["Tools & World"]
         Groq["Groq API"]
-        Gmail["Gmail API"]
+        Gmail["Gmail API (draft default)"]
         Places["Google Places API"]
     end
 
@@ -61,12 +64,19 @@ flowchart LR
 
 ---
 
-## Quickstart — Sandbox Mode (no keys required)
+## Screenshots
+
+Before and after captures at `1440px`, `1024px`, and `390px` live in:
+- Before pass: [`docs/screenshots/before/`](docs/screenshots/before/)
+- After pass: [`docs/screenshots/after/`](docs/screenshots/after/)
+
+---
+
+## Quickstart — Run Locally (Sandbox Mode)
 
 ### Prerequisites
 - Node.js 18+ / 20+
 - Python 3.11+
-- Git
 
 ### 1. Backend (FastAPI)
 ```bash
@@ -85,32 +95,32 @@ uvicorn app.main:app --reload --port 8000
 ```bash
 cd web
 npm install
-npm run dev    # -> http://localhost:3000
+npm run dev
 ```
 
-- Landing page: `http://localhost:3000`
-- Command Center: `http://localhost:3000/app` (or `http://localhost:3000/app?judge=1` for Judge Mode)
-- Cryptographic Audit Log: `http://localhost:3000/audit`
-- Setup Wizard: `http://localhost:3000/app/setup`
-- Public RSVP Form: `http://localhost:3000/rsvp/neural-nexus`
+Open:
+- Landing page: `/`
+- Command Center: `/app` (or `/app?judge=1` for Judge Mode)
+- Cryptographic Audit Log: `/audit`
+- Setup Wizard: `/app/setup`
+- Guest RSVP Form: `/rsvp/campus-meetup`
 
-### 3. Headless Golden Demo
+### 3. Docker Compose (local full stack)
 ```bash
-# From nexusplan/ root with api/.venv active
+docker compose up --build
+```
+
+### 4. Headless Golden Demo & Tests
+```bash
+# From repo root (with api/.venv active)
 python scripts/run_demo.py
-```
-Expected output:
-```
-150 -> 105, ₹45,000 -> ₹31,500, saved ₹13,500, verified: true
-```
+# Output: 150 -> 105, ₹45,000 -> ₹31,500, saved ₹13,500, verified: true
 
-### 4. Run All Tests
-```bash
-# Backend (from api/)
+# Backend tests (from api/)
 python -m pytest -q tests/        # 88 passed
 
-# Frontend (from web/)
-npm test                           # 15 passed (policy golden vectors + Web Crypto audit chain)
+# Frontend checks (from web/)
+npm test                           # 15 passed (policy vectors + Web Crypto audit chain)
 npm run typecheck                  # 0 errors
 npm run lint                       # 0 warnings
 npm run build                      # clean production build
@@ -118,55 +128,9 @@ npm run build                      # clean production build
 
 ---
 
-## Live Mode (optional — real Google integrations)
-
-Copy `.env.example` → `.env` and fill in:
-
-| Variable | Where to get it |
-|----------|----------------|
-| `GROQ_API_KEY` | [console.groq.com](https://console.groq.com) |
-| `SHEET_ID` | Google Sheet ID from the URL |
-| `GOOGLE_SERVICE_ACCOUNT_FILE` | Path to `service_account.json` |
-| `GMAIL_TOKEN_FILE` / `credentials.json` | OAuth Client ID (Desktop) for Gmail |
-| `PLACES_API_KEY` | Google Cloud API Key — Places API (New) |
-
-Full instructions: [`docs/SETUP.md`](docs/SETUP.md)
-
-```bash
-python scripts/seed_sheet.py    # creates 5-tab schema in live sheet
-python scripts/gmail_auth.py    # OAuth browser consent -> token.json
-```
-
-When keys are absent or fail auth/quota, the backend gracefully degrades that integration to sandbox mode and reports it on `GET /health`. When the backend API itself is offline, the frontend automatically replays `web/content/recorded-run.json` (generated by `scripts/record_run.py`).
-
----
-
-## Modes & Adapters
-
-| Adapter | Live | Sandbox |
-|---------|------|---------|
-| **SheetsPort** | Google Sheet via `gspread` + service account | In-memory / `api/.data/sandbox.json` |
-| **GmailPort** | Gmail OAuth drafts/sends (`gmail.compose`) | Captured outbox recorder (never sends real mail) |
-| **PlacesPort** | Google Places API (New) + 24 h cache | Fixed sample venue suggestions |
-| **LLMPort** | Groq API with `/models` discovery | Deterministic `rules_fallback` |
-
----
-
-## Command Center — Controls
-
-| Control | Action |
-|---------|--------|
-| `S` | Toggle SimDock (simulation controls) |
-| `⌘K` / `Ctrl+K` | Open Command Palette |
-| TopBar **Judge Mode** or `/app?judge=1` | Open Judge Overlay (5-step walkthrough) |
-| `←` / `→` | Navigate Judge Overlay slides |
-| `Esc` | Close active overlay / palette |
-
----
-
 ## Constraints Enforced (C1–C9)
 
-Implemented identically across [`api/app/agent/constraints.py`](api/app/agent/constraints.py), [`api/app/agent/policy.py`](api/app/agent/policy.py), and [`web/lib/policy.ts`](web/lib/policy.ts), and validated against [`shared/golden.json`](shared/golden.json):
+Implemented identically across [`api/app/agent/constraints.py`](api/app/agent/constraints.py), [`api/app/agent/policy.py`](api/app/agent/policy.py), and [`web/lib/policy.ts`](web/lib/policy.ts), verified by [`shared/golden.json`](shared/golden.json):
 
 | ID | Rule |
 |----|------|
@@ -178,45 +142,29 @@ Implemented identically across [`api/app/agent/constraints.py`](api/app/agent/co
 | **C6** | Minimum order floor: `catering_qty >= vendor.min_order` |
 | **C7** | Change cutoff deadline: `hours_to_event >= vendor.change_cutoff_hours` (else escalate) |
 | **C8** | Allowlisted recipient: email target in `ALLOWED_RECIPIENTS` |
-| **C9** | Idempotent notification: skip vendor email if `last_notified_qty == proposed_qty` |
+| **C9** | Idempotent notification: skip vendor draft if `last_notified_qty == proposed_qty` |
 
 ---
 
-## Demo Walkthrough
+## Deployment
 
-See [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) (and [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md)) for the full 90-second presentation script.
+Exact step-by-step instructions for deploying **Vercel (`web/`)**, **Render / Railway (`api/`)**, and **Docker Compose** are in [`docs/DEPLOY.md`](docs/DEPLOY.md).
+
+Summary:
+- **Public frontend (Vercel)**: root directory `web/`, set `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_APP_URL`.
+- **Public backend (Render/Railway)**: root directory `api/`, uses `api/Dockerfile` / `render.yaml` with `DATA_MODE=sandbox`, `SEND_MODE=draft`, and env-configured `CORS_ORIGINS`.
 
 ---
 
 ## Honest Limitations
 
-- **Single event & organizer in MVP**: Designed around one active event tab (`Neural Nexus Meet-Up`); multi-event memory, automated organizer approval workflows, and inbound vendor reply parsing are roadmap items only.
-- **Google OAuth consent in Testing mode**: Gmail refresh tokens created via `scripts/gmail_auth.py` expire after 7 days unless the Google Cloud app is published.
-- **SSE ring buffer & single-process state**: Sandbox mode persists JSON locally (`api/.data/sandbox.json`), and the SSE ring buffer (`events.py`) holds recent events in memory per API process.
-- **Heuristic LLM dependency**: Without `GROQ_API_KEY`, reasoning deterministically uses `rules_fallback` rather than a live LLM call.
-
----
-
-## Deployment Notes
-
-Recommended split deployment for public judge sandbox + local stage live demo:
-
-1. **Public Sandbox Frontend (`web/` → Vercel)**:
-   - Root Directory: `web`
-   - Build Command: `npm run build`
-   - Environment Variables:
-     - `NEXT_PUBLIC_API_URL` = URL of deployed backend (or omit / point to offline recorded-run fallback)
-     - `NEXT_PUBLIC_APP_URL` = Vercel deployment URL (for `robots.txt`, `sitemap.xml`, and `opengraph-image`)
-2. **Public Sandbox Backend (`api/` → Render or Railway Free Tier)**:
-   - Root Directory: `api`
-   - Build Command: `pip install -r requirements.txt`
-   - Start Command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-   - Environment Variables: `DATA_MODE=sandbox`, `SEND_MODE=draft`, `CORS_ORIGINS=<vercel-url>` (keeps public deployment safe for arbitrary visitors)
-3. **Stage Live Instance (Local)**:
-   - Run backend locally with `.env` configured (`DATA_MODE=live`, `GROQ_API_KEY`, `SHEET_ID`, `service_account.json`, `token.json`) alongside Google Sheets visible on screen.
+- **Single event & organizer in MVP**: Designed around one active event tab; multi-event memory and inbound vendor reply parsing are roadmap items only.
+- **Sandbox defaults**: Public deployments run with `DATA_MODE=sandbox` and `SEND_MODE=draft` so visitors never send real emails or mutate live sheets.
+- **LLM fallback**: If `GROQ_API_KEY` is omitted, hits quota, or times out, the loop seamlessly falls back to deterministic rules (`rules_fallback`) and cached demo state so the walkthrough stays functional.
+- **Google OAuth Testing expiry**: When configured for live mode (`docs/SETUP.md`), Google Cloud apps in Testing expire refresh tokens after 7 days.
 
 ---
 
 ## License
 
-MIT — Team Neural Nexus
+MIT — Amogh Mani Tripathi · Arnav Mukharji

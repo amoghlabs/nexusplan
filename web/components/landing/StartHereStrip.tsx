@@ -19,7 +19,10 @@ export function StartHereStrip() {
               <Tag variant="sun">SANDBOX DEMO</Tag>
               <strong>Sandbox demo: emails are drafted, never sent.</strong>
             </div>
-            <Link href="/app" className="font-mono font-bold text-[0.875rem] text-violet hover:underline">
+            <Link
+              href="/app"
+              className="font-mono font-bold text-[0.9375rem] text-ink underline decoration-violet decoration-2 underline-offset-4 hover:bg-sun px-2 py-1 rounded-sm"
+            >
               Launch /app →
             </Link>
           </div>

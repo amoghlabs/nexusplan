@@ -1,40 +1,45 @@
 import type { Metadata } from "next";
-import { Young_Serif, Carlito, Courier_Prime, Caveat } from "next/font/google";
+import localFont from "next/font/local";
+import { getAppBaseUrl } from "@/lib/env";
 import "./globals.css";
 
-const youngSerif = Young_Serif({
-  subsets: ["latin"],
-  weight: ["400"],
+const youngSerif = localFont({
+  src: "./fonts/YoungSerif-Regular.woff2",
+  weight: "400",
   variable: "--font-young-serif",
   display: "swap",
 });
 
-const carlito = Carlito({
-  subsets: ["latin"],
-  weight: ["400", "700"],
+const carlito = localFont({
+  src: [
+    { path: "./fonts/Carlito-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Carlito-Bold.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-carlito",
   display: "swap",
 });
 
-const courierPrime = Courier_Prime({
-  subsets: ["latin"],
-  weight: ["400", "700"],
+const courierPrime = localFont({
+  src: [
+    { path: "./fonts/CourierPrime-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/CourierPrime-Bold.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-courier-prime",
   display: "swap",
 });
 
-const caveat = Caveat({
-  subsets: ["latin"],
-  weight: ["700"],
+const caveat = localFont({
+  src: "./fonts/Caveat-Bold.woff2",
+  weight: "700",
   variable: "--font-caveat",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
+  metadataBase: new URL(getAppBaseUrl()),
   title: "NexusPlan — Plan the event. Then let the plan change.",
   description:
-    "A closed-loop event operations agent that watches live RSVPs, reasons over constraints C1–C9, and updates the plan automatically.",
+    "A closed-loop event operations agent that watches live RSVPs, checks constraints C1–C9, and updates the plan automatically.",
 };
 
 export default function RootLayout({

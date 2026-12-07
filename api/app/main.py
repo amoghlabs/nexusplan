@@ -20,14 +20,16 @@ from app.audit import audit_trail
 from app.config import settings
 from app.events import event_bus
 from app.models import RSVP
-from app.security import check_rate_limit, verify_organizer_key
+from app.security import check_llm_rate_limit, check_rate_limit, verify_organizer_key
 
-# Adapters initialization with graceful degradation
+# Adapters initialization with graceful degradation (live Gmail requires explicit opt-in)
 sheets_adapter = (
     SheetsLiveAdapter() if settings.DATA_MODE == "live" else SheetsSandboxAdapter()
 )
 gmail_adapter = (
-    GmailLiveAdapter() if settings.SEND_MODE == "send" else GmailSandboxAdapter()
+    GmailLiveAdapter()
+    if (settings.SEND_MODE == "send" and settings.ENABLE_LIVE_GMAIL)
+    else GmailSandboxAdapter()
 )
 places_adapter = (
     PlacesLiveAdapter() if settings.PLACES_API_KEY else PlacesSandboxAdapter()
@@ -83,14 +85,15 @@ def get_health() -> Dict[str, Any]:
         else ("degraded" if settings.DATA_MODE == "live" else "sandbox")
     )
 
+    mail_live_enabled = bool(settings.SEND_MODE == "send" and settings.ENABLE_LIVE_GMAIL)
     mail_live_ready = bool(
-        settings.SEND_MODE == "send"
+        mail_live_enabled
         and os.path.exists(settings.GMAIL_TOKEN_FILE)
     )
     mail_status = (
         "live"
         if mail_live_ready
-        else ("degraded" if settings.SEND_MODE == "send" else "sandbox")
+        else ("degraded" if mail_live_enabled else "sandbox")
     )
 
     places_status = "live" if settings.PLACES_API_KEY else "sandbox"
@@ -103,7 +106,7 @@ def get_health() -> Dict[str, Any]:
     return {
         "status": overall_status,
         "data_mode": settings.DATA_MODE,
-        "mail_mode": settings.SEND_MODE,
+        "mail_mode": "send" if mail_live_enabled else "draft",
         "model": llm_adapter.active_model(),
         "integrations": {
             "sheets": sheets_status,
@@ -168,13 +171,19 @@ async def post_rsvp(
 
 
 @app.post("/loop/run")
-async def post_loop_run(_auth: None = Depends(verify_organizer_key)) -> Dict[str, Any]:
+async def post_loop_run(
+    _auth: None = Depends(verify_organizer_key),
+    _rate: None = Depends(check_llm_rate_limit),
+) -> Dict[str, Any]:
     result = await agent_loop.run(trigger="api_manual")
     return result
 
 
 @app.post("/sim/replay")
-async def post_sim_replay(_auth: None = Depends(verify_organizer_key)) -> Dict[str, Any]:
+async def post_sim_replay(
+    _auth: None = Depends(verify_organizer_key),
+    _rate: None = Depends(check_llm_rate_limit),
+) -> Dict[str, Any]:
     """Replays the 2:00 PM problem end-to-end in sandbox: 88 -> 96 RSVPs, window closes."""
     # Reset to baseline seed
     sheets_adapter.reset_to_seed()
@@ -210,6 +219,7 @@ class SimRsvpsRequest(BaseModel):
 async def post_sim_rsvps(
     payload: SimRsvpsRequest,
     _auth: None = Depends(verify_organizer_key),
+    _rate: None = Depends(check_llm_rate_limit),
 ) -> Dict[str, Any]:
     current_count = len(sheets_adapter.read_all()["rsvps"])
     for i in range(current_count + 1, current_count + payload.count + 1):
@@ -230,7 +240,10 @@ async def post_sim_rsvps(
 
 
 @app.post("/sim/close-window")
-async def post_sim_close_window(_auth: None = Depends(verify_organizer_key)) -> Dict[str, Any]:
+async def post_sim_close_window(
+    _auth: None = Depends(verify_organizer_key),
+    _rate: None = Depends(check_llm_rate_limit),
+) -> Dict[str, Any]:
     sheets_adapter.update_event(rsvp_window="closed")
     event_bus.publish("state.updated", {"rsvp_window": "closed"})
     result = await agent_loop.run(trigger="sim_close_window")
@@ -245,6 +258,7 @@ class SimLateRequest(BaseModel):
 async def post_sim_late(
     payload: SimLateRequest,
     _auth: None = Depends(verify_organizer_key),
+    _rate: None = Depends(check_llm_rate_limit),
 ) -> Dict[str, Any]:
     current_count = len(sheets_adapter.read_all()["rsvps"])
     for i in range(current_count + 1, current_count + payload.count + 1):
@@ -272,6 +286,7 @@ class SimVendorPriceRequest(BaseModel):
 async def post_sim_vendor_price(
     payload: SimVendorPriceRequest,
     _auth: None = Depends(verify_organizer_key),
+    _rate: None = Depends(check_llm_rate_limit),
 ) -> Dict[str, Any]:
     sheets_adapter.update_vendor(payload.vendor_id, price_per_plate=payload.price)
     # Also update per_plate on event

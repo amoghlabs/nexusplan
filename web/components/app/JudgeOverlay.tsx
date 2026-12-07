@@ -86,11 +86,10 @@ export function JudgeOverlay({ isOpen, onClose, onRunReplay }: JudgeOverlayProps
               key={s.num}
               type="button"
               onClick={() => setCurrentStep(idx)}
-              className={`py-2 px-2 min-h-[44px] border-2 border-ink rounded-sm font-mono font-bold text-[0.875rem] transition-colors text-center ${
-                currentStep === idx
-                  ? "bg-sun text-ink shadow-[2px_2px_0_var(--ink)]"
-                  : "bg-paper text-ink hover:bg-tint-butter"
-              }`}
+              className={`py-2 px-2 min-h-[44px] border-2 border-ink rounded-sm font-mono font-bold text-[0.875rem] transition-colors text-center ${currentStep === idx
+                ? "bg-sun text-ink shadow-[2px_2px_0_var(--ink)]"
+                : "bg-paper text-ink hover:bg-tint-butter"
+                }`}
             >
               {s.num}. {s.title}
             </button>

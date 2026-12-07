@@ -88,11 +88,10 @@ export function DecisionInspector({ decision, verification }: DecisionInspectorP
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveTab(tab)}
-                className={`px-3 py-1.5 border-2 border-ink rounded-sm font-mono font-bold text-[0.875rem] uppercase tracking-[0.04em] transition-colors ${
-                  isSelected
-                    ? "bg-sun text-ink shadow-[2px_2px_0_var(--ink)]"
-                    : "bg-paper text-ink hover:bg-tint-butter"
-                }`}
+                className={`px-3 py-1.5 border-2 border-ink rounded-sm font-mono font-bold text-[0.875rem] uppercase tracking-[0.04em] transition-colors ${isSelected
+                  ? "bg-sun text-ink shadow-[2px_2px_0_var(--ink)]"
+                  : "bg-paper text-ink hover:bg-tint-butter"
+                  }`}
               >
                 {tab === "json" ? "JSON" : tab}
               </button>

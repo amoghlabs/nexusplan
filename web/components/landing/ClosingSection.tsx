@@ -58,10 +58,10 @@ export function ClosingSection() {
                     idx === 0
                       ? "observe"
                       : idx === 1
-                      ? "reason"
-                      : idx === 2
-                      ? "act"
-                      : "verify"
+                        ? "reason"
+                        : idx === 2
+                          ? "act"
+                          : "verify"
                   }
                   className={
                     activePhase === idx
@@ -144,24 +144,20 @@ export function ClosingSection() {
 
               <div className="orbit-slow absolute inset-0 pointer-events-none">
                 <div
-                  className={`absolute top-4 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full border-2 border-paper bg-step-observe transition-transform ${
-                    activePhase === 0 ? "scale-125" : ""
-                  }`}
+                  className={`absolute top-4 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full border-2 border-paper bg-step-observe transition-transform ${activePhase === 0 ? "scale-125" : ""
+                    }`}
                 />
                 <div
-                  className={`absolute right-4 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full border-2 border-paper bg-step-reason transition-transform ${
-                    activePhase === 1 ? "scale-125" : ""
-                  }`}
+                  className={`absolute right-4 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full border-2 border-paper bg-step-reason transition-transform ${activePhase === 1 ? "scale-125" : ""
+                    }`}
                 />
                 <div
-                  className={`absolute bottom-14 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full border-2 border-paper bg-step-act transition-transform ${
-                    activePhase === 2 ? "scale-125" : ""
-                  }`}
+                  className={`absolute bottom-14 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full border-2 border-paper bg-step-act transition-transform ${activePhase === 2 ? "scale-125" : ""
+                    }`}
                 />
                 <div
-                  className={`absolute left-16 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full border-2 border-paper bg-step-verify transition-transform ${
-                    activePhase === 3 ? "scale-125" : ""
-                  }`}
+                  className={`absolute left-16 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full border-2 border-paper bg-step-verify transition-transform ${activePhase === 3 ? "scale-125" : ""
+                    }`}
                 />
               </div>
             </div>

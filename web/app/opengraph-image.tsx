@@ -19,11 +19,11 @@ export default async function Image() {
           flexDirection: "column",
           alignItems: "flex-start",
           justifyContent: "space-between",
-          backgroundColor: "#0B0D12",
-          padding: "60px 80px",
-          color: "#F7F8FB",
+          backgroundColor: "#E7E0FF",
+          padding: "56px 72px",
+          color: "#16213E",
           fontFamily: "system-ui, sans-serif",
-          position: "relative",
+          border: "8px solid #16213E",
         }}
       >
         <div
@@ -31,16 +31,30 @@ export default async function Image() {
             display: "flex",
             alignItems: "center",
             gap: "12px",
-            fontSize: "16px",
-            color: "#35E0D1",
-            letterSpacing: "0.18em",
-            textTransform: "uppercase",
+            fontSize: "18px",
             fontWeight: 700,
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
           }}
         >
-          <span>NEURAL NEXUS</span>
-          <span style={{ color: "#253040" }}>/</span>
-          <span>ASCENDANT AGENTS TRACK 06</span>
+          <span
+            style={{
+              backgroundColor: "#FFC933",
+              border: "3px solid #16213E",
+              padding: "6px 14px",
+            }}
+          >
+            Theme: Open Innovation
+          </span>
+          <span
+            style={{
+              backgroundColor: "#FF8FB1",
+              border: "3px solid #16213E",
+              padding: "6px 14px",
+            }}
+          >
+            Track 06 — AI Event Planning Agent
+          </span>
         </div>
 
         <div
@@ -51,36 +65,47 @@ export default async function Image() {
             width: "100%",
           }}
         >
-          <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-            <div
-              style={{
-                fontSize: "64px",
-                fontWeight: 800,
-                lineHeight: 1.1,
-                letterSpacing: "-0.02em",
-              }}
-            >
-              NexusPlan
+          <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "68px", fontWeight: 800 }}>
+              <span>Nexus</span>
+              <span
+                style={{
+                  backgroundColor: "#6C4DFF",
+                  color: "#FFFDF7",
+                  border: "4px solid #16213E",
+                  padding: "2px 18px",
+                  boxShadow: "6px 6px 0 #16213E",
+                }}
+              >
+                Plan
+              </span>
             </div>
             <div
               style={{
-                fontSize: "28px",
-                color: "#8D96A8",
+                fontSize: "30px",
+                fontWeight: 700,
+                color: "#16213E",
                 maxWidth: "700px",
-                lineHeight: 1.4,
+                lineHeight: 1.35,
+                backgroundColor: "#FFFDF7",
+                border: "3px solid #16213E",
+                padding: "14px 20px",
+                boxShadow: "5px 5px 0 #16213E",
               }}
             >
               Plan the event. Then let the plan change.
             </div>
           </div>
 
-          {/* Concentric Orbit Mark */}
+          {/* Orbit Mark */}
           <div
             style={{
               width: "220px",
               height: "220px",
               borderRadius: "50%",
-              border: "2px solid rgba(53, 224, 209, 0.45)",
+              backgroundColor: "#FFFDF7",
+              border: "4px solid #16213E",
+              boxShadow: "6px 6px 0 #16213E",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -88,10 +113,10 @@ export default async function Image() {
           >
             <div
               style={{
-                width: "164px",
-                height: "164px",
+                width: "160px",
+                height: "160px",
                 borderRadius: "50%",
-                border: "2px dashed rgba(255, 177, 90, 0.55)",
+                border: "3px dashed #16213E",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -99,10 +124,10 @@ export default async function Image() {
             >
               <div
                 style={{
-                  width: "110px",
-                  height: "110px",
+                  width: "104px",
+                  height: "104px",
                   borderRadius: "50%",
-                  border: "2px solid rgba(242, 108, 255, 0.55)",
+                  border: "3px solid #2EC4B6",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -113,22 +138,10 @@ export default async function Image() {
                     width: "44px",
                     height: "44px",
                     borderRadius: "50%",
-                    backgroundColor: "rgba(99, 230, 190, 0.16)",
-                    border: "2px solid #63E6BE",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
+                    backgroundColor: "#FFC933",
+                    border: "3px solid #16213E",
                   }}
-                >
-                  <div
-                    style={{
-                      width: "12px",
-                      height: "12px",
-                      borderRadius: "50%",
-                      backgroundColor: "#35E0D1",
-                    }}
-                  />
-                </div>
+                />
               </div>
             </div>
           </div>
@@ -137,17 +150,28 @@ export default async function Image() {
         <div
           style={{
             display: "flex",
-            gap: "24px",
-            fontSize: "14px",
-            fontWeight: 600,
-            textTransform: "uppercase",
-            letterSpacing: "0.15em",
+            justifyContent: "space-between",
+            alignItems: "center",
+            width: "100%",
           }}
         >
-          <span style={{ color: "#35E0D1" }}>01 OBSERVE</span>
-          <span style={{ color: "#FFB15A" }}>02 REASON</span>
-          <span style={{ color: "#F26CFF" }}>03 ACT</span>
-          <span style={{ color: "#63E6BE" }}>04 VERIFY</span>
+          <div style={{ display: "flex", gap: "16px", fontSize: "16px", fontWeight: 700 }}>
+            <span style={{ backgroundColor: "#2EC4B6", border: "3px solid #16213E", padding: "6px 12px" }}>
+              01 OBSERVE
+            </span>
+            <span style={{ backgroundColor: "#FFC933", border: "3px solid #16213E", padding: "6px 12px" }}>
+              02 REASON
+            </span>
+            <span style={{ backgroundColor: "#FF8FB1", border: "3px solid #16213E", padding: "6px 12px" }}>
+              03 ACT
+            </span>
+            <span style={{ backgroundColor: "#4CC9F0", border: "3px solid #16213E", padding: "6px 12px" }}>
+              04 VERIFY
+            </span>
+          </div>
+          <div style={{ fontSize: "18px", fontWeight: 700 }}>
+            Amogh Mani Tripathi · Arnav Mukharji
+          </div>
         </div>
       </div>
     ),

@@ -18,20 +18,37 @@ def verify_organizer_key(x_organizer_key: str = Header(default="", alias="X-Orga
 
 
 def check_rate_limit(request: Request, max_per_minute: int = 5):
-    """Simple rate limit check per client IP."""
+    """Simple rate limit check per client IP for public RSVP writes."""
     client_ip = request.client.host if request.client else "unknown"
+    key = f"rsvp:{client_ip}"
     now = time.time()
-    
-    # Prune timestamps older than 60s
-    _rate_limits[client_ip] = [t for t in _rate_limits[client_ip] if now - t < 60]
-    
-    if len(_rate_limits[client_ip]) >= max_per_minute:
+
+    _rate_limits[key] = [t for t in _rate_limits[key] if now - t < 60]
+
+    if len(_rate_limits[key]) >= max_per_minute:
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
             detail="Rate limit exceeded. Please wait a minute before retrying.",
         )
-    
-    _rate_limits[client_ip].append(now)
+
+    _rate_limits[key].append(now)
+
+
+def check_llm_rate_limit(request: Request, max_per_minute: int = 30):
+    """Rate limit check per client IP on LLM-backed loop/simulation endpoints."""
+    client_ip = request.client.host if request.client else "unknown"
+    key = f"llm:{client_ip}"
+    now = time.time()
+
+    _rate_limits[key] = [t for t in _rate_limits[key] if now - t < 60]
+
+    if len(_rate_limits[key]) >= max_per_minute:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Agent loop rate limit exceeded. Please wait a minute before retrying.",
+        )
+
+    _rate_limits[key].append(now)
 
 
 def is_recipient_allowed(email: str) -> bool:

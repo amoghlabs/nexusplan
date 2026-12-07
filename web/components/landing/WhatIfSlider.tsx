@@ -31,8 +31,8 @@ export function WhatIfSlider({
     pctFromPlan === 0
       ? "0% vs plan"
       : pctFromPlan < 0
-      ? `−${Math.abs(pctFromPlan)}% from plan`
-      : `+${pctFromPlan}% above plan`;
+        ? `−${Math.abs(pctFromPlan)}% from plan`
+        : `+${pctFromPlan}% above plan`;
 
   return (
     <div className="space-y-4">
@@ -87,11 +87,10 @@ export function WhatIfSlider({
                 key={notch}
                 type="button"
                 onClick={() => onChange(notch)}
-                className={`px-3 py-2 min-h-[44px] border-2 rounded-sm font-mono font-bold text-[0.875rem] tabular-nums transition-colors ${
-                  isSelected
-                    ? "border-ink bg-sun text-ink shadow-[2px_2px_0_var(--ink)]"
-                    : "border-ink bg-paper text-ink hover:bg-tint-butter"
-                }`}
+                className={`px-3 py-2 min-h-[44px] border-2 rounded-sm font-mono font-bold text-[0.875rem] tabular-nums transition-colors ${isSelected
+                  ? "border-ink bg-sun text-ink shadow-[2px_2px_0_var(--ink)]"
+                  : "border-ink bg-paper text-ink hover:bg-tint-butter"
+                  }`}
               >
                 {notch === 96 ? "96 (2 PM)" : notch === 150 ? "150 (Plan)" : notch}
               </button>

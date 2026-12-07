@@ -22,6 +22,10 @@ class Settings(BaseSettings):
     # Gmail
     GMAIL_TOKEN_FILE: str = Field(default="token.json")
     SEND_MODE: str = Field(default="draft", description="draft, send, or sandbox")
+    ENABLE_LIVE_GMAIL: bool = Field(
+        default=False,
+        description="Must be explicitly set true alongside SEND_MODE=send to dispatch real emails",
+    )
     ALLOWED_RECIPIENTS: str = Field(default="organizer@example.org,vendor@example.org")
     
     # Places

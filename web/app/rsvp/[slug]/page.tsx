@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Button, HandRule, PaperCard, Stamp, Tag } from "@/components/kit";
+import { getApiBaseUrl } from "@/lib/env";
 
 interface PageProps {
   params: {
@@ -27,7 +28,10 @@ export default function PublicRsvpPage({ params }: PageProps) {
     setErrorMsg("");
 
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+      const apiUrl = getApiBaseUrl();
+      if (!apiUrl) {
+        throw new Error("Backend API is offline in static preview mode.");
+      }
       const res = await fetch(`${apiUrl}/rsvp`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
