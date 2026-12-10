@@ -123,7 +123,7 @@ python scripts/run_demo.py
 # Output: 150 -> 105, ₹45,000 -> ₹31,500, saved ₹13,500, verified: true
 
 # Backend tests (from api/)
-python -m pytest -q tests/        # 88 passed
+python -m pytest -q tests/        # 89 passed
 
 # Frontend checks (from web/)
 npm test                           # 15 passed (policy vectors + Web Crypto audit chain)
