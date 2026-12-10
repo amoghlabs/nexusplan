@@ -2,11 +2,19 @@
 
 import pytest
 from app.adapters.llm_groq import GroqLLMAdapter
+from app.config import settings
 from app.agent.prompts import SYSTEM_PROMPT, build_user_prompt, build_retry_prompt
 
 
 def test_groq_adapter_default_model_when_no_key():
     adapter = GroqLLMAdapter(api_key="")
+    assert adapter.active_model() == "fallback-rules"
+
+
+def test_explicit_empty_key_disables_configured_key(monkeypatch):
+    monkeypatch.setattr(settings, "GROQ_API_KEY", "configured-key")
+    adapter = GroqLLMAdapter(api_key="")
+    assert adapter.api_key == ""
     assert adapter.active_model() == "fallback-rules"
 
 

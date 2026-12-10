@@ -1,10 +1,10 @@
-# CONTENT.md — exact copy + seed data (verbatim, from the Neural Nexus deck)
+# CONTENT.md — NexusPlan copy + sample data
 
 Rules: use these strings exactly (curly quotes and “→” included). `{{MODEL}}` is filled at runtime with the model id the API actually used. Where the deck says "Llama", the site says "LLM" in static copy and shows `{{MODEL}}` wherever it is dynamic (Groq retired its Llama models for free-tier use on 16 Aug 2026, so the deck's wording is out of date — do not claim Llama anywhere).
 
 ## Global
-- Product: **NexusPlan** · Team: **Neural Nexus** · Event: **ASCENDANT AGENTS / TRACK 06** · Track pill: `TRACK 06  /  EVENT PLANNING AGENT`
-- Footer strip (every page): `NEURAL NEXUS / ASCENDANT AGENTS / TRACK 06`
+- Product: **NexusPlan** · Event: **TRACK 06** · Track pill: `TRACK 06  /  EVENT PLANNING AGENT`
+- Footer strip (every page): `NEXUSPLAN / TRACK 06`
 - Phase names: OBSERVE (teal) · REASON (amber) · ACT (magenta) · VERIFY (mint)
 - Team members / links: read from `web/content/team.ts` (placeholder `[Add team names]`; do not invent).
 - SEO title: `NexusPlan — Plan the event. Then let the plan change.` · Description: `A closed-loop AI agent that watches live RSVPs, reasons over the event state, and takes the next operational action.`
@@ -14,8 +14,8 @@ Kicker: ASCENDANT AGENTS · Pill: TRACK 06  /  EVENT PLANNING AGENT · Title: NE
 Tagline (2 lines): "Plan the event." / "Then let the plan change."
 Sub: A closed-loop AI agent that watches live RSVPs, reasons over the event state, and takes the next operational action.
 Phase pills: OBSERVE · REASON · ACT · VERIFY
-Sign-off: **Neural Nexus** — Real tools. Real state. Real replanning.
-Event Control card: label EVENT CONTROL · title Neural Nexus Meet-Up · RSVP **96** / 150 planned · BUDGET **₹84k** venue + food + vendor · AGENT ACTIVITY:
+Sign-off: **NexusPlan** — Real tools. Real state. Real replanning.
+Event Control card: label EVENT CONTROL · title Campus Meet-Up · RSVP **96** / 150 planned · BUDGET **₹84k** venue + food + vendor · AGENT ACTIVITY:
 `14:03 96 RSVPs detected` · `14:03 Catering qty revised: 150 → 105` · `14:04 Vendor update drafted` · `14:04 Organizer notified`
 (The hero card is an ambient replay; label it with a tiny chip `PREVIEW`. The real thing is /app.)
 CTAs: primary `Open the Command Center` → /app · secondary `Run the 90-second demo` → /app?judge=1
@@ -83,7 +83,7 @@ NEXT ITERATION: Multi-event memory • approval rules • vendor response tracki
 WHAT WE ARE PROVING: AI can move from recommendation → action.
 
 ## Closing
-ASCENDANT AGENTS / TRACK 06 · "THE PLAN IS NOT" / "THE PRODUCT." (white) · "THE ADAPTATION IS." (magenta) · NexusPlan by Neural Nexus · Observe. Reason. Act. Verify. · Built for the moment reality changes. · Pills WORKING AGENT (mint) · LIVE DEMO (amber) · Neural Nexus • Track 06 • Event Planning Agent
+TRACK 06 · "THE PLAN IS NOT" / "THE PRODUCT." (white) · "THE ADAPTATION IS." (magenta) · NexusPlan · Observe. Reason. Act. Verify. · Built for the moment reality changes. · Pills WORKING AGENT (mint) · LIVE DEMO (amber) · NexusPlan • Track 06 • Event Planning Agent
 
 ## App microcopy (ours)
 - Empty feed: `Watching the event. Nothing to change.` · Idle loop: `Idle — waiting for the state to change.`
@@ -91,10 +91,10 @@ ASCENDANT AGENTS / TRACK 06 · "THE PLAN IS NOT" / "THE PRODUCT." (white) · "TH
 - Conflict: `Needs the organizer — {{reason}}` · Offline API: `Backend offline — showing a recorded run.` · Waking API: `Waking the agent… (free hosting cold start)`
 - Mode chips: `DATA · LIVE (Google Sheets)` / `DATA · SANDBOX` · `MAIL · DRAFT` / `MAIL · SEND` / `MAIL · SANDBOX (captured, not sent)`
 - Sim panel: `Replay the 2:00 PM problem` · `+10 RSVPs` · `Close RSVP window (2:00 PM)` · `Late arrivals +20` · `Vendor price → ₹360` · `Reset to 150 planned`
-- RSVP page: `RSVP — Neural Nexus Meet-Up` · button `Count me in` · success `You’re in. See you there.` · closed `RSVPs are closed. Thanks for the interest.`
+- RSVP page: `RSVP — Campus Meet-Up` · button `Count me in` · success `You’re in. See you there.` · closed `RSVPs are closed. Thanks for the interest.`
 - Formatting: INR with `en-IN` (`₹45,000`); compact `₹84k`, `₹31.5k`; time `HH:mm:ss` in Asia/Kolkata; percentages with a true minus `−36%`.
 
 ## Seed data (label everywhere as "sample data")
-Event: Neural Nexus Meet-Up · planned_headcount 150 · venue Hall A · capacity 200 · venue cost ₹24,000 · vendor/AV allocation ₹15,000 · food budget ceiling ₹45,000 · total budget ₹84,000 · per plate ₹300 · buffer 10% · rsvp_cutoff 14:00 IST · event_start = seed day + 7 d, 10:00 IST · RSVP window open · baseline confirmed RSVPs 88 (so replay adds 8 more → 96, then closes the window)
+Event: Campus Meet-Up · planned_headcount 150 · venue Hall A · capacity 200 · venue cost ₹24,000 · vendor/AV allocation ₹15,000 · food budget ceiling ₹45,000 · total budget ₹84,000 · per plate ₹300 · buffer 10% · rsvp_cutoff 14:00 IST · event_start = seed day + 7 d, 10:00 IST · RSVP window open · baseline confirmed RSVPs 88 (so replay adds 8 more → 96, then closes the window)
 Vendors: `v1 Annapurna Caterers · catering · price_per_plate 300 · min_order 50 · change_cutoff_hours 24 · email = DEMO_VENDOR_EMAIL` · `v2 Hall A — Campus Events Office · venue · email = DEMO_VENDOR_EMAIL` · `v3 LightWorks AV · av · email = DEMO_VENDOR_EMAIL` (invented sample vendors; sandbox uses `*@example.org`)
 Organizer: name from `ORGANIZER_NAME`, email `ORGANIZER_EMAIL`.

@@ -6,7 +6,7 @@
     "status": "ok",
     "data_mode": "sandbox",
     "mail_mode": "draft",
-    "model": "rules-engine",
+    "model": "fallback-rules",
     "integrations": {
       "sheets": "sandbox",
       "gmail": "sandbox",
@@ -16,7 +16,7 @@
   },
   "snapshot": {
     "event": {
-      "name": "Neural Nexus Meet-Up",
+      "name": "Campus Meet-Up",
       "event_start": "2026-11-17T10:00:00+05:30",
       "venue_name": "Hall A",
       "venue_capacity": 200,
@@ -955,7 +955,7 @@
     "action_log": []
   },
   "loop_result": {
-    "run_id": "run_6274660b",
+    "run_id": "run_9fa78ff0",
     "trigger": "recorded_run",
     "status": "ok",
     "decision": {
@@ -985,8 +985,8 @@
           "type": "draft_vendor_email",
           "params": {
             "to": "vendor@example.org",
-            "subject": "Update: Neural Nexus Meet-Up Catering Quantity",
-            "body": "Dear Caterer,\n\nWe are adjusting our catering order from 150 to 105 meals due to final confirmed RSVPs (96).\nTotal revised amount: \u20b931,500.\n\nPlease confirm receipt.\n\nSent by NexusPlan on behalf of Neural Nexus Team"
+            "subject": "Update: Campus Meet-Up Catering Quantity",
+            "body": "Dear Caterer,\n\nWe are adjusting our catering order from 150 to 105 meals due to final confirmed RSVPs (96).\nTotal revised amount: \u20b931,500.\n\nPlease confirm receipt.\n\nSent by NexusPlan on behalf of Campus Events Team"
           },
           "rationale": "Drafted email to update caterer with final headcount."
         },
@@ -1062,7 +1062,7 @@
       {
         "type": "draft_vendor_email",
         "status": "done",
-        "draft_id": "draft_e669e9df"
+        "draft_id": "draft_f7b8923e"
       },
       {
         "type": "notify_organizer",
@@ -1107,17 +1107,17 @@
       "before": 150,
       "after": 105,
       "saved": 13500,
-      "duration_ms": 8,
+      "duration_ms": 11,
       "reasoner": "rules_fallback",
-      "model": "rules-engine"
+      "model": "fallback-rules"
     }
   },
   "audit_trail": {
     "entries": [
       {
         "seq": 1,
-        "ts": "2026-11-21T06:51:01.052943+00:00",
-        "run_id": "run_6274660b",
+        "ts": "2026-12-10T19:19:48.220835+00:00",
+        "run_id": "run_9fa78ff0",
         "phase": "act",
         "action_type": "set_catering_qty",
         "summary": "Catering quantity set to 105",
@@ -1126,12 +1126,12 @@
         "status": "done",
         "verified": true,
         "prev_hash": "GENESIS",
-        "hash": "e0ec1154525f81568384ef0adfbda5fe56b2f5170cdad52e4ab46829bd04eba5"
+        "hash": "a6b783b469098d3aa63ee6b6493b7397a550777a503b8a46b00980e5d0209143"
       },
       {
         "seq": 2,
-        "ts": "2026-11-21T06:51:01.055227+00:00",
-        "run_id": "run_6274660b",
+        "ts": "2026-12-10T19:19:48.223082+00:00",
+        "run_id": "run_9fa78ff0",
         "phase": "act",
         "action_type": "set_food_budget",
         "summary": "Food budget updated to \u20b931,500",
@@ -1139,27 +1139,27 @@
         "after": "31500",
         "status": "done",
         "verified": true,
-        "prev_hash": "e0ec1154525f81568384ef0adfbda5fe56b2f5170cdad52e4ab46829bd04eba5",
-        "hash": "661bfd41dc68deeab8ab57d11ae79eec3a75641a3a50ce0873bf4a8de379c956"
+        "prev_hash": "a6b783b469098d3aa63ee6b6493b7397a550777a503b8a46b00980e5d0209143",
+        "hash": "b9e70b6ac7bc273f48d81c28a2eff86e5473aa14d0b84c62d6414aa2446a635c"
       },
       {
         "seq": 3,
-        "ts": "2026-11-21T06:51:01.058988+00:00",
-        "run_id": "run_6274660b",
+        "ts": "2026-12-10T19:19:48.227557+00:00",
+        "run_id": "run_9fa78ff0",
         "phase": "act",
         "action_type": "draft_vendor_email",
         "summary": "Drafted vendor update email to vendor@example.org",
         "before": null,
-        "after": "draft_e669e9df",
+        "after": "draft_f7b8923e",
         "status": "done",
         "verified": true,
-        "prev_hash": "661bfd41dc68deeab8ab57d11ae79eec3a75641a3a50ce0873bf4a8de379c956",
-        "hash": "e8cfb8b0918cfe56ae379bffb1b68214078781b90043a11177cd8a67035644d9"
+        "prev_hash": "b9e70b6ac7bc273f48d81c28a2eff86e5473aa14d0b84c62d6414aa2446a635c",
+        "hash": "9104a132080da8453720090b50dd35c4906c4c61a6f1a725c78797341433fefd"
       },
       {
         "seq": 4,
-        "ts": "2026-11-21T06:51:01.059064+00:00",
-        "run_id": "run_6274660b",
+        "ts": "2026-12-10T19:19:48.227716+00:00",
+        "run_id": "run_9fa78ff0",
         "phase": "act",
         "action_type": "notify_organizer",
         "summary": "Notified organizer: Catering adjusted to 105 meals. Saved \u20b913,500.",
@@ -1167,21 +1167,21 @@
         "after": null,
         "status": "done",
         "verified": true,
-        "prev_hash": "e8cfb8b0918cfe56ae379bffb1b68214078781b90043a11177cd8a67035644d9",
-        "hash": "c8136a5e3c0317fa562da1778b80ed2a9dbe8ffdbd2eb868ed9e7647df58448f"
+        "prev_hash": "9104a132080da8453720090b50dd35c4906c4c61a6f1a725c78797341433fefd",
+        "hash": "d505565f1c2cfdf52d9ce8b6af0048eda92027f85a0def36dee1ba11bec42f55"
       }
     ],
     "is_valid": true
   },
   "outbox": [
     {
-      "id": "draft_e669e9df",
+      "id": "draft_f7b8923e",
       "type": "draft",
       "to": "vendor@example.org",
-      "subject": "Update: Neural Nexus Meet-Up Catering Quantity",
-      "body": "Dear Caterer,\n\nWe are adjusting our catering order from 150 to 105 meals due to final confirmed RSVPs (96).\nTotal revised amount: \u20b931,500.\n\nPlease confirm receipt.\n\nSent by NexusPlan on behalf of Neural Nexus Team",
+      "subject": "Update: Campus Meet-Up Catering Quantity",
+      "body": "Dear Caterer,\n\nWe are adjusting our catering order from 150 to 105 meals due to final confirmed RSVPs (96).\nTotal revised amount: \u20b931,500.\n\nPlease confirm receipt.\n\nSent by NexusPlan on behalf of Campus Events Team",
       "status": "captured_draft",
-      "ts": "2026-11-21T06:51:01.059011+00:00"
+      "ts": "2026-12-10T19:19:48.227631+00:00"
     }
   ]
 }

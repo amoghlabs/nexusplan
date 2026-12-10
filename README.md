@@ -13,6 +13,8 @@ A closed-loop event operations agent that watches live RSVPs, checks constraints
 
 > **Sandbox Mode Note:** By default, NexusPlan runs cleanly in **sandbox mode** (`DATA_MODE=sandbox`, `SEND_MODE=draft`) with **zero API keys required**. In sandbox mode, emails are **drafted in the in-app Outbox and never sent** (`SEND_MODE` must be explicitly configured alongside OAuth credentials for live sending).
 
+The demo uses open-source packages and local/sample integrations. Optional Groq, Google Sheets, Gmail, and Places credentials are only needed if you choose to enable those live services.
+
 ---
 
 ## What It Is
@@ -95,8 +97,12 @@ uvicorn app.main:app --reload --port 8000
 ```bash
 cd web
 npm install
+# Copy once; the sample points the same-origin /api proxy at the local FastAPI server.
+cp .env.example .env.local
 npm run dev
 ```
+
+On Windows PowerShell, use `Copy-Item .env.example .env.local` for the copy step. The web app sends requests to `/api/*`; Next.js proxies those requests to `NEXT_PUBLIC_API_URL` so browser requests stay same-origin.
 
 Open:
 - Landing page: `/`
@@ -151,8 +157,8 @@ Implemented identically across [`api/app/agent/constraints.py`](api/app/agent/co
 Exact step-by-step instructions for deploying **Vercel (`web/`)**, **Render / Railway (`api/`)**, and **Docker Compose** are in [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 Summary:
-- **Public frontend (Vercel)**: root directory `web/`, set `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_APP_URL`.
-- **Public backend (Render/Railway)**: root directory `api/`, uses `api/Dockerfile` / `render.yaml` with `DATA_MODE=sandbox`, `SEND_MODE=draft`, and env-configured `CORS_ORIGINS`.
+- **Public frontend (Vercel)**: root directory `web/`, set `NEXT_PUBLIC_API_URL` to the deployed FastAPI origin and `NEXT_PUBLIC_APP_URL` to the Vercel URL.
+- **Public backend (Render/Railway)**: root directory `api/`, uses `api/Dockerfile` / `render.yaml` with `DATA_MODE=sandbox` and `SEND_MODE=draft`. Browser traffic uses Vercel's same-origin `/api/*` proxy, so CORS configuration is not required for the web app.
 
 ---
 

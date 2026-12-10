@@ -88,7 +88,7 @@ export function BuildSection() {
           status: "ok",
           data_mode: "sandbox",
           mail_mode: "draft",
-          model: "rules-engine",
+          model: "fallback-rules",
           integrations: {
             sheets: "sandbox",
             gmail: "sandbox",
@@ -121,7 +121,7 @@ export function BuildSection() {
               <Chip tone="observe">Sheets · {health?.integrations.sheets || "sandbox"}</Chip>
               <Chip tone="act">Gmail · {health?.integrations.gmail || "sandbox"}</Chip>
               <Chip tone="verify">Places · {health?.integrations.places || "sandbox"}</Chip>
-              <Chip tone="reason">LLM · {health?.model || "rules-engine"}</Chip>
+              <Chip tone="reason">REASONER · {health?.model || "checking"}</Chip>
             </div>
           </div>
         </PaperCard>

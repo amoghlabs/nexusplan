@@ -80,7 +80,7 @@ async def reason_decision(
     context: Dict[str, Any],
     llm_adapter,
     inputs: PolicyInputs,
-    organizer_name: str = "Neural Nexus Team",
+    organizer_name: str = "Campus Events Team",
     caterer_email: str = "vendor@example.org",
     last_notified_qty: Optional[int] = 150,
 ) -> Tuple[Decision, str, str, int]:
@@ -90,7 +90,7 @@ async def reason_decision(
     """
     start_time = time.time()
     reasoner = "rules_fallback"
-    model = "rules-engine"
+    model = llm_adapter.active_model()
 
     # 1. Attempt LLM reasoning if configured
     if getattr(llm_adapter, "api_key", None):

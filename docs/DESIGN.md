@@ -1,4 +1,4 @@
-# DESIGN.md — visual system (derived from the Neural Nexus deck)
+# DESIGN.md — NexusPlan visual system
 
 Feel: a mission-control console that was clearly made by humans. Dark, precise, a little playful. The deck's charcoal canvas, four phase colours, outlined cards and letter-spaced eyebrows carry over 1:1. Hand-made accents keep it from reading as template output.
 
@@ -15,6 +15,18 @@ Feel: a mission-control console that was clearly made by humans. Dark, precise, 
 ```
 Phase colour mapping is a hard rule: OBSERVE teal · REASON amber · ACT magenta · VERIFY mint. Danger red only for broken links, failures, conflicts. Status chips: STABLE (verify-bg/verify), CHANGED (reason-bg/reason), DONE (act-bg/act for "sent", verify-bg/verify for "logged"), CONFLICT (danger).
 Contrast: all body text ≥ 4.5:1 (muted `--text-3` on `--bg-0` is ≈ 6.9:1 — keep it). Never put `--text-3` on `--bg-3`+ for small text.
+
+### Active product palette
+
+The currently shipped site uses the notebook-derived palette below. Keep these hues when restyling routes; the dark Command Center uses the same colors on `--console-*` surfaces from `web/styles/tokens.css`.
+
+```
+--ink:#16213E  --ink-2:#24335A  --paper:#FFFDF7
+--tomato:#FF4B3E  --sun:#FFC933  --mint:#2EC4B6
+--pink:#FF8FB1  --sky:#4CC9F0  --violet:#6C4DFF
+```
+
+Command Center surfaces use `--console-bg`, `--console-surface`, `--console-surface-raised`, `--console-line`, and `--console-muted`; phase accents remain Observe=mint, Reason=sun, Act=pink, Verify=sky. Panels use the tokenized `--console-radius` and `--console-shadow` values. Avoid adding new decorative hues.
 
 ## 2. Type (next/font/google)
 - Display: **Bricolage Grotesque** 700/800 (headlines, big numbers) · Body/UI: **Instrument Sans** 400/500/600 · Mono: **JetBrains Mono** 400/500 (timestamps, JSON, cell refs). Fallback stack ends in system-ui (the deck uses Aptos).

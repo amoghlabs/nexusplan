@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 
 
 class EventState(BaseModel):
-    name: str = "Neural Nexus Meet-Up"
+    name: str = "Campus Meet-Up"
     event_start: str = ""
     venue_name: str = "Hall A"
     venue_capacity: int = 200

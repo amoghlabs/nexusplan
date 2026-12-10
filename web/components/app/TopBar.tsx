@@ -25,14 +25,13 @@ export function TopBar({
 }: TopBarProps) {
   const dataMode = health?.data_mode || "sandbox";
   const mailMode = health?.mail_mode || "draft";
-  const activeModel = health?.model || "rules-engine";
-  const displayTitle =
-    !eventName || eventName === "Neural Nexus Meet-Up" ? "Campus Meet-Up" : eventName;
+  const activeModel = health?.model || "checking";
+  const displayTitle = eventName || "Campus Meet-Up";
 
   return (
-    <header className="border-2 border-ink rounded-card bg-paper shadow-card p-4 md:p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+    <header className="cc-topbar border-2 border-ink rounded-card bg-paper shadow-card p-4 md:p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
       <div className="flex flex-wrap items-center gap-3">
-        <Link href="/" className="inline-flex items-center gap-1.5 mr-2">
+        <Link href="/" className="cc-brand inline-flex items-center gap-1.5 mr-2">
           <span className="font-display text-xl text-ink tracking-tight">Nexus</span>
           <span className="font-display text-xl bg-violet text-paper px-2 py-0.5 border-2 border-ink shadow-[2px_2px_0_var(--ink)] -rotate-1">
             Plan

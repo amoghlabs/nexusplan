@@ -65,4 +65,15 @@
   --act-bg: #FFE2EC;
   --verify-bg: var(--tint-mint);
   --act-bg-2: var(--tint-lilac);
+
+  /* Command Center surfaces: same phase palette, tuned for a dark console. */
+  --console-bg: var(--ink);
+  --console-surface: var(--ink-2);
+  --console-surface-raised: color-mix(in srgb, var(--ink-2) 68%, var(--ink));
+  --console-line: color-mix(in srgb, var(--grid-navy-major) 72%, transparent);
+  --console-muted: color-mix(in srgb, var(--paper) 72%, var(--ink-2));
+  --console-grid: color-mix(in srgb, var(--grid-navy-minor) 48%, transparent);
+  --console-glow: color-mix(in srgb, var(--mint) 16%, transparent);
+  --console-shadow: 0 22px 60px color-mix(in srgb, var(--ink) 52%, transparent);
+  --console-radius: 18px;
 }

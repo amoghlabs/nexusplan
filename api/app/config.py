@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     PLACES_MAX_CALLS: int = Field(default=30)
     
     # Organizer
-    ORGANIZER_NAME: str = Field(default="Neural Nexus Team")
+    ORGANIZER_NAME: str = Field(default="Campus Events Team")
     ORGANIZER_EMAIL: str = Field(default="organizer@example.org")
     DEMO_VENDOR_EMAIL: str = Field(default="vendor@example.org")
     ORGANIZER_KEY: str = Field(default="")

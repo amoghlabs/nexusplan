@@ -25,7 +25,7 @@ export function PlanBoard({
     <PaperCard
       tint="paper"
       tapes={[{ position: "top-right", color: "yellow", rotate: 5 }]}
-      className="flex flex-col justify-between"
+      className="cc-planboard flex flex-col justify-between"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-ink pb-3 mb-4">
         <Tag variant="ink">PLAN BOARD</Tag>
@@ -36,7 +36,7 @@ export function PlanBoard({
 
       <div className="space-y-4">
         {/* Row 1: Catering Quantity */}
-        <div className="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-sm bg-tint-butter/60 border-2 border-ink">
+        <div className="cc-plan-row cc-plan-food flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-sm bg-tint-butter/60 border-2 border-ink">
           <span className="font-mono font-bold text-[0.875rem] uppercase text-ink">
             Catering Order
           </span>
@@ -56,7 +56,7 @@ export function PlanBoard({
         </div>
 
         {/* Row 2: Food Budget */}
-        <div className="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-sm bg-tint-sky/55 border-2 border-ink">
+        <div className="cc-plan-row cc-plan-budget flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-sm bg-tint-sky/55 border-2 border-ink">
           <span className="font-mono font-bold text-[0.875rem] uppercase text-ink">
             Food Budget
           </span>
@@ -80,7 +80,7 @@ export function PlanBoard({
         <HandRule className="my-1" />
 
         {/* Row 3: Computed Savings Slam Stamp */}
-        <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-sm bg-tint-mint border-2 border-ink">
+        <div className="cc-plan-savings flex flex-wrap items-center justify-between gap-3 p-4 rounded-sm bg-tint-mint border-2 border-ink">
           <div>
             <div className="font-mono font-bold text-[0.875rem] uppercase text-ink">
               Computed Savings

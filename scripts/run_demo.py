@@ -33,7 +33,7 @@ async def run_demo_async():
         sheets = SheetsSandboxAdapter(data_path=temp_path)
         gmail = GmailSandboxAdapter()
         places = PlacesSandboxAdapter()
-        llm = GroqLLMAdapter()
+        llm = GroqLLMAdapter(api_key="")
 
         loop = AgentLoop(
             sheets_adapter=sheets,
@@ -96,6 +96,8 @@ async def run_demo_async():
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     asyncio.run(run_demo_async())
 
 

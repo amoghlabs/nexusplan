@@ -41,7 +41,7 @@ def fallback_reason(inputs: PolicyInputs, organizer_name: str, caterer_email: st
                 type="draft_vendor_email",
                 params={
                     "to": caterer_email,
-                    "subject": "Update: Neural Nexus Meet-Up Catering Quantity",
+                    "subject": "Update: Campus Meet-Up Catering Quantity",
                     "body": (
                         f"Dear Caterer,\n\n"
                         f"We are adjusting our catering order from {inputs.current_qty} to {eval_res.target_qty} meals "

@@ -37,21 +37,21 @@ export function KpiRow({
 
   return (
     <section
-      className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 pt-2"
+      className="cc-kpis grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 pt-2"
       aria-label="Key Event Metrics"
     >
       {/* Ticket 1: Observe (Mint) */}
       <PaperCard
         tint="paper"
         tapes={[{ position: "top-center", color: "yellow" }]}
-        className="flex flex-col justify-between"
+        className="cc-kpi cc-kpi-observe flex flex-col justify-between"
       >
         <div className="mb-3">
           <Tag variant="mint">01 · Confirmed RSVPs</Tag>
         </div>
         <div>
           <ProvenanceTooltip fieldKey="confirmed_rsvps">
-            <div className="font-display text-4xl text-ink tabular-nums">
+            <div className="cc-kpi-value font-display text-4xl text-ink tabular-nums">
               {confirmedRsvps}{" "}
               <span className="font-sans text-[1rem] text-ink-2 font-bold">
                 / {plannedHeadcount} planned
@@ -69,14 +69,14 @@ export function KpiRow({
       <PaperCard
         tint="paper"
         tapes={[{ position: "top-center", color: "pink" }]}
-        className="flex flex-col justify-between"
+        className="cc-kpi cc-kpi-reason flex flex-col justify-between"
       >
         <div className="mb-3">
           <Tag variant="sun">02 · Catering Qty</Tag>
         </div>
         <div>
           <ProvenanceTooltip fieldKey="catering_qty">
-            <div className="font-display text-4xl text-ink tabular-nums flex items-baseline gap-2">
+            <div className="cc-kpi-value font-display text-4xl text-ink tabular-nums flex items-baseline gap-2">
               {qtyRevised && (
                 <span className="text-2xl line-through decoration-tomato decoration-[3px] text-ink-2">
                   {plannedHeadcount}
@@ -97,14 +97,14 @@ export function KpiRow({
       <PaperCard
         tint="paper"
         tapes={[{ position: "top-center", color: "blue" }]}
-        className="flex flex-col justify-between"
+        className="cc-kpi cc-kpi-act flex flex-col justify-between"
       >
         <div className="mb-3">
           <Tag variant="pink">03 · Food Budget</Tag>
         </div>
         <div>
           <ProvenanceTooltip fieldKey="food_budget">
-            <div className="font-display text-3xl sm:text-4xl text-ink tabular-nums flex flex-wrap items-baseline gap-2">
+            <div className="cc-kpi-value font-display text-3xl sm:text-4xl text-ink tabular-nums flex flex-wrap items-baseline gap-2">
               {budgetRevised && (
                 <span className="text-xl line-through decoration-tomato decoration-[3px] text-ink-2">
                   {formatINR(foodBudgetCeiling)}
@@ -123,14 +123,14 @@ export function KpiRow({
       <PaperCard
         tint="paper"
         tapes={[{ position: "top-center", color: "yellow" }]}
-        className="flex flex-col justify-between"
+        className="cc-kpi cc-kpi-verify flex flex-col justify-between"
       >
         <div className="mb-3">
           <Tag variant="sky">04 · Venue Fit</Tag>
         </div>
         <div>
           <ProvenanceTooltip fieldKey="venue_capacity">
-            <div className="font-display text-4xl text-ink tabular-nums">{utilisation}%</div>
+            <div className="cc-kpi-value font-display text-4xl text-ink tabular-nums">{utilisation}%</div>
           </ProvenanceTooltip>
           <p className="font-sans font-bold text-[1rem] text-ink-2 mt-2">
             {venueName} (Cap: {venueCapacity})

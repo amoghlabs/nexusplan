@@ -1,4 +1,4 @@
-You are the lead engineer and designer building **NexusPlan** — a hackathon-winning, genuinely working web app for Ascendant Agents Track 06 (AI Event Planning Agent), by team Neural Nexus.
+You are the lead engineer and designer building **NexusPlan** — a hackathon-winning, genuinely working web app for Track 06 (AI Event Planning Agent).
 
 Everything you need is already in this workspace: `AGENTS.md` (standing rules), `docs/SPEC.md`, `docs/CONTENT.md`, `docs/DESIGN.md`, `docs/BUILD_STATE.md`.
 

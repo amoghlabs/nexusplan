@@ -145,11 +145,11 @@ export default function CommandCenterPage() {
   const vendors = snapshot?.vendors || [];
 
   return (
-    <div className="min-h-screen bg-paper py-6 px-4 md:px-8 max-w-7xl mx-auto flex flex-col gap-6 relative">
+    <div className="command-center min-h-screen bg-paper py-6 px-4 md:px-8 max-w-7xl mx-auto flex flex-col gap-6 relative">
       {/* Honest Sandbox Banner + Offline Recorded Fallback */}
       <div className="flex flex-col gap-2">
         <PaperCard tint="butter" padding="sm">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="cc-banner-content flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 font-sans text-[1rem] font-bold text-ink">
               <Tag variant="sun">SANDBOX DEMO</Tag>
               <span>Sandbox demo: emails are drafted, never sent.</span>
@@ -164,7 +164,7 @@ export default function CommandCenterPage() {
           <div
             role="status"
             aria-live="polite"
-            className="p-3.5 rounded-card bg-paper border-2 border-ink shadow-[3px_3px_0_var(--ink)] text-ink text-[1rem] font-sans flex flex-wrap items-center justify-between gap-2"
+            className="cc-offline-banner p-3.5 rounded-card bg-paper border-2 border-ink shadow-[3px_3px_0_var(--ink)] text-ink text-[1rem] font-sans flex flex-wrap items-center justify-between gap-2"
           >
             <span className="font-bold inline-flex items-center gap-2">
               <AlertIcon size={18} className="shrink-0" />
@@ -177,7 +177,7 @@ export default function CommandCenterPage() {
         {actionError && (
           <div
             role="alert"
-            className="p-3.5 rounded-card bg-tint-butter border-2 border-ink font-sans text-[1rem] font-bold text-ink"
+            className="cc-action-error p-3.5 rounded-card bg-tint-butter border-2 border-ink font-sans text-[1rem] font-bold text-ink"
           >
             {actionError}
           </div>
@@ -195,7 +195,7 @@ export default function CommandCenterPage() {
       />
 
       {/* One-line Step Legend */}
-      <PaperCard tint="paper" padding="sm">
+      <PaperCard tint="paper" padding="sm" className="cc-step-legend">
         <div className="flex flex-wrap items-center gap-3 font-sans text-[1rem] text-ink">
           <Tag variant="ink">STEP LEGEND</Tag>
           <Chip tone="observe">Observe = read state</Chip>

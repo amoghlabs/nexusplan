@@ -15,7 +15,7 @@ BASE = dict(
     change_cutoff_hours=24,
 )
 
-ORGANIZER = "Neural Nexus Team"
+ORGANIZER = "Campus Events Team"
 CATERER = "vendor@example.org"
 
 

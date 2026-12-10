@@ -24,7 +24,7 @@ def _fresh_sheets() -> SheetsSandboxAdapter:
 def test_sheets_read_all_returns_seed():
     adapter = _fresh_sheets()
     state = adapter.read_all()
-    assert state["event"]["name"] == "Neural Nexus Meet-Up"
+    assert state["event"]["name"] == "Campus Meet-Up"
     assert len(state["rsvps"]) == 88  # baseline seed
     assert len(state["vendors"]) == 3
     assert len(state["budget"]) == 3

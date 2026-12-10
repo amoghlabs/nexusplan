@@ -20,7 +20,7 @@ def test_event_endpoint():
     assert "rsvps" in data
     assert "budget" in data
     assert "vendors" in data
-    assert data["event"]["name"] == "Neural Nexus Meet-Up"
+    assert data["event"]["name"] == "Campus Meet-Up"
 
 
 def test_audit_endpoint():

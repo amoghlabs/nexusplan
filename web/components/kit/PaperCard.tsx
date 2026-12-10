@@ -64,7 +64,7 @@ export function PaperCard({
   return (
     <div
       style={{ ...TILT_STYLE[tilt], ...style }}
-      className={`relative border-2 border-ink rounded-card ${TINT_CLASSES[tint]} ${SHADOW_CLASSES[shadow]} ${PADDING_CLASSES[padding]} ${
+      className={`paper-card relative border-2 border-ink rounded-card ${TINT_CLASSES[tint]} ${SHADOW_CLASSES[shadow]} ${PADDING_CLASSES[padding]} ${
         hasTape ? "tape-card" : ""
       } ${className}`}
       {...rest}

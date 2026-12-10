@@ -80,7 +80,7 @@ async def record_run_async():
                 "status": "ok",
                 "data_mode": "sandbox",
                 "mail_mode": "draft",
-                "model": "rules-engine",
+                "model": llm.active_model(),
                 "integrations": {
                     "sheets": "sandbox",
                     "gmail": "sandbox",
@@ -112,6 +112,8 @@ async def record_run_async():
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     asyncio.run(record_run_async())
 
 

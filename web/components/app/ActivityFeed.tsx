@@ -45,7 +45,7 @@ export function ActivityFeed({ events }: ActivityFeedProps) {
   };
 
   return (
-    <PaperCard tint="paper" className="flex flex-col h-[420px]">
+    <PaperCard tint="paper" className="cc-activity-feed flex flex-col h-[420px]">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-ink pb-3 mb-4">
         <Tag variant="ink">ACTIVITY FEED</Tag>
         <span className="font-mono font-bold text-[0.875rem] text-ink-2">
@@ -74,7 +74,7 @@ export function ActivityFeed({ events }: ActivityFeedProps) {
             return (
               <div
                 key={evt.id}
-                className="p-3 rounded-sm bg-paper border-2 border-ink shadow-[2px_2px_0_var(--ink)] hover:bg-tint-butter/40 transition-colors cursor-pointer"
+                className="cc-feed-row p-3 rounded-sm bg-paper border-2 border-ink shadow-[2px_2px_0_var(--ink)] hover:bg-tint-butter/40 transition-colors cursor-pointer"
                 onClick={() => setExpandedId(isExpanded ? null : evt.id)}
                 role="button"
                 tabIndex={0}

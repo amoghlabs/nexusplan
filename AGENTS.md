@@ -1,6 +1,6 @@
 # NexusPlan — standing rules (always on)
 
-Project: **NexusPlan by Neural Nexus** — Ascendant Agents, Track 06 (AI Event Planning Agent).
+Project: **NexusPlan** — Track 06 (AI Event Planning Agent).
 Goal: a hackathon-winning, genuinely WORKING website + agent, built from the team's deck.
 Source-of-truth docs (read only what the current phase needs):
 - `docs/BUILD_STATE.md` — progress, decisions, next steps. **Read this first, every session.**

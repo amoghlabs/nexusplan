@@ -15,7 +15,7 @@ The visual reference is our finished presentation (hand-made notebook look: grap
 - Routes, API calls, SSE wiring, `data-testid`s, aria-labels, keyboard shortcuts (`⌘K`, `S`, `?judge=1`).
 - All existing tests must still pass (88 backend, 15 web). Typecheck, lint and `next build` stay at exit 0.
 
-**Credits / branding:** product name **NexusPlan**. Credit line: "Amogh Mani Tripathi · Arnav Mukharji". Badges: "Track 06 — AI Event Planning Agent" and "Theme: Open Innovation". Remove every occurrence of "Neural Nexus" and "Ascendant Agents" from UI copy, metadata, OG image, README (grep for both).
+**Credits / branding:** product name **NexusPlan**. Credit line: "Amogh Mani Tripathi · Arnav Mukharji". Badges: "Track 06 — AI Event Planning Agent" and "Theme: Open Innovation". Keep alternate team and program labels out of UI copy, metadata, OG image, and README.
 
 ---
 
@@ -166,5 +166,5 @@ Plain, specific, a little wry. Short sentences. Real numbers instead of adjectiv
 - [ ] Hand-drawn pieces look intentional and aligned, never broken or misaligned.
 - [ ] AA contrast, visible focus, keyboard-usable, reduced-motion respected.
 - [ ] 88 backend + all web tests pass, typecheck/lint clean, `next build` exit 0.
-- [ ] No "Neural Nexus" or "Ascendant Agents" anywhere; credits and badges present.
+- [ ] No alternate team or program label remains; credits and badges present.
 - [ ] `BUILD_STATE.md` updated with R0–R5 status.

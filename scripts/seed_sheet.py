@@ -19,7 +19,7 @@ from app.config import settings
 TABS_SCHEMA = {
     "Event": [
         ["key", "value"],
-        ["name", "Neural Nexus Meet-Up"],
+        ["name", "Campus Meet-Up"],
         ["event_start", "2026-11-17T10:00:00+05:30"],
         ["venue_name", "Hall A"],
         ["venue_capacity", "200"],

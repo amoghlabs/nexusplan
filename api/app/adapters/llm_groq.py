@@ -17,8 +17,8 @@ class GroqLLMAdapter(LLMPort):
     Reference: docs/SPEC.md §7.2
     """
 
-    def __init__(self, api_key: str = "", model_priority: Optional[List[str]] = None):
-        self.api_key = api_key or settings.GROQ_API_KEY
+    def __init__(self, api_key: Optional[str] = None, model_priority: Optional[List[str]] = None):
+        self.api_key = settings.GROQ_API_KEY if api_key is None else api_key
         self.model_priority = model_priority or settings.model_priority_list
         self._current_model = self.model_priority[0] if (self.api_key and self.model_priority) else "fallback-rules"
         self._discovered = False

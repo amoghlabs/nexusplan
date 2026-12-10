@@ -4,6 +4,8 @@ NexusPlan deploys cleanly as a split stack (**Vercel** for `web/` + **Render or 
 
 > **Important Public Safety Default:** Public deployments run in **sandbox mode** (`DATA_MODE=sandbox`, `SEND_MODE=draft`, `ENABLE_LIVE_GMAIL=false`). No credentials are required, and Gmail sending stays disabled unless both `SEND_MODE=send` and `ENABLE_LIVE_GMAIL=true` are set alongside valid OAuth tokens.
 
+The complete demo needs **no API keys or paid services**. Groq, Google Sheets, Gmail, and Places are optional live integrations. With their keys omitted, the app uses the deterministic rules engine, local sample data, captured email drafts, and sample venue results.
+
 ---
 
 ## 1. Deploy Backend (`api/`) to Render (Recommended Free Tier)
@@ -14,15 +16,12 @@ NexusPlan deploys cleanly as a split stack (**Vercel** for `web/` + **Render or 
    - `DATA_MODE=sandbox`
    - `SEND_MODE=draft`
    - `ENABLE_LIVE_GMAIL=false`
-   - `CORS_ORIGINS=https://your-app.vercel.app` (exact Vercel frontend origin, comma-separated if multiple)
-   - `GROQ_API_KEY=` *(optional; if omitted or out of quota, the agent automatically uses deterministic `rules_fallback`)*
-   - `ORGANIZER_KEY=` *(recommended random string if exposing `/sim/*` or `/loop/run` publicly)*
 4. Verify deployment health at `https://<your-render-service>.onrender.com/health`.
 
 ### Railway Alternative
 1. Create a new Railway service pointing to root directory `api/`.
 2. Railway automatically detects [`api/Dockerfile`](../api/Dockerfile), exposing `$PORT` and running `uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}`.
-3. Set the same environment variables listed above (see [`api/.env.example`](../api/.env.example)).
+3. Set `DATA_MODE=sandbox`, `SEND_MODE=draft`, and `ENABLE_LIVE_GMAIL=false`; no credentials are required (see [`api/.env.example`](../api/.env.example)).
 
 ---
 
@@ -33,8 +32,9 @@ NexusPlan deploys cleanly as a split stack (**Vercel** for `web/` + **Render or 
 3. Add Environment Variables (see [`web/.env.example`](../web/.env.example)):
    - `NEXT_PUBLIC_API_URL=https://<your-render-service>.onrender.com`
    - `NEXT_PUBLIC_APP_URL=https://<your-project>.vercel.app`
+   Requests from the browser use same-origin `/api/*` URLs. Next.js rewrites them to `NEXT_PUBLIC_API_URL`; set the variable before the build and redeploy whenever the API host changes.
 4. Deploy and open:
-   - `/` (landing notebook)
+   - `/` (landing page)
    - `/app` (Command Center; automatically falls back to `recorded-run.json` if the backend is sleeping or offline)
    - `/audit` (client-side SHA-256 chain verifier)
 

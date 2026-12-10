@@ -52,7 +52,7 @@ class AgentLoop:
 
         initial_qty = 150
         reasoner_used = "rules_fallback"
-        model_used = "rules-engine"
+        model_used = self.llm.active_model()
 
         for iteration in range(1, 4):  # max 3 iterations per SPEC §5
             # --- 1. OBSERVE ---

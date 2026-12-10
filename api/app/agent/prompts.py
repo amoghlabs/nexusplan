@@ -109,7 +109,7 @@ def build_user_prompt(context: Dict[str, Any]) -> str:
             "log_note",
         ],
         "organizer": {
-            "name": str(context.get("organizer_name", "Neural Nexus Team")),
+            "name": str(context.get("organizer_name", "Campus Events Team")),
             "email": str(context.get("organizer_email", "organizer@example.org")),
         },
         "caterer": {

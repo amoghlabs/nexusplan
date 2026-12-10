@@ -26,7 +26,7 @@ const PHASES = [
 
 export function LoopDial({ currentPhase, phaseTimings, status }: LoopDialProps) {
   return (
-    <PaperCard tint="paper" padding="md" className="flex flex-col items-center">
+    <PaperCard tint="paper" padding="md" className="cc-loop-panel flex flex-col items-center">
       <div className="w-full flex flex-wrap items-center justify-between gap-2 border-b-2 border-ink pb-3 mb-5">
         <Tag variant="ink">AGENT CLOSED LOOP</Tag>
         <Tag variant={status === "done" ? "mint" : status === "failed" ? "tomato" : "sun"}>
@@ -35,7 +35,7 @@ export function LoopDial({ currentPhase, phaseTimings, status }: LoopDialProps) 
       </div>
 
       {/* Hand-drawn Orbit Dial */}
-      <div className="relative w-72 h-72 flex items-center justify-center my-3">
+      <div className="cc-orbit-visual relative w-72 h-72 flex items-center justify-center my-3">
         <svg viewBox="0 0 288 288" className="w-full h-full" aria-hidden="true">
           <circle
             cx="144"
@@ -57,7 +57,7 @@ export function LoopDial({ currentPhase, phaseTimings, status }: LoopDialProps) 
         </svg>
 
         {/* Center Core */}
-        <div className="absolute w-20 h-20 rounded-full bg-sun border-2 border-ink shadow-[3px_3px_0_var(--ink)] flex flex-col items-center justify-center text-center z-10">
+        <div className="cc-orbit-core absolute w-20 h-20 rounded-full bg-sun border-2 border-ink shadow-[3px_3px_0_var(--ink)] flex flex-col items-center justify-center text-center z-10">
           <span className="font-mono font-bold text-[0.875rem] leading-none text-ink">
             LOOP
           </span>
@@ -79,7 +79,7 @@ export function LoopDial({ currentPhase, phaseTimings, status }: LoopDialProps) 
           return (
             <div
               key={phase.id}
-              className={`absolute ${positions[idx]} flex flex-col items-center gap-1 z-20`}
+              className={`cc-orbit-node cc-orbit-${phase.id} absolute ${positions[idx]} flex flex-col items-center gap-1 z-20`}
             >
               <div
                 className={`w-11 h-11 rounded-full border-2 border-ink flex items-center justify-center transition-transform ${phase.bg} ${
@@ -90,7 +90,7 @@ export function LoopDial({ currentPhase, phaseTimings, status }: LoopDialProps) 
               >
                 <Icon size={18} className="text-ink" />
               </div>
-              <span className="bg-paper border border-ink px-1.5 py-0.5 rounded-sm font-mono font-bold text-[0.875rem] leading-none text-ink">
+              <span className="cc-orbit-label bg-paper border border-ink px-1.5 py-0.5 rounded-sm font-mono font-bold text-[0.875rem] leading-none text-ink">
                 {phase.label}
               </span>
               {timing !== undefined && (
