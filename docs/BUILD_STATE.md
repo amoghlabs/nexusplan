@@ -39,14 +39,14 @@ Last updated: 2026-12-11 · Current phase: **UI Redesign R3 complete; R4 next**
 
 ## Half-done / known issues
 - R3 is implemented and verified locally; R4–R5 remain as the next redesign phases.
-- The current public Vercel `/app` still has no reachable API. Deploy `render.yaml`, then set Vercel's `NEXT_PUBLIC_API_URL` to the Render service origin and rebuild.
+- Production is live at https://nexusplan-two.vercel.app/app with the Free Render API at https://nexusplan-api.onrender.com. The API auto-deploys public GitHub `main`; the Vercel frontend used a direct source upload to the existing project with root `web/`.
 - Verification for this checkpoint: 94 API tests, 15 web tests, lint, typecheck, production build, local API/proxy replay and health checks, and the computed headless demo passed. One Starlette/httpx deprecation warning remains in the API test dependency stack.
-- The user has now authorized deployment of this reviewed change set; commit/push and hosted deployment are the remaining external steps.
+- Deployment verification: public pages and API health returned HTTP 200. A replay through Vercel verified 96 RSVPs, 150 → 105 meals, ₹45,000 → ₹31,500, ₹13,500 saved, a valid audit chain, streamed completion events, and captured drafts. The frontend moved to Next.js 16.5.1 and React 19.3.1 for current security support. This checkpoint includes the approved frontend source used for the production deployment.
 
 ## Next session starts with…
-1. Finish deployment after Render and Vercel account access is available; deploy the API before the frontend.
-2. Verify the deployed `/health`, `/api/health`, and `/app` demo in sandbox/draft mode.
-3. Start R4 other routes only after this deployment pass is complete.
+1. Start R4 with the remaining routes and metadata.
+2. Verify R4 at the required viewport widths.
+3. Keep the public API in sandbox/draft mode and Groq optional.
 
 ## UI Redesign R0–R5
 Last updated: 2026-12-11 · Current redesign phase: **R3 complete (R4 next)**
@@ -80,12 +80,12 @@ Last updated: 2026-12-11 · Current redesign phase: **R3 complete (R4 next)**
 - The demo runs with no API keys: local sample state, deterministic rules fallback, captured email drafts, and sample Places results. Optional live integrations remain opt-in; live Gmail stays disabled by default.
 - Aligned sample event and organizer copy to `Campus Meet-Up` and `Campus Events Team`, and regenerated the recorded offline run. Fixed Windows UTF-8 output in the headless demo scripts. The headless scripts explicitly disable external LLM keys so they stay deterministic and do not consume a provider quota.
 - Remaining redesign phases: R4 other routes; R5 polish and QA.
-- The current Vercel `/app` still reports the backend offline. No live API was reachable during this pass; deploy the provided Render blueprint and set Vercel's `NEXT_PUBLIC_API_URL` to that service URL to connect it.
+- The public Vercel Command Center is connected to the Render FastAPI service. Render Free may sleep and discard sandbox state after inactivity.
 
 ### Next session starts with…
-1. Finish the hosted deployment: publish the Render API, configure Vercel's `web/` root and production environment variables, then redeploy.
-2. Verify the public demo and confirm sandbox/draft safety labels; leave Groq optional.
-3. Continue with R4 other routes, then R5 motion, accessibility, and visual QA.
+1. Use the approved frontend release on public `main` as the R4 baseline.
+2. Continue with R4 other routes.
+3. Leave R5 motion, accessibility, and visual QA for its own phase.
 
 ## UI, Usability & Deployment Pass (Phases 0–5)
 Last updated: 2026-12-07 · Current phase: **ALL PHASES 0–5 COMPLETE (DEPLOYMENT READY)**

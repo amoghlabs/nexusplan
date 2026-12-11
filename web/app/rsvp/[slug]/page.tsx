@@ -6,12 +6,13 @@ import { Button, HandRule, PaperCard, Stamp, Tag } from "@/components/kit";
 import { getApiBaseUrl } from "@/lib/env";
 
 interface PageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export default function PublicRsvpPage({ params }: PageProps) {
+  const { slug } = React.use(params);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [guests, setGuests] = useState(1);
@@ -66,7 +67,7 @@ export default function PublicRsvpPage({ params }: PageProps) {
             Plan
           </span>
         </Link>
-        <Tag variant="paper">RSVP INVITATION · {params.slug.toUpperCase()}</Tag>
+        <Tag variant="paper">RSVP INVITATION · {slug.toUpperCase()}</Tag>
       </header>
 
       <div className="max-w-lg mx-auto w-full my-auto">

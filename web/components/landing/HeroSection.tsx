@@ -37,18 +37,20 @@ export function HeroSection() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setVisibleLines(PREVIEW_LINES.length);
       return;
     }
 
     let step = 1;
-    setVisibleLines(1);
+    const firstFrame = window.requestAnimationFrame(() => setVisibleLines(1));
     const id = window.setInterval(() => {
       step = step >= PREVIEW_LINES.length + 1 ? 1 : step + 1;
       setVisibleLines(Math.min(step, PREVIEW_LINES.length));
     }, 1150);
 
-    return () => window.clearInterval(id);
+    return () => {
+      window.cancelAnimationFrame(firstFrame);
+      window.clearInterval(id);
+    };
   }, []);
 
   return (

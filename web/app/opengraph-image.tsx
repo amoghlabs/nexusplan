@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
 export const alt = "NexusPlan — Plan the event. Then let the plan change.";
 export const size = {
   width: 1200,

@@ -50,7 +50,8 @@ export default function CommandCenterPage() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get("judge") === "1") {
-      setIsJudgeOpen(true);
+      const frame = window.requestAnimationFrame(() => setIsJudgeOpen(true));
+      return () => window.cancelAnimationFrame(frame);
     }
   }, []);
 
@@ -294,12 +295,11 @@ export default function CommandCenterPage() {
       />
 
       {/* ⌘K Command Palette */}
-      <CommandPalette
-        isOpen={isCommandPaletteOpen}
+      {isCommandPaletteOpen && <CommandPalette
         onClose={() => setIsCommandPaletteOpen(false)}
         onToggleJudge={() => setIsJudgeOpen((prev) => !prev)}
         isSandbox={isSandbox}
-      />
+      />}
     </div>
   );
 }

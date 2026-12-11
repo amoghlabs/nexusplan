@@ -53,7 +53,6 @@ export function ImpactSection() {
       typeof window === "undefined" ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
-      setCounts(STAT_STICKIES.map((s) => s.target));
       return;
     }
 

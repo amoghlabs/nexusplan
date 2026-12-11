@@ -6,7 +6,6 @@ import { simReplay2pm, simCloseWindow, simReset } from "@/lib/api";
 import { Button, PaperCard, Tag } from "@/components/kit";
 
 interface CommandPaletteProps {
-  isOpen: boolean;
   onClose: () => void;
   onToggleJudge: () => void;
   isSandbox: boolean;
@@ -14,7 +13,7 @@ interface CommandPaletteProps {
 
 type PaletteAction = () => void | Promise<unknown>;
 
-export function CommandPalette({ isOpen, onClose, onToggleJudge, isSandbox }: CommandPaletteProps) {
+export function CommandPalette({ onClose, onToggleJudge, isSandbox }: CommandPaletteProps) {
   const router = useRouter();
   const [search, setSearch] = useState("");
   const [isRunning, setIsRunning] = useState(false);
@@ -22,20 +21,13 @@ export function CommandPalette({ isOpen, onClose, onToggleJudge, isSandbox }: Co
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isOpen) {
+      if (e.key === "Escape") {
         onClose();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onClose]);
-
-  useEffect(() => {
-    if (isOpen) {
-      setSearch("");
-      setErrorMessage(null);
-    }
-  }, [isOpen]);
+  }, [onClose]);
 
   const runAction = async (action: PaletteAction) => {
     try {
@@ -49,8 +41,6 @@ export function CommandPalette({ isOpen, onClose, onToggleJudge, isSandbox }: Co
       setIsRunning(false);
     }
   };
-
-  if (!isOpen) return null;
 
   const sandboxActions = [
     {
