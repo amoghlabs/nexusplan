@@ -1,6 +1,6 @@
 # BUILD_STATE.md — read me first, update me last
 
-Last updated: 2026-12-11 · Current phase: **UI Redesign R2 complete; R3 next**
+Last updated: 2026-12-11 · Current phase: **UI Redesign R3 complete; R4 next**
 
 ## Phases
 - [x] P0 Scaffold — repo, tooling, tokens, fonts, env template, ports + sandbox stubs
@@ -14,7 +14,7 @@ Last updated: 2026-12-11 · Current phase: **UI Redesign R2 complete; R3 next**
 
 ## Decisions (record every default you chose instead of asking)
 - Git repository initialized at `NexusPlan_Antigravity_Kit/nexusplan` matching the root layout in `docs/SPEC.md` §2.
-- Source deck reviewed from `C:\Users\amogh\Desktop\PPT hackathon's\NexusPlan.pptx`; kept NexusPlan, Track 06, Open Innovation, and the `150 → 105` demo figures, while honoring the user's instruction to omit the alternate team label from active copy.
+- Source deck reviewed; kept NexusPlan, Track 06, Open Innovation, and the `150 → 105` demo figures, while honoring the user's instruction to omit the alternate team label from active copy.
 - Node.js LTS v26 installed; TypeScript policy tests run via Node's native type runner (`node --experimental-strip-types --test`) to ensure 100% portability without binary `.node` compilation restrictions.
 - Design tokens defined in `web/styles/tokens.css` and fully mirrored in `web/tailwind.config.ts`.
 - Fonts configured in `web/app/layout.tsx` via `next/font/google`: Bricolage Grotesque (700/800), Instrument Sans (400/500/600), JetBrains Mono (400/500).
@@ -38,23 +38,24 @@ Last updated: 2026-12-11 · Current phase: **UI Redesign R2 complete; R3 next**
 - Live Google Sheets, Gmail, and Places require their own credentials and may have provider charges. Gmail sending remains disabled by default.
 
 ## Half-done / known issues
-- R2 is complete; R3–R5 remain as the next redesign phases.
-- The current Vercel `/app` still has no reachable API. Deploy `render.yaml`, then set Vercel's `NEXT_PUBLIC_API_URL` to the Render service origin and rebuild.
-- Verification for this checkpoint: 89 API tests, 15 web tests, lint, typecheck, production build, responsive review at 390/768/1440 px, and the computed headless demo passed.
+- R3 is implemented and verified locally; R4–R5 remain as the next redesign phases.
+- The current public Vercel `/app` still has no reachable API. Deploy `render.yaml`, then set Vercel's `NEXT_PUBLIC_API_URL` to the Render service origin and rebuild.
+- Verification for this checkpoint: 94 API tests, 15 web tests, lint, typecheck, production build, local API/proxy replay and health checks, and the computed headless demo passed. One Starlette/httpx deprecation warning remains in the API test dependency stack.
+- The user has now authorized deployment of this reviewed change set; commit/push and hosted deployment are the remaining external steps.
 
 ## Next session starts with…
-1. Complete R3: restyle the Inspector, Vendors, Outbox, SimDock, Judge Mode, and command palette.
-2. Continue R4 and R5 for the other routes and remaining visual/accessibility QA.
-3. Deploy the no-key sandbox API and configure Vercel's `NEXT_PUBLIC_API_URL`.
+1. Finish deployment after Render and Vercel account access is available; deploy the API before the frontend.
+2. Verify the deployed `/health`, `/api/health`, and `/app` demo in sandbox/draft mode.
+3. Start R4 other routes only after this deployment pass is complete.
 
 ## UI Redesign R0–R5
-Last updated: 2026-12-11 · Current redesign phase: **R3 next (R2 complete)**
+Last updated: 2026-12-11 · Current redesign phase: **R3 complete (R4 next)**
 
 ### Redesign Phases
 - [x] R0 Kit — tokens, fonts, graph-paper backgrounds, `Doodle`, PaperCard, Button, Tag, Chip, Stamp, Tape, Marker, Note, HandRule, 12 custom icons, temporary `/dev/kit` page, removed `lucide-react` usages
 - [x] R1 Landing — 8 deck-tinted sections, interactive demo slider, scroll-draw animations, responsive down to 360px
 - [x] R2 Command Center core — top bar, KPIs, Orbit, PlanBoard, Activity feed
-- [ ] R3 Command Center rest — Inspector, Vendors, Outbox, SimDock + ghost preview, Judge Mode, ⌘K, offline banner
+- [x] R3 Command Center rest — truthful Inspector state, mode-aware Vendors/Outbox, RSVP ghost preview and scenario action, Judge Mode sandbox walkthrough, sandbox-only command palette actions, precise offline/error copy, and mobile/tablet SimDock flow layout
 - [ ] R4 Other pages — `/audit`, `/rsvp/[slug]`, `/app/setup`, OG image, favicon, 404/empty/error states
 - [ ] R5 Polish and QA — motion pass, reduced-motion, contrast audit, keyboard walk-through, Lighthouse, branding/slop grep, README screenshots, delete `/dev/kit`
 
@@ -74,16 +75,17 @@ Last updated: 2026-12-11 · Current redesign phase: **R3 next (R2 complete)**
 - Replaced the deck's alternate team/program branding on landing & `web/content/team.ts` with `"NexusPlan"`, `"Amogh Mani Tripathi · Arnav Mukharji"`, `"Track 06 — AI Event Planning Agent"`, and `"Theme: Open Innovation"`.
 
 ### UI Redesign Half-done / known issues
-- R2 complete: the Command Center now uses the existing palette on a dark orbital console; the same-origin `/api/*` proxy routes to FastAPI when `NEXT_PUBLIC_API_URL` is configured. Docker Compose targets its API service by name. At 390, 768, and 1440 px the layout is readable, with no horizontal overflow at 390 px or browser console errors.
+- R3 complete: the Command Center now avoids invented pre-run results, uses PII-safe public state and activity payloads, labels sample data and sandbox drafts accurately, and supports agent-computed RSVP scenarios. The responsive SimDock returns to page flow at tablet and phone widths. Development `/api/*` requests default to `127.0.0.1:8000`; production still uses `NEXT_PUBLIC_API_URL`.
+- Verified locally with 94 API tests, 15 web tests, lint, typecheck, production build, `/health`, replay through the same-origin `/api` proxy, the headless demo, and visual review. Browser is open at `http://localhost:3000/app`.
 - The demo runs with no API keys: local sample state, deterministic rules fallback, captured email drafts, and sample Places results. Optional live integrations remain opt-in; live Gmail stays disabled by default.
 - Aligned sample event and organizer copy to `Campus Meet-Up` and `Campus Events Team`, and regenerated the recorded offline run. Fixed Windows UTF-8 output in the headless demo scripts. The headless scripts explicitly disable external LLM keys so they stay deterministic and do not consume a provider quota.
-- Remaining redesign phases: R3 Command Center rest; R4 other routes; R5 polish and QA.
+- Remaining redesign phases: R4 other routes; R5 polish and QA.
 - The current Vercel `/app` still reports the backend offline. No live API was reachable during this pass; deploy the provided Render blueprint and set Vercel's `NEXT_PUBLIC_API_URL` to that service URL to connect it.
 
 ### Next session starts with…
-1. Complete R3: restyle the Inspector, Vendors, Outbox, SimDock, Judge Mode, and command palette.
-2. Continue with R4 and R5 for the other routes, reduced-motion, contrast, keyboard, and visual QA.
-3. Deploy the no-key sandbox API from `render.yaml` and point the Vercel build at its service URL.
+1. Finish the hosted deployment: publish the Render API, configure Vercel's `web/` root and production environment variables, then redeploy.
+2. Verify the public demo and confirm sandbox/draft safety labels; leave Groq optional.
+3. Continue with R4 other routes, then R5 motion, accessibility, and visual QA.
 
 ## UI, Usability & Deployment Pass (Phases 0–5)
 Last updated: 2026-12-07 · Current phase: **ALL PHASES 0–5 COMPLETE (DEPLOYMENT READY)**
@@ -97,3 +99,4 @@ Last updated: 2026-12-07 · Current phase: **ALL PHASES 0–5 COMPLETE (DEPLOYME
 
 ### Resume Instructions (Complete)
 All UI, usability, and deployment-readiness phases (0–5) are complete and verified.
+

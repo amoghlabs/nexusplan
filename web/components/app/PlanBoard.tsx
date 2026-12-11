@@ -1,6 +1,7 @@
 "use client";
 
 import { formatINR } from "@/lib/format";
+import { PolicyEvaluation } from "@/lib/policy";
 import { HandRule, Note, PaperCard, Stamp, Tag } from "@/components/kit";
 
 interface PlanBoardProps {
@@ -9,6 +10,8 @@ interface PlanBoardProps {
   initialBudget: number;
   currentBudget: number;
   eventStatus: string;
+  preview?: { confirmed: number; evaluation: PolicyEvaluation } | null;
+  isOffline?: boolean;
 }
 
 export function PlanBoard({
@@ -17,6 +20,8 @@ export function PlanBoard({
   initialBudget = 45000,
   currentBudget = 31500,
   eventStatus = "stable",
+  preview = null,
+  isOffline = false,
 }: PlanBoardProps) {
   const isChanged = currentQty !== initialQty;
   const savings = Math.max(0, initialBudget - currentBudget);
@@ -33,6 +38,27 @@ export function PlanBoard({
           {isChanged ? "CHANGED" : eventStatus.toUpperCase()}
         </Stamp>
       </div>
+
+      {preview && (
+        <div className="mb-4 rounded-sm border-2 border-dashed border-paper bg-violet p-3 text-paper" aria-live="polite">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <Tag variant="sun">GHOST PREVIEW · SAMPLE DATA</Tag>
+            {preview.evaluation.status === "conflict" && <Tag variant="tomato">ORGANIZER REVIEW</Tag>}
+          </div>
+          {preview.evaluation.status === "conflict" ? (
+            <p className="mt-2 font-sans text-[1rem] font-bold text-paper">
+              {preview.evaluation.conflict_reason}
+            </p>
+          ) : (
+            <p className="mt-2 font-sans text-[1rem] font-bold text-paper">
+              {preview.confirmed} confirmed → {preview.evaluation.target_qty} meals · {formatINR(preview.evaluation.food_budget)} food · {formatINR(preview.evaluation.savings)} projected savings
+            </p>
+          )}
+          <p className="mt-1 font-mono text-[0.8125rem] text-paper">
+            Calculated by the browser policy engine. The plan changes only after you let the agent act.
+          </p>
+        </div>
+      )}
 
       <div className="space-y-4">
         {/* Row 1: Catering Quantity */}
@@ -98,8 +124,11 @@ export function PlanBoard({
       </div>
 
       <p className="font-sans text-[1rem] text-ink-2 border-t-2 border-dashed border-ink-2/50 pt-3 mt-4">
-        Computed live by the policy engine from current RSVPs and vendor prices.
+        {isOffline
+          ? "Recorded sandbox sample run; the backend is offline."
+          : "Computed by the policy engine from the current RSVP and vendor state."}
       </p>
     </PaperCard>
   );
 }
+

@@ -294,6 +294,12 @@
 }
 
 @media (max-width: 68rem) {
+  .command-center .command-sim-dock {
+    position: static;
+    align-self: flex-end;
+    margin-top: 0.25rem;
+  }
+
   .command-center .cc-kpis {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -348,3 +354,4 @@
     transition: none;
   }
 }
+

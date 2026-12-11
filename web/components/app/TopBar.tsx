@@ -9,9 +9,6 @@ interface TopBarProps {
   health: HealthResponse | null;
   onOpenJudge: () => void;
   onOpenCommandPalette: () => void;
-  onRunDemo?: () => void;
-  isDemoRunning?: boolean;
-  sheetUrl?: string;
 }
 
 export function TopBar({
@@ -19,12 +16,15 @@ export function TopBar({
   health,
   onOpenJudge,
   onOpenCommandPalette,
-  onRunDemo,
-  isDemoRunning = false,
-  sheetUrl = "https://docs.google.com/spreadsheets/d/mock-sheet-id/edit",
 }: TopBarProps) {
-  const dataMode = health?.data_mode || "sandbox";
-  const mailMode = health?.mail_mode || "draft";
+  const dataMode = health?.data_mode;
+  const mailMode = health?.mail_mode;
+  const gmailStatus = health?.integrations.gmail;
+  const mailLabel = !health
+    ? "CHECKING"
+    : mailMode === "send"
+      ? gmailStatus === "live" ? "LIVE SEND" : "SEND CONFIGURED · UNAVAILABLE"
+      : dataMode === "sandbox" ? "SANDBOX · NEVER SENT" : "DRAFT ONLY";
   const activeModel = health?.model || "checking";
   const displayTitle = eventName || "Campus Meet-Up";
 
@@ -49,20 +49,14 @@ export function TopBar({
 
       <div className="flex flex-wrap items-center gap-2.5">
         <Chip tone="observe" title="Data Storage Adapter">
-          DATA · {dataMode.toUpperCase()}
+          DATA · {dataMode?.toUpperCase() ?? "CHECKING"}
         </Chip>
         <Chip tone="reason" title="Mail Dispatch Adapter">
-          MAIL · {mailMode === "send" ? "LIVE SEND" : "DRAFT ONLY"}
+          MAIL · {mailLabel}
         </Chip>
         <Chip tone="neutral" title="Active Reasoner / Model">
           MODEL · {activeModel}
         </Chip>
-
-        {onRunDemo && (
-          <Button variant="primary" size="sm" onClick={onRunDemo} disabled={isDemoRunning}>
-            {isDemoRunning ? "Running demo…" : "Run the demo"}
-          </Button>
-        )}
 
         <ButtonLink href="/audit" variant="secondary" size="sm">
           Audit Log
@@ -81,12 +75,8 @@ export function TopBar({
           ⌘K
         </Button>
 
-        {dataMode === "live" && (
-          <ButtonLink href={sheetUrl} target="_blank" rel="noopener noreferrer" variant="secondary" size="sm">
-            Sheet ↗
-          </ButtonLink>
-        )}
       </div>
     </header>
   );
 }
+

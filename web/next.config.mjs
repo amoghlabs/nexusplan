@@ -2,7 +2,9 @@
 const nextConfig = {
   reactStrictMode: true,
   async rewrites() {
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL?.trim().replace(/\/+$/, "");
+    const configuredApiUrl = process.env.NEXT_PUBLIC_API_URL?.trim();
+    const apiUrl = (configuredApiUrl || (process.env.NODE_ENV === "development" ? "http://127.0.0.1:8000" : ""))
+      .replace(/\/+$/, "");
     if (!apiUrl) return [];
 
     return [
@@ -15,4 +17,5 @@ const nextConfig = {
 };
 
 export default nextConfig;
+
 

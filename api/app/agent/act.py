@@ -61,7 +61,7 @@ def execute_actions(
             continue
         executed_keys.add(key)
 
-        event_bus.publish("action.started", {"type": action.type, "params": action.params}, run_id=run_id)
+        event_bus.publish("action.started", {"type": action.type}, run_id=run_id)
         now_ts = datetime.now(timezone.utc).isoformat()
         seq = len(audit_trail.entries) + 1
 
@@ -114,7 +114,7 @@ def execute_actions(
                     run_id=run_id,
                     phase="act",
                     action_type=action.type,
-                    summary=f"Drafted vendor update email to {to}",
+                    summary="Drafted vendor update email",
                     after=draft_id,
                     status="done",
                 )
@@ -142,7 +142,7 @@ def execute_actions(
                         run_id=run_id,
                         phase="act",
                         action_type=action.type,
-                        summary=f"Sent email to vendor {to}",
+                        summary="Sent vendor update email",
                         after=msg_id,
                         status="done",
                     )
@@ -183,7 +183,7 @@ def execute_actions(
                     run_id=run_id,
                     phase="act",
                     action_type=action.type,
-                    summary=f"Notified organizer: {summary_msg}",
+                    summary="Recorded organizer notification request; no email was sent",
                     status="done",
                 )
                 results.append({"type": action.type, "status": "done", "message": summary_msg})
@@ -197,7 +197,7 @@ def execute_actions(
                     run_id=run_id,
                     phase="act",
                     action_type=action.type,
-                    summary=f"Flagged conflict: {reason}",
+                    summary="Flagged a planning conflict for organizer review",
                     status="done",
                 )
                 results.append({"type": action.type, "status": "done", "reason": reason})
@@ -210,7 +210,7 @@ def execute_actions(
                     run_id=run_id,
                     phase="act",
                     action_type=action.type,
-                    summary=note,
+                    summary="Recorded an agent note",
                     status="done",
                 )
                 results.append({"type": action.type, "status": "done", "note": note})
@@ -225,10 +225,11 @@ def execute_actions(
                 run_id=run_id,
                 phase="act",
                 action_type=action.type,
-                summary=f"Failed action {action.type}: {str(e)}",
+                summary=f"Failed action {action.type}",
                 status="failed",
             )
-            event_bus.publish("action.failed", {"type": action.type, "error": str(e)}, run_id=run_id)
+            event_bus.publish("action.failed", {"type": action.type, "error": "Action failed"}, run_id=run_id)
             results.append({"type": action.type, "status": "failed", "error": str(e)})
 
     return results
+

@@ -9,9 +9,10 @@ interface VendorsTableProps {
   vendors: VendorItem[];
   onVendorUpdated?: () => void;
   isLoading?: boolean;
+  isSandbox: boolean;
 }
 
-export function VendorsTable({ vendors, onVendorUpdated, isLoading }: VendorsTableProps) {
+export function VendorsTable({ vendors, onVendorUpdated, isLoading, isSandbox }: VendorsTableProps) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [tempPrice, setTempPrice] = useState<number>(300);
   const [isUpdating, setIsUpdating] = useState(false);
@@ -33,7 +34,7 @@ export function VendorsTable({ vendors, onVendorUpdated, isLoading }: VendorsTab
       setEditingId(null);
       if (onVendorUpdated) onVendorUpdated();
     } catch {
-      setErrorMsg("Could not reach the backend to update vendor price. Check if the API is running.");
+      setErrorMsg("Price change could not be applied. Check the API connection and try again.");
     } finally {
       setIsUpdating(false);
     }
@@ -47,11 +48,13 @@ export function VendorsTable({ vendors, onVendorUpdated, isLoading }: VendorsTab
             VENDORS &amp; COMMITMENTS
           </Tag>
           <p className="font-sans text-[1rem] text-ink-2">
-            Edit the caterer price per plate to trigger a live budget replan.
+            {isSandbox
+              ? "Edit the sample caterer price to trigger a sandbox budget replan."
+              : "Live vendor commitments are read-only in this dashboard."}
           </p>
         </div>
-        <Tag variant={isUpdating ? "sun" : "mint"}>
-          {isUpdating ? "Replanning…" : "Synced with State"}
+        <Tag variant={isUpdating ? "sun" : isSandbox ? "mint" : "sky"}>
+          {isUpdating ? "Replanning…" : isSandbox ? "Sample State" : "Live · Read Only"}
         </Tag>
       </div>
 
@@ -162,7 +165,7 @@ export function VendorsTable({ vendors, onVendorUpdated, isLoading }: VendorsTab
                     </td>
 
                     <td className="py-3.5 px-3 text-right">
-                      {vendor.category === "catering" &&
+                      {isSandbox && vendor.category === "catering" &&
                         (isEditing ? (
                           <div className="flex items-center justify-end gap-2">
                             <Button
@@ -206,3 +209,4 @@ export function VendorsTable({ vendors, onVendorUpdated, isLoading }: VendorsTab
     </PaperCard>
   );
 }
+

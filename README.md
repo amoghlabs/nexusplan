@@ -174,3 +174,6 @@ Summary:
 ## License
 
 MIT — Amogh Mani Tripathi · Arnav Mukharji
+
+The project license is in [`LICENSE`](LICENSE). Bundled fonts retain their SIL Open Font License terms; see [`web/app/fonts/README.md`](web/app/fonts/README.md).
+

@@ -13,6 +13,30 @@ from app.agent.reason import reason_decision
 from app.agent.verify import verify_state
 from app.config import settings
 from app.events import event_bus
+from app.models import Decision
+from app.security import redact_email_addresses
+
+
+def public_decision_snapshot(decision: Decision) -> Dict[str, Any]:
+    """Expose decision reasoning without routing details or message contents."""
+    return {
+        "summary": redact_email_addresses(decision.summary),
+        "severity": decision.severity,
+        "drivers": [redact_email_addresses(driver) for driver in decision.drivers],
+        "actions": [
+            {"type": action.type, "rationale": redact_email_addresses(action.rationale)}
+            for action in decision.actions
+        ],
+        "constraints_checked": [
+            {
+                **check.model_dump(),
+                "detail": redact_email_addresses(check.detail),
+            }
+            for check in decision.constraints_checked
+        ],
+        "confidence": decision.confidence,
+        "needs_organizer": decision.needs_organizer,
+    }
 
 
 class AgentLoop:
@@ -97,7 +121,7 @@ class AgentLoop:
             )
 
             event_bus.publish("loop.phase", {"phase": "reason", "status": "done", "ms": reason_ms, "iteration": iteration}, run_id=run_id)
-            event_bus.publish("decision.ready", decision.model_dump(), run_id=run_id)
+            event_bus.publish("decision.ready", public_decision_snapshot(decision), run_id=run_id)
 
             # --- 3. ACT ---
             act_start = time.time()
@@ -179,3 +203,4 @@ class AgentLoop:
             "status": "needs_attention",
             "summary": summary,
         }
+

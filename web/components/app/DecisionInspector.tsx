@@ -44,31 +44,13 @@ interface DecisionInspectorProps {
   verification: VerificationData | null;
 }
 
-const DEFAULT_CONSTRAINTS: ConstraintResult[] = [
-  { id: "C1", passed: true, detail: "C1 Never under-feed: catering >= confirmed" },
-  { id: "C2", passed: true, detail: "C2 Within venue capacity: qty <= capacity" },
-  { id: "C3", passed: true, detail: "C3 Food budget ceiling: cost <= ceiling" },
-  { id: "C4", passed: true, detail: "C4 Upper band limit when closed" },
-  { id: "C5", passed: true, detail: "C5 Max single-step cut 50%" },
-  { id: "C6", passed: true, detail: "C6 Minimum vendor order floor" },
-  { id: "C7", passed: true, detail: "C7 Vendor change cutoff deadline" },
-  { id: "C8", passed: true, detail: "C8 Allowlisted recipient validation" },
-  { id: "C9", passed: true, detail: "C9 Idempotent vendor notification" },
-];
-
-const DEFAULT_LEDGER: LedgerEntry[] = [
-  { cell: "Event!catering_qty", field: "catering_qty", expected: 105, actual: 105, matched: true },
-  { cell: "Event!food_budget", field: "food_budget", expected: 31500, actual: 31500, matched: true },
-  { cell: "Budget!Food", field: "budget_tab_food", expected: 31500, actual: 31500, matched: true },
-];
-
 export function DecisionInspector({ decision, verification }: DecisionInspectorProps) {
   const [activeTab, setActiveTab] = useState<"reasoning" | "json" | "constraints" | "ledger">(
     "reasoning"
   );
 
-  const constraints = decision?.constraints_checked || DEFAULT_CONSTRAINTS;
-  const ledger = verification?.ledger || DEFAULT_LEDGER;
+  const constraints = decision?.constraints_checked || [];
+  const ledger = verification?.ledger || [];
 
   return (
     <PaperCard tint="paper" className="flex flex-col h-[420px]">
@@ -98,7 +80,9 @@ export function DecisionInspector({ decision, verification }: DecisionInspectorP
             );
           })}
         </div>
-        <Tag variant="sky">Confidence: {decision?.confidence ?? "1.0"}</Tag>
+        <Tag variant="sky">
+          Confidence: {decision ? decision.confidence ?? "—" : "not run"}
+        </Tag>
       </div>
 
       {/* Tab Content */}
@@ -110,15 +94,18 @@ export function DecisionInspector({ decision, verification }: DecisionInspectorP
                 Summary
               </div>
               <p className="font-sans text-[1.125rem] text-ink mt-1 font-bold leading-relaxed">
-                {decision?.summary ||
-                  "Policy band evaluated: catering adjusted to match 96 confirmed RSVPs plus 10% safety buffer (105 meals)."}
+                {decision?.summary || "Run the demo to load reasoning from an actual agent decision."}
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              <Tag variant="paper">Severity: {decision?.severity || "minor"}</Tag>
-              <Tag variant={decision?.needs_organizer ? "tomato" : "mint"}>
-                Organizer Escalation: {decision?.needs_organizer ? "REQUIRED" : "NONE"}
+              <Tag variant="paper">Severity: {decision?.severity || "not run"}</Tag>
+              <Tag variant={
+                decision ? (decision.needs_organizer ? "tomato" : "mint") : "paper"
+              }>
+                Organizer Escalation: {decision
+                  ? decision.needs_organizer ? "REQUIRED" : "NONE"
+                  : "NOT RUN"}
               </Tag>
             </div>
 
@@ -129,7 +116,7 @@ export function DecisionInspector({ decision, verification }: DecisionInspectorP
               <div className="space-y-2">
                 {(decision?.actions || []).length === 0 ? (
                   <p className="font-sans text-[1rem] text-ink-2">
-                    Run the demo to inspect live agent actions.
+                    Run the demo to inspect actions from an actual agent decision.
                   </p>
                 ) : (
                   (decision?.actions || []).map((a, i) => (
@@ -157,7 +144,13 @@ export function DecisionInspector({ decision, verification }: DecisionInspectorP
 
         {activeTab === "constraints" && (
           <div className="grid grid-cols-1 gap-2.5">
-            {constraints.map((c) => (
+            {constraints.length === 0 ? (
+              <p className="p-4 rounded-sm bg-paper border-2 border-dashed border-ink font-sans text-[1rem] text-ink-2">
+                {decision
+                  ? "No constraint checks were returned for this run."
+                  : "Run the demo to load actual C1–C9 constraint results."}
+              </p>
+            ) : constraints.map((c) => (
               <div
                 key={c.id}
                 className="p-3 rounded-sm bg-paper border-2 border-ink flex flex-wrap items-center justify-between gap-2"
@@ -179,7 +172,13 @@ export function DecisionInspector({ decision, verification }: DecisionInspectorP
             <div className="font-mono font-bold text-[0.875rem] text-ink-2 uppercase mb-2">
               Cell-by-Cell Read-Back Ledger
             </div>
-            {ledger.map((item, idx) => (
+            {ledger.length === 0 ? (
+              <p className="p-4 rounded-sm bg-paper border-2 border-dashed border-ink font-sans text-[1rem] text-ink-2">
+                {verification
+                  ? "This run did not return cell read-back details."
+                  : "Run the demo to inspect values read back from the event state."}
+              </p>
+            ) : ledger.map((item, idx) => (
               <div
                 key={idx}
                 className="p-3 rounded-sm bg-paper border-2 border-ink flex flex-wrap items-center justify-between gap-2"
@@ -205,3 +204,4 @@ export function DecisionInspector({ decision, verification }: DecisionInspectorP
     </PaperCard>
   );
 }
+

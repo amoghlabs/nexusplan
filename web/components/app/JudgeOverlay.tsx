@@ -8,6 +8,7 @@ interface JudgeOverlayProps {
   isOpen: boolean;
   onClose: () => void;
   onRunReplay: () => void;
+  canReplay: boolean;
 }
 
 const STEPS = [
@@ -43,7 +44,7 @@ const STEPS = [
   },
 ];
 
-export function JudgeOverlay({ isOpen, onClose, onRunReplay }: JudgeOverlayProps) {
+export function JudgeOverlay({ isOpen, onClose, onRunReplay, canReplay }: JudgeOverlayProps) {
   const [currentStep, setCurrentStep] = useState(0);
 
   useEffect(() => {
@@ -73,7 +74,7 @@ export function JudgeOverlay({ isOpen, onClose, onRunReplay }: JudgeOverlayProps
       <PaperCard tint="paper" shadow="hero" padding="md" className="max-w-2xl w-full space-y-4">
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-ink pb-3">
-          <Tag variant="sun">JUDGE MODE · 90-SECOND GUIDED RUN</Tag>
+          <Tag variant="sun">JUDGE MODE · SAMPLE DATA WALKTHROUGH</Tag>
           <Button variant="secondary" size="sm" onClick={onClose}>
             Close (ESC)
           </Button>
@@ -113,10 +114,16 @@ export function JudgeOverlay({ isOpen, onClose, onRunReplay }: JudgeOverlayProps
 
         {/* Controls */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <Button variant="primary" size="md" onClick={() => onRunReplay()}>
-            <ReasonSparkIcon size={16} />
-            <span>Trigger Replay from this step</span>
-          </Button>
+          {canReplay ? (
+            <Button variant="primary" size="md" onClick={() => onRunReplay()}>
+              <ReasonSparkIcon size={16} />
+              <span>Replay sample 2:00 PM scenario</span>
+            </Button>
+          ) : (
+            <p className="font-sans text-[1rem] font-bold text-ink-2">
+              Replay controls are available only with sandbox sample data.
+            </p>
+          )}
 
           <div className="flex items-center gap-2">
             <Button
@@ -141,3 +148,4 @@ export function JudgeOverlay({ isOpen, onClose, onRunReplay }: JudgeOverlayProps
     </div>
   );
 }
+

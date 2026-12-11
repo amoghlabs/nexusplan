@@ -23,12 +23,12 @@ export function ProvenanceTooltip({ fieldKey, timestamp, children }: ProvenanceT
       {children}
       <button
         type="button"
-        onClick={() => setIsOpen((v) => !v)}
+        onClick={() => setIsOpen(true)}
         onFocus={() => setIsOpen(true)}
         onBlur={() => setIsOpen(false)}
         aria-expanded={isOpen}
         aria-label={`Inspect data source cell ${ref}`}
-        className="w-7 h-7 rounded-full border-2 border-ink bg-paper font-mono font-bold text-[0.875rem] text-ink hover:bg-sun flex items-center justify-center shrink-0"
+        className="w-7 h-7 rounded-full border-2 border-ink bg-sun font-mono font-bold text-[0.875rem] text-ink hover:bg-mint flex items-center justify-center shrink-0"
       >
         ?
       </button>
@@ -36,7 +36,7 @@ export function ProvenanceTooltip({ fieldKey, timestamp, children }: ProvenanceT
       {isOpen && (
         <div
           role="note"
-          className="absolute z-50 bottom-full left-0 mb-2 px-3.5 py-2 rounded-card bg-tint-butter border-2 border-ink text-[0.875rem] font-mono font-bold text-ink shadow-card whitespace-nowrap"
+          className="absolute z-50 bottom-full left-0 mb-2 w-56 max-w-[calc(100vw-2rem)] px-3.5 py-2 rounded-card bg-sun border-2 border-ink text-[0.875rem] font-mono font-bold text-ink shadow-card whitespace-normal break-words"
         >
           Source: {ref} · read {displayTime}
         </div>
@@ -44,3 +44,4 @@ export function ProvenanceTooltip({ fieldKey, timestamp, children }: ProvenanceT
     </div>
   );
 }
+

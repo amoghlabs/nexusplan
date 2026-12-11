@@ -21,8 +21,10 @@ export function ActivityFeed({ events }: ActivityFeedProps) {
 
   const getSentence = (evt: SSEMessage) => {
     const p = evt.payload;
-    if (evt.type === "rsvp.added")
-      return `New RSVP confirmed: ${p.name || p.id} (${p.guests || 1} guest)`;
+    if (evt.type === "rsvp.added") {
+      const guests = Number(p.guests || 1);
+      return `New RSVP confirmed: ${guests} ${guests === 1 ? "guest" : "guests"}`;
+    }
     if (evt.type === "state.updated")
       return `State modified: ${Object.keys(p).join(", ")}`;
     if (evt.type === "loop.started")
@@ -117,3 +119,4 @@ export function ActivityFeed({ events }: ActivityFeedProps) {
     </PaperCard>
   );
 }
+

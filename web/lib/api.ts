@@ -37,10 +37,6 @@ export interface EventStateData {
 }
 
 export interface RSVPItem {
-  id: string;
-  ts: string;
-  name: string;
-  email: string;
   guests: number;
   status: "confirmed" | "declined";
   source: "web" | "form" | "simulator";
@@ -50,7 +46,6 @@ export interface VendorItem {
   id: string;
   name: string;
   category: "catering" | "venue" | "av" | "other";
-  email: string;
   price_per_plate: number | null;
   min_order: number | null;
   change_cutoff_hours: number | null;
@@ -61,7 +56,7 @@ export interface VendorItem {
 export interface BudgetItem {
   category: string;
   allocated: number;
-  note: string;
+  note?: string;
 }
 
 export interface EventSnapshot {
@@ -182,6 +177,17 @@ export async function simReplay2pm(): Promise<unknown> {
   return res.json();
 }
 
+export async function simSetConfirmedRsvps(confirmedRsvps: number): Promise<unknown> {
+  const apiBase = getApiBaseUrl();
+  const res = await fetch(`${apiBase}/sim/scenario`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ confirmed_rsvps: confirmedRsvps }),
+  });
+  if (!res.ok) throw new Error(`Scenario simulation failed with status ${res.status}`);
+  return res.json();
+}
+
 export async function simAddRsvps(count = 8): Promise<unknown> {
   const apiBase = getApiBaseUrl();
   const res = await fetch(`${apiBase}/sim/rsvps`, {
@@ -234,3 +240,4 @@ export async function simReset(): Promise<unknown> {
   if (!res.ok) throw new Error(`Sim reset failed with status ${res.status}`);
   return res.json();
 }
+

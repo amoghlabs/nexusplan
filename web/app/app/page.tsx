@@ -24,6 +24,7 @@ import {
 import { VendorsTable } from "@/components/app/VendorsTable";
 import { OutboxPanel } from "@/components/app/OutboxPanel";
 import { SimDock } from "@/components/app/SimDock";
+import { SimulationPreview } from "@/components/app/SimDock";
 import { JudgeOverlay } from "@/components/app/JudgeOverlay";
 import { CommandPalette } from "@/components/app/CommandPalette";
 import { Button, Chip, PaperCard, Tag } from "@/components/kit";
@@ -44,6 +45,7 @@ export default function CommandCenterPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [isDemoRunning, setIsDemoRunning] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [simulationPreview, setSimulationPreview] = useState<SimulationPreview | null>(null);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -120,10 +122,11 @@ export default function CommandCenterPage() {
       setIsDemoRunning(true);
       setActionError(null);
       await simReplay2pm();
+      setSimulationPreview(null);
       await loadData();
     } catch {
       setActionError(
-        "Backend API is unreachable. Showing the recorded sandbox run instead."
+        "Could not run the demo. Showing the latest available recorded state."
       );
     } finally {
       setIsDemoRunning(false);
@@ -131,6 +134,7 @@ export default function CommandCenterPage() {
   };
 
   const event = snapshot?.event;
+  const isSandbox = health?.data_mode === "sandbox";
   const confirmedCount = (snapshot?.rsvps || [])
     .filter((r) => r.status === "confirmed")
     .reduce((acc, r) => acc + (r.guests || 1), 0);
@@ -146,17 +150,29 @@ export default function CommandCenterPage() {
 
   return (
     <div className="command-center min-h-screen bg-paper py-6 px-4 md:px-8 max-w-7xl mx-auto flex flex-col gap-6 relative">
-      {/* Honest Sandbox Banner + Offline Recorded Fallback */}
+      {/* Mode label + offline recorded fallback */}
       <div className="flex flex-col gap-2">
         <PaperCard tint="butter" padding="sm">
             <div className="cc-banner-content flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 font-sans text-[1rem] font-bold text-ink">
-              <Tag variant="sun">SANDBOX DEMO</Tag>
-              <span>Sandbox demo: emails are drafted, never sent.</span>
+              <Tag variant={health === null ? "paper" : isSandbox ? "sun" : "tomato"}>
+                {health === null ? "CHECKING MODE" : health.isOffline ? "RECORDED SANDBOX" : isSandbox ? "SANDBOX DEMO" : "LIVE EVENT DATA"}
+              </Tag>
+              <span>
+                {health === null
+                  ? "Checking the data and email modes…"
+                  : isSandbox
+                    ? "Sample data only. Email drafts are captured and never sent."
+                    : health.mail_mode === "send"
+                      ? "Email sending is enabled for allowlisted recipients."
+                      : "Live event data. Email remains in draft mode."}
+              </span>
             </div>
-            <Button variant="primary" size="sm" onClick={handleRunDemo} disabled={isDemoRunning}>
-              {isDemoRunning ? "Running 2:00 PM demo…" : "Run the demo"}
-            </Button>
+            {isSandbox && (
+              <Button variant="primary" size="sm" onClick={handleRunDemo} disabled={isDemoRunning}>
+                {isDemoRunning ? "Running 2:00 PM demo…" : "Run the demo"}
+              </Button>
+            )}
           </div>
         </PaperCard>
 
@@ -190,8 +206,6 @@ export default function CommandCenterPage() {
         health={health}
         onOpenJudge={() => setIsJudgeOpen(true)}
         onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
-        onRunDemo={handleRunDemo}
-        isDemoRunning={isDemoRunning}
       />
 
       {/* One-line Step Legend */}
@@ -234,6 +248,8 @@ export default function CommandCenterPage() {
             initialBudget={foodBudgetCeiling}
             currentBudget={foodBudget}
             eventStatus={eventStatus}
+            preview={simulationPreview}
+            isOffline={health?.isOffline ?? false}
           />
         </div>
 
@@ -244,19 +260,37 @@ export default function CommandCenterPage() {
       </div>
 
       {/* Vendors Table */}
-      <VendorsTable vendors={vendors} onVendorUpdated={loadData} isLoading={isLoading} />
+      <VendorsTable
+        vendors={vendors}
+        onVendorUpdated={loadData}
+        isLoading={isLoading}
+        isSandbox={isSandbox}
+      />
 
       {/* Email Outbox */}
-      <OutboxPanel outbox={outbox} />
+      <OutboxPanel
+        outbox={outbox}
+        dataMode={health?.data_mode ?? "live"}
+        mailMode={health?.mail_mode ?? "draft"}
+      />
 
       {/* SimDock */}
-      <SimDock onActionComplete={loadData} />
+      {isSandbox && (
+        <SimDock
+          onActionComplete={() => {
+            setSimulationPreview(null);
+            void loadData();
+          }}
+          onPreviewChange={setSimulationPreview}
+        />
+      )}
 
       {/* Judge Mode Overlay */}
       <JudgeOverlay
         isOpen={isJudgeOpen}
         onClose={() => setIsJudgeOpen(false)}
         onRunReplay={handleRunDemo}
+        canReplay={isSandbox}
       />
 
       {/* ⌘K Command Palette */}
@@ -264,7 +298,9 @@ export default function CommandCenterPage() {
         isOpen={isCommandPaletteOpen}
         onClose={() => setIsCommandPaletteOpen(false)}
         onToggleJudge={() => setIsJudgeOpen((prev) => !prev)}
+        isSandbox={isSandbox}
       />
     </div>
   );
 }
+

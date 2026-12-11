@@ -1,20 +1,29 @@
 "use client";
 
 import React, { useState } from "react";
-import { OutboxItem } from "@/lib/api";
+import { HealthResponse, OutboxItem } from "@/lib/api";
 import { Button, PaperCard, Stamp, Tag } from "@/components/kit";
 
 interface OutboxPanelProps {
   outbox: OutboxItem[];
+  dataMode: HealthResponse["data_mode"];
+  mailMode: HealthResponse["mail_mode"];
 }
 
-export function OutboxPanel({ outbox }: OutboxPanelProps) {
+export function OutboxPanel({ outbox, dataMode, mailMode }: OutboxPanelProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copyError, setCopyError] = useState<string | null>(null);
+  const isSandbox = dataMode === "sandbox";
 
-  const handleCopy = (id: string, body: string) => {
-    navigator.clipboard.writeText(body);
-    setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 2000);
+  const handleCopy = async (id: string, body: string) => {
+    try {
+      await navigator.clipboard.writeText(body);
+      setCopyError(null);
+      setCopiedId(id);
+      setTimeout(() => setCopiedId(null), 2000);
+    } catch {
+      setCopyError("Clipboard access is unavailable in this browser.");
+    }
   };
 
   return (
@@ -25,16 +34,30 @@ export function OutboxPanel({ outbox }: OutboxPanelProps) {
             DRAFTED EMAILS (OUTBOX)
           </Tag>
           <p className="font-sans text-[1rem] text-ink-2">
-            Sandbox mode: vendor and organizer notifications are drafted here and never sent.
+            {isSandbox
+              ? "Sandbox mode: email drafts are captured here and never sent."
+              : mailMode === "send"
+                ? "Live email delivery is enabled for allowlisted recipients."
+                : "Live event data; email messages remain drafts."}
           </p>
         </div>
-        <Stamp tone="sun" rotate={-2} animate={false}>
-          DRAFTED ONLY
+        <Stamp tone={isSandbox ? "sun" : mailMode === "send" ? "tomato" : "sky"} rotate={-2} animate={false}>
+          {isSandbox ? "SANDBOX · NEVER SENT" : mailMode === "send" ? "SEND ENABLED" : "DRAFT MODE"}
         </Stamp>
       </div>
 
+      {copyError && (
+        <p role="alert" className="mb-3 font-sans text-[1rem] font-bold text-tomato">
+          {copyError}
+        </p>
+      )}
+
       <div className="space-y-4">
-        {outbox.length === 0 ? (
+        {!isSandbox ? (
+          <div className="p-6 rounded-sm bg-tint-butter/40 border-2 border-dashed border-ink text-center font-sans text-[1.125rem] text-ink">
+            Live message contents are private to the organizer.
+          </div>
+        ) : outbox.length === 0 ? (
           <div className="p-6 rounded-sm bg-tint-butter/40 border-2 border-dashed border-ink text-center font-sans text-[1.125rem] text-ink">
             No email drafts yet. Click <strong>Run the demo</strong> to draft the caterer update.
           </div>
@@ -53,8 +76,8 @@ export function OutboxPanel({ outbox }: OutboxPanelProps) {
                   <span className="font-bold text-ink">{msg.subject}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Stamp tone="mint" rotate={1.5} animate={false}>
-                    DRAFTED (SANDBOX)
+                  <Stamp tone={msg.status.includes("sent") ? "tomato" : "mint"} rotate={1.5} animate={false}>
+                    {msg.status.includes("sent") ? "CAPTURED · NEVER SENT" : "DRAFTED · NEVER SENT"}
                   </Stamp>
                   <Button
                     variant="secondary"
@@ -75,3 +98,4 @@ export function OutboxPanel({ outbox }: OutboxPanelProps) {
     </PaperCard>
   );
 }
+
